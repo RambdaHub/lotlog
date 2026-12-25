@@ -1,0 +1,26 @@
+{
+  "name": "LotLog · 랏로그",
+  "short_name": "랏로그",
+  "description": "소량·다품종 사입 주문 관리와 입고 검수",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDF0F0",
+  "theme_color": "#EDF0F0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
