@@ -201,7 +201,12 @@ dialog::backdrop{background:#12181BA6}
 .note.err{background:var(--bad-bg);color:#8E1A12}
 .note.warn{background:#FFF5C7}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #AEB8BA;border-radius:12px;min-height:132px;width:100%;background:var(--sunk);text-align:center;padding:16px}
-.drop.over{border-color:var(--over);background:var(--over-bg)}
+/* 파일을 끌어오는 동안: 놓을 수 있는 곳은 점선, 바로 위에 있는 곳은 안내 문구 */
+.dragging #bPhoto,.dragging #oPhoto,.dragging .th,.dragging #drop,.dragging #thBig{outline:2px dashed var(--over);outline-offset:2px}
+#bPhoto,#oPhoto,.th{position:relative}
+.dz::after{content:"여기에 놓아서 업로드";position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:4px;border:3px dashed var(--over);border-radius:inherit;background:#E0EAFCEB;color:var(--over);font-weight:700;font-size:20px;pointer-events:none}
+#bPhoto.dz::after,#oPhoto.dz::after{font-size:15px;border-width:2px;background:var(--over-bg)}
+.th.dz::after{content:"놓기";font-size:13px;border-width:2px}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
 .thumb{position:relative;flex:none}
 .thumb img{display:block;width:96px;height:120px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
@@ -420,7 +425,7 @@ body:not(.locked)>#login{display:none}
   <div class="dh"><h2 id="hPhoto">사진으로 등록</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db">
     <div id="pick">
-      <button class="drop" id="drop"><b>사진 선택</b><span class="sub">여러 장 가능 · PC는 Ctrl+V 붙여넣기, 끌어놓기도 돼요</span></button>
+      <button class="drop" id="drop"><b>사진 선택</b><span class="sub">여러 장 가능 · PC는 끌어다 놓거나 Ctrl+V로 붙여넣기</span></button>
       <input type="file" id="file" accept="image/*" multiple hidden>
     </div>
     <div class="flex items-center justify-between mt-2" id="picBar" style="display:flex;align-items:center;justify-content:space-between" hidden><span class="sub num" id="picN"></span><button class="btn" id="pClear" style="color:var(--bad)">전체 삭제</button></div>
@@ -816,7 +821,7 @@ const NOIMG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 function thumbBtn(x, changed) {
   const b = h('button', { type: 'button', onclick: e => { e.stopPropagation(); openThumb(x, () => { draw(); changed?.(); }); } });
   const draw = () => { const has = hasTh(x); b.className = 'th' + (has ? '' : ' no'); b.dataset.k = thKey(x); b.ariaLabel = `${x.name || '품목'} 사진 ${has ? '크게 보기' : '추가'}`; if (has) b.replaceChildren(thImg(x, '')); else b.innerHTML = NOIMG; };
-  draw(); return b;
+  b.openTh = () => b.onclick({ stopPropagation() {} }); draw(); return b;
 }
 function shrink(im, x, y, w, hh) { // 최대 120px로 줄여 WebP 0.7. WebP 저장을 못 하는 사파리는 JPEG
   const k = Math.min(1, 120 / Math.max(w, hh)), c = h('canvas', { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(hh * k)) }), g = c.getContext('2d');
@@ -844,12 +849,13 @@ function paintTh(msg = '') {
 function openThumb(x, changed) { cur = { x, changed, old: null }; paintTh(); $('#dThumb').showModal(); }
 $('#thDel').onclick = () => { const x = cur.x; if (hasTh(x)) { cur.old = [x.thumbUrl, x.thumbPath]; x.thumbUrl = x.thumbPath = ''; } else { [x.thumbUrl, x.thumbPath] = cur.old; cur.old = null; } cur.changed(); paintTh(hasTh(x) ? '' : '사진을 삭제했어요.'); };
 $('#thNew').onclick = () => $('#thFile').click();
-$('#thFile').onchange = async e => {
-  const f = e.target.files[0], t = cur; e.target.value = ''; if (!f) return; const url = URL.createObjectURL(f);
-  try { const im = new Image(); im.src = url; await im.decode(); const u = shrink(im, 0, 0, im.naturalWidth, im.naturalHeight); if (!u) throw 0; t.x.thumbUrl = u; t.x.thumbPath = ''; t.old = null; t.changed(); if (cur === t) paintTh('사진을 바꿨어요.'); }
+$('#thFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) setThumb(f); };
+async function setThumb(f, note = '') { // 버튼으로 고른 사진과 끌어다 놓은 사진이 함께 쓰는 처리
+  const t = cur, url = URL.createObjectURL(f);
+  try { const im = new Image(); im.src = url; await im.decode(); const u = shrink(im, 0, 0, im.naturalWidth, im.naturalHeight); if (!u) throw 0; t.x.thumbUrl = u; t.x.thumbPath = ''; t.old = null; t.changed(); if (cur === t) paintTh('사진을 바꿨어요.' + note); }
   catch { if (cur === t) paintTh('이 사진은 열 수 없어요. JPG나 PNG로 다시 시도해 주세요.'); }
   finally { URL.revokeObjectURL(url); }
-};
+}
 const thumbed = () => [...orders.flatMap(o => o.items), ...items].filter(x => x.thumbUrl);
 let thArm = false;
 function thArmed(v) { const t = thumbed(), kb = Math.ceil(t.reduce((a, x) => a + x.thumbUrl.length, 0) / 1024); thArm = v; $('#thClear').disabled = !t.length; $('#thClear').textContent = v ? '한 번 더 누르면 비워요' : '썸네일만 모두 비우기' + (t.length ? ` (${fmt(t.length)}장, ${fmt(kb)}KB)` : ''); }
@@ -1200,10 +1206,32 @@ function dropRow(x) { const R = takeOut(pv, y => y === x); pv = pv.filter(y => y
 $('#pClear').onclick = () => dropPics([...pics]);
 $('#pAdd').onclick = () => { const a = pv.filter(x => x.on); const head = pvHead(); $('#dPhoto').close(); clearPhoto();
   if (cfg.view === 'orders') return editOrder({ ...head, items: a }); addItems(a, `${a.length}개 품목을 추가했어요`); };
-const dz = $('#dPhoto');
-dz.addEventListener('dragover', e => { e.preventDefault(); $('#drop').classList.add('over'); });
-dz.addEventListener('dragleave', () => $('#drop').classList.remove('over'));
-dz.addEventListener('drop', e => { e.preventDefault(); $('#drop').classList.remove('over'); if (!ctl) addPics(e.dataTransfer.files); });
+/* ── 끌어다 놓기 ── 받은 파일은 버튼으로 골랐을 때와 같은 함수(addPics, setThumb)로 넘김 */
+const ONLY_IMG = '이미지 파일만 올릴 수 있어요.', hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+function dropZone(el) {
+  const top = [...document.querySelectorAll('dialog[open]')].pop(), at = $('#dThumb').open ? $('#dThumb') : top; if (!sess || !el?.closest) return null;
+  if (at?.id === 'dThumb') return at; const th = el.closest('.th'); if (th && (!at || at.contains(th))) return th;
+  return at ? (at.id === 'dPhoto' ? at : null) : el.closest('#bPhoto,#oPhoto');
+}
+let dzAt = null, dzT;
+function markZone(z) { if (dzAt !== z) { dzAt?.classList.remove('dz'); z?.classList.add('dz'); dzAt = z; } }
+function endDrag() { clearTimeout(dzT); markZone(null); document.body.classList.remove('dragging'); }
+function dragOn(e) {
+  if (!hasFiles(e)) return; e.preventDefault(); const z = dropZone(e.target), busy = z?.id === 'dPhoto' && ctl; // 놓을 수 없는 곳에서도 브라우저가 파일을 열지 않게 막음
+  e.dataTransfer.dropEffect = z && !busy ? 'copy' : 'none'; if (!sess) return;
+  document.body.classList.add('dragging'); markZone(busy ? null : z); clearTimeout(dzT); dzT = setTimeout(endDrag, 900); // Esc로 취소하면 이벤트가 안 오는 브라우저 대비
+}
+addEventListener('dragenter', dragOn); addEventListener('dragover', dragOn);
+addEventListener('dragleave', e => { if (!e.relatedTarget) endDrag(); });
+addEventListener('drop', e => {
+  if (!hasFiles(e)) return; e.preventDefault(); const z = dropZone(e.target); endDrag(); if (!z) return;
+  const all = [...e.dataTransfer.files], img = all.filter(f => f.type.startsWith('image/')), skip = all.length - img.length, photo = z.id === 'dPhoto';
+  if (photo && ctl) return;
+  if (!img.length) return photo ? showErr(ONLY_IMG) : z.id === 'dThumb' ? paintTh(ONLY_IMG) : $('#dOrder').open ? ($('#oErr').textContent = ONLY_IMG, $('#oErr').hidden = false) : toast(ONLY_IMG);
+  const note = skip ? ` 이미지가 아닌 파일 ${skip}개는 뺐어요.` : '';
+  if (z.id === 'dThumb' || z.matches('.th')) { if (z.openTh) z.openTh(); return setThumb(img[0], (img.length > 1 ? ' 첫 번째 사진만 썼어요.' : '') + note); }
+  addPics(img); if (note) showErr(ONLY_IMG + note);
+});
 
 /* 어디서든 Ctrl+V: 이미지는 사진 등록, 표 텍스트는 엑셀 입력으로 */
 document.addEventListener('paste', e => {
