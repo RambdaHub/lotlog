@@ -352,6 +352,7 @@ dialog::backdrop{background:#12181BA6}
   <button class="btn flex-1 sm:flex-none" id="oNew">직접 입력</button>
   <button class="btn flex-1 sm:flex-none" id="oCsv">CSV 다운로드</button>
   <button class="btn flex-1 sm:flex-none" id="oPrint">🖨️ 인쇄하기</button>
+  <button class="btn flex-1 sm:flex-none" data-imp>데이터 가져오기</button>
 </div>
 <div class="sticky" id="oSticky"><div class="wrap">
   <section class="dash" aria-label="주문 요약"><dl class="stats num">
@@ -369,7 +370,7 @@ dialog::backdrop{background:#12181BA6}
   <div id="olist"></div>
   <div class="empty" id="oEmpty" hidden><h2>등록한 주문이 없어요</h2>
     <p class="sub">주문 스크린샷이나 엑셀 내역으로 주문을 만들면,<br>물건이 도착했을 때 그대로 검수로 이어져요.</p>
-    <div class="flex flex-wrap justify-center gap-2 mt-4"><button class="btn dark" data-demo>데모 데이터 불러오기</button><button class="btn" id="oNew2">직접 입력</button></div></div>
+    <div class="flex flex-wrap justify-center gap-2 mt-4"><button class="btn dark" data-demo>데모 데이터 불러오기</button><button class="btn" id="oNew2">직접 입력</button><button class="btn" data-imp>받은 파일 가져오기</button></div></div>
   <div class="empty" id="oNone" hidden><p class="sub">조건에 맞는 주문이 없어요.</p><button class="btn mt-3" id="oClearF">전체 보기</button></div>
 </main>
 </div>
@@ -436,6 +437,19 @@ dialog::backdrop{background:#12181BA6}
   <div class="df"><button class="btn" id="thDel" style="color:var(--bad)">삭제</button><span class="grow"></span><button class="btn dark" id="thNew">사진 교체</button><input type="file" id="thFile" accept="image/*" hidden></div>
 </dialog>
 
+<!-- 데이터 가져오기 -->
+<input type="file" id="impF" accept=".json,application/json,text/plain,application/octet-stream" aria-label="가져올 파일" hidden>
+<dialog id="dImp" aria-labelledby="hImp">
+  <div class="dh"><h2 id="hImp">데이터 가져오기</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db">
+    <div class="note" id="impInfo"></div>
+    <p class="mt-3" id="impDup" hidden></p>
+    <label class="chk" id="impRepL" hidden><input type="checkbox" id="impRep"><span></span></label>
+    <div class="note err mt-3" id="impErr" role="alert" hidden></div>
+  </div>
+  <div class="df" style="flex-wrap:wrap"><button class="btn" id="impOver" style="color:var(--bad)">전체 덮어쓰기</button><span class="grow"></span><button class="btn primary" id="impMerge">기존 내역에 추가(병합)</button></div>
+</dialog>
+
 <!-- 엑셀 -->
 <dialog id="dPaste" aria-labelledby="hPaste">
   <div class="dh"><h2 id="hPaste">엑셀 복붙 입력</h2><button class="del" data-close aria-label="닫기">×</button></div>
@@ -478,8 +492,8 @@ dialog::backdrop{background:#12181BA6}
       <div class="flex flex-wrap gap-2">
         <button class="btn" data-demo>데모 데이터 불러오기</button>
         <button class="btn" id="tsv">검수 결과를 엑셀용으로 복사</button>
-        <button class="btn" id="exp">백업 파일 받기</button>
-        <button class="btn" id="imp">백업 불러오기</button><input type="file" id="impF" accept=".json,application/json" hidden>
+        <button class="btn" id="exp">데이터 내보내기 (.json)</button>
+        <button class="btn" data-imp>데이터 가져오기 (.json)</button>
         <button class="btn" id="thClear" style="color:var(--bad)">썸네일만 모두 비우기</button>
         <button class="btn" id="clear" style="color:var(--bad)">검수 목록 비우기</button>
       </div>
@@ -520,7 +534,7 @@ const today = (d = new Date()) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${
 const money = (n, c) => c === 'KRW' ? '₩' + Math.round(n).toLocaleString('ko-KR') : '¥' + n.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
 const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null && k !== '')); return e; };
 
-// 직접 만든 작은 이미지 Data URL만 허용 (백업 파일로 다른 주소가 들어오는 것 방지)
+// 직접 만든 작은 이미지 Data URL만 허용 (가져온 파일로 다른 주소가 들어오는 것 방지)
 const okThumb = v => typeof v === 'string' && v.length < 60000 && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
 function norm(o = {}) {
   const b = int(o.bundleCount) ?? 1, u = int(o.unitPerBundle) ?? 1;
@@ -546,9 +560,9 @@ function put(k, v) {
   let full = false; const was = putBad.size;
   try { localStorage.setItem(k, JSON.stringify(v)); putBad.delete(k); }
   catch (e) { putBad.add(k); full = e?.name === 'QuotaExceededError' || e?.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e?.code === 22; }
-  if (putBad.size && (full || !was)) $('#saveErr').firstElementChild.textContent = full ? '저장 공간이 가득 차서 방금 바꾼 내용이 저장되지 않았어요. 설정에서 백업 파일을 받은 뒤 "썸네일만 모두 비우기"를 누르면 공간이 생겨요.' : '이 브라우저에 저장하지 못하고 있어요. 창을 닫기 전에 설정에서 백업 파일을 받아 두세요.';
+  if (putBad.size && (full || !was)) $('#saveErr').firstElementChild.textContent = full ? '저장 공간이 가득 차서 방금 바꾼 내용이 저장되지 않았어요. 설정에서 데이터를 내보낸 뒤 "썸네일만 모두 비우기"를 누르면 공간이 생겨요.' : '이 브라우저에 저장하지 못하고 있어요. 창을 닫기 전에 설정에서 데이터를 내보내 두세요.';
   $('#saveErr').hidden = !putBad.size;
-  if (putBad.size && !was) setTimeout(() => toast(full ? '저장 공간이 가득 찼어요. 설정에서 썸네일을 비워 주세요.' : '저장하지 못했어요. 백업 파일을 받아 두세요.'));
+  if (putBad.size && !was) setTimeout(() => putBad.size && toast(full ? '저장 공간이 가득 찼어요. 설정에서 썸네일을 비워 주세요.' : '저장하지 못했어요. 설정에서 데이터를 내보내 두세요.'));
 }
 const save = () => put(K_ITEMS, items);
 const saveCfg = () => put(K_SET, cfg);
@@ -898,20 +912,74 @@ $('#tsv').onclick = async () => {
   const t = [['상태','품명','옵션','묶음수','묶음당개수','총발주','정상','불량','차이','사유'], ...scoped().map(i => [LABEL[stat(i)], i.name, i.option, i.bundleCount, i.unitPerBundle, i.totalOrdered, i.ok ?? '', i.bad, diffOf(i) ?? '', [...i.tags, i.memo].filter(Boolean).join(', ')])].map(r => r.map(c).join('\t')).join('\n');
   $('#setMsg').textContent = await copy(t) ? '복사했어요. 엑셀에 붙여넣으세요.' : '이 브라우저에서 복사가 막혀 있어요.';
 };
-$('#exp').onclick = async () => {
-  const f = new File([JSON.stringify({ app: 'lotlog', v: 2, items, orders, rounds: cfg.rounds }, null, 1)], `lotlog-${today()}.json`, { type: 'application/json' });
-  await saveFile(f);
-  $('#setMsg').textContent = '백업 파일을 만들었어요. API 키는 들어 있지 않아요.';
-};
-$('#imp').onclick = () => $('#impF').click();
+/* ── 데이터 내보내기 / 가져오기 ──
+   공통 포맷 { app:'lotlog', version:1, type:'full'|'single', orders, items(검수 기록), rounds }. API 키는 넣지 않음 */
+async function exportData(type, o) {
+  const pack = { app: 'lotlog', version: 1, type, exportedAt: new Date().toISOString(), orders: o ? [o] : orders, items: o ? linked(o.id) : items,
+    rounds: o ? (cfg.rounds[o.id] ? { [o.id]: cfg.rounds[o.id] } : {}) : cfg.rounds };
+  const who = o ? (o.supplier || '주문').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 20) || '주문' : '';
+  const f = new File([JSON.stringify(pack)], o ? `lotlog-order-${who}-${o.date || today()}.json` : `lotlog-backup-${today()}.json`, { type: 'application/json' });
+  return saveFile(f, true);
+}
+const SAVED = { shared: '파일을 공유했어요.', saved: '파일을 저장했어요.', cancel: '' };
+$('#exp').onclick = async () => { const m = SAVED[await exportData('full')]; $('#setMsg').textContent = m && m + ' API 키는 들어 있지 않아요.'; };
+
+const plain = v => v && typeof v === 'object' && !Array.isArray(v);
+function readPack(text) { // 형식 검사 + 정리. 예전 백업 파일(v:2)도 읽음
+  let j; try { j = JSON.parse(text.replace(/^\ufeff/, '')); } catch { throw Error('JSON 파일이 아니거나 내용이 깨졌어요. 파일을 다시 받아 보세요.'); }
+  if (!plain(j) || j.app !== 'lotlog') throw Error('LotLog에서 내보낸 파일이 아니에요.');
+  if (Number(j.version) > 1) throw Error('더 새로운 버전에서 만든 파일이에요. 앱을 새로고침한 뒤 다시 시도해 주세요.');
+  if (!Array.isArray(j.orders) && !Array.isArray(j.items)) throw Error('파일에 주문 내역이 없어요.');
+  const rawO = Array.isArray(j.orders) ? j.orders : [], rawI = Array.isArray(j.items) ? j.items : [], okO = rawO.filter(o => plain(o) && Array.isArray(o.items)), seenO = new Set(), seenI = new Set();
+  const O = okO.map(o => normO({ ...o, items: o.items.filter(plain) })).filter(o => !seenO.has(o.id) && seenO.add(o.id));
+  const I = rawI.filter(plain).map(norm).map(i => { if (seenI.has(i.id)) i.id = uid(); seenI.add(i.id); if (i.orderId && !seenO.has(i.orderId)) { i.orderId = ''; i.src = ''; } return i; });
+  if (!O.length && !I.length) throw Error(rawO.length ? '파일 속 주문의 형식이 맞지 않아 읽을 수 없어요.' : '파일에 담긴 주문이 없어요.');
+  const R = {}; if (plain(j.rounds)) for (const k of ['all', 'free', ...seenO]) if (Object.hasOwn(j.rounds, k) && typeof j.rounds[k] === 'string') R[k] = j.rounds[k];
+  return { type: j.type === 'single' ? 'single' : 'full', at: str(j.exportedAt), O, I, R, bad: rawO.length - okO.length };
+}
+let pack = null;
+document.querySelectorAll('[data-imp]').forEach(b => b.onclick = () => $('#impF').click());
 $('#impF').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try {
-    const j = JSON.parse(await f.text()); if (!Array.isArray(j.items)) throw 0;
-    const old = items, oldO = orders, oldR = cfg.rounds; items = j.items.map(norm); if (Array.isArray(j.orders)) orders = j.orders.map(normO);
-    if (j.rounds && typeof j.rounds === 'object') cfg.rounds = j.rounds; cfg.scope = 'all'; saveCfg(); save(); saveO(); resetF(); render(); renderO(); $('#dSet').close();
-    toast(`백업에서 주문 ${orders.length}건, 검수 품목 ${items.length}개를 불러왔어요`, () => { items = old; orders = oldO; cfg.rounds = oldR; saveCfg(); save(); saveO(); render(); renderO(); });
-  } catch { $('#setMsg').textContent = 'LotLog 백업 파일이 아니에요.'; }
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; pack = null; let err = '';
+  try { if (f.size > 3e7) throw Error('파일이 너무 커요.'); pack = readPack(await f.text()); } catch (x) { err = x.message; }
+  $('#dSet').close(); overArm(false); $('#impRep').checked = false;
+  $('#impErr').hidden = !err; $('#impErr').textContent = err; $('#impInfo').hidden = $('#impMerge').hidden = !!err; $('#impDup').hidden = $('#impRepL').hidden = true;
+  $('#impOver').hidden = !!err || pack.type === 'single'; // 주문 1건 파일로 전체를 지우는 실수 방지
+  if (pack) {
+    const { O, I, bad } = pack, d = new Date(pack.at), same = O.filter(o => byOrder(o.id)), diff = same.filter(changed);
+    $('#impInfo').replaceChildren(h('b', {}, pack.type === 'single' ? `주문 1건: ${O[0] ? oName(O[0]) : '품목만 있음'}` : `주문 ${O.length}건, 검수 품목 ${I.length}개`), h('br'),
+      [pack.type === 'single' && O[0] && `${brief(O[0])} · ${money(amount(O[0]), O[0].currency)}` + (I.length ? ` · 검수 기록 ${I.length}개` : ''), pack.at && !isNaN(d) && `${today(d)} ${p2(d.getHours())}:${p2(d.getMinutes())}에 내보낸 파일`, bad && `형식이 맞지 않는 주문 ${bad}건은 제외했어요`].filter(Boolean).join(' · ') || f.name);
+    $('#impDup').hidden = !same.length; $('#impDup').textContent = `이미 있는 주문 ${same.length}건은 추가할 때 건너뛰어요.` + (diff.length ? ` 그중 ${diff.length}건은 파일과 내용이 달라요.` : '');
+    $('#impRepL').hidden = !diff.length; $('#impRepL').lastElementChild.textContent = `내용이 다른 ${diff.length}건은 파일 내용으로 바꾸기 (검수 기록 포함)`;
+  }
+  $('#dImp').showModal();
+};
+const sig = (o, list) => JSON.stringify([normO(o), list.filter(i => i.orderId === o.id).map(norm).sort((a, b) => a.id < b.id ? -1 : 1)]);
+const changed = o => sig(o, pack.I) !== sig(byOrder(o.id), items);
+function applyData(nextO, nextI, nextR, msg) { // 저장에 실패하면 원래대로 돌려 데이터가 섞이거나 사라지지 않게 함
+  const old = [orders, items, cfg.rounds, cfg.scope], had = putBad.size, set = (o, i, r, sc) => { orders = o; items = i; cfg.rounds = r; cfg.scope = sc; save(); saveO(); saveCfg(); };
+  set(nextO, nextI, nextR, 'all');
+  if (putBad.size && !had) { set(...old); $('#impErr').textContent = '저장 공간이 부족해서 가져오지 못했어요. 기존 내역은 그대로예요. 설정에서 썸네일을 비운 뒤 다시 시도해 주세요.'; $('#impErr').hidden = false; return false; }
+  const draw = () => { resetF(); render(); oTab = 'all'; $('#oq').value = ''; renderO(); };
+  $('#dImp').close(); draw(); toast(msg, () => { set(...old); draw(); }); return true;
+}
+$('#impMerge').onclick = () => {
+  const { O, I, R } = pack, rep = $('#impRep').checked ? O.filter(o => byOrder(o.id) && changed(o)) : [], add = O.filter(o => !byOrder(o.id)), take = new Set([...add, ...rep].map(o => o.id)), repIds = new Set(rep.map(o => o.id));
+  const nextO = [...orders.map(o => repIds.has(o.id) ? rep.find(x => x.id === o.id) : o), ...add], keep = items.filter(i => !repIds.has(i.orderId)), ids = new Set(keep.map(i => i.id));
+  let free = 0; const more = [];
+  for (const i of I) {
+    if (i.orderId ? !take.has(i.orderId) : ids.has(i.id)) continue; // 건너뛴 주문의 검수 기록, 이미 있는 직접 추가 품목
+    if (!i.orderId) free++; if (ids.has(i.id)) i.id = uid(); ids.add(i.id); more.push(i);
+  }
+  const rounds = { ...cfg.rounds }; for (const id of take) if (R[id] && (repIds.has(id) || !rounds[id])) rounds[id] = R[id];
+  const skip = O.length - take.size, parts = [add.length && `주문 ${add.length}건 추가`, rep.length && `${rep.length}건 바꿈`, free && `검수 품목 ${free}개 추가`, skip && `${skip}건 건너뜀`].filter(Boolean);
+  if (!take.size && !free) { $('#dImp').close(); return toast('모두 이미 있는 내역이라 추가한 것이 없어요'); }
+  if (applyData(nextO, [...keep, ...more], rounds, parts.join(', ')) && take.size) { take.size === 1 && openO.add([...take][0]); setView('orders'); document.querySelector(`[data-oid="${CSS.escape([...take][0])}"]`)?.scrollIntoView({ block: 'center' }); }
+};
+let over = false; const overArm = v => { over = v; $('#impOver').textContent = v ? `한 번 더 누르면 지금 내역을 지우고 바꿔요` : '전체 덮어쓰기'; };
+$('#impOver').onclick = () => {
+  if (!over) { overArm(true); $('#impDup').hidden = false; $('#impDup').textContent = `지금 있는 주문 ${orders.length}건과 검수 품목 ${items.length}개가 모두 지워지고 파일 내용으로 바뀌어요.`; $('#impRepL').hidden = true; return; }
+  if (applyData(pack.O, pack.I, pack.R, `파일 내용으로 바꿨어요 (주문 ${pack.O.length}건, 검수 품목 ${pack.I.length}개)`)) setView(pack.O.length ? 'orders' : 'insp');
 };
 let arm = false; const armed = v => { arm = v; $('#clear').textContent = v ? '한 번 더 누르면 비워요' : '검수 목록 비우기'; };
 $('#clear').onclick = () => {
@@ -1098,10 +1166,11 @@ document.addEventListener('paste', e => {
 addEventListener('storage', e => { if (e.key === K_ITEMS) { items = readItems(); render(); } if (e.key === K_ORD) { orders = readOrders(); renderO(); refresh(); } if (e.key === K_SET) { const { view, scope } = cfg; cfg = { ...cfg, ...load(K_SET, {}), view, scope }; } });
 new ResizeObserver(() => document.documentElement.style.setProperty('--sh', $('#sticky').offsetHeight + 'px')).observe($('#sticky'));
 
-async function saveFile(f) {
-  // 홈 화면 앱(iOS)은 다운로드가 불안정해 공유 시트를 사용
-  if (navigator.standalone && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch {} return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+/* share=true: 폰·태블릿에서는 카톡·에어드롭 공유 시트를 먼저 띄우고, 안 되면 다운로드. 홈 화면 앱(iOS)은 다운로드가 불안정해 항상 공유 시트 */
+async function saveFile(f, share) {
+  let can = false; try { can = (navigator.standalone || (share && matchMedia('(pointer: coarse)').matches)) && !!navigator.canShare?.({ files: [f] }); } catch {}
+  if (can) { try { await navigator.share({ files: [f] }); return 'shared'; } catch (e) { if (e?.name === 'AbortError') return 'cancel'; } } // 직접 닫은 경우만 취소로 처리
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return 'saved';
 }
 
 /* ── 주문 내역 ── */
@@ -1151,7 +1220,8 @@ function card(o) {
   const sel = h('select', { className: 'in', ariaLabel: '배송 상태' }, ...ST.map(s => h('option', { value: s, selected: s === o.status }, s)));
   sel.onchange = () => { o.status = sel.value; saveO(); renderO(); };
   const act = h('div', { className: 'oa' }, sel, h('span', { className: 'prog num' }, L.length ? `검수 ${cnt}/${L.length}` + (iss ? ` · 이슈 ${iss}` : '') : ''),
-    h('button', { className: 'btn ' + (o.status === ST[4] ? '' : 'dark'), onclick: () => startInsp(o) }, o.status === ST[4] && L.length ? '검수 결과 보기' : '입고 검수하기'));
+    h('button', { className: 'btn ' + (o.status === ST[4] ? '' : 'dark'), onclick: () => startInsp(o) }, o.status === ST[4] && L.length ? '검수 결과 보기' : '입고 검수하기'),
+    h('button', { className: 'btn', onclick: async () => { const m = SAVED[await exportData('single', o)]; if (m) toast(m); } }, '이 주문 공유(.json)'));
   const el = h('article', { className: 'order' }, head, act); el.dataset.oid = o.id;
   if (open) el.append(h('div', { className: 'od' }, ...o.items.map(x => h('div', { className: 'oi t num' }, thumbBtn(x, saveThumb), h('span', {}, x.name || '(품명 없음)'), h('b', { className: 'rt' }, money(payOf(x), o.currency)),
     h('span', { className: 'sub' }, x.option || '옵션 없음'), h('span', { className: 'sub rt' }, `${money(x.price, o.currency)} × ${fmt(x.bundleCount)}묶음 · 묶음당 ${fmt(x.unitPerBundle)} · 총 ${fmt(x.totalOrdered)}개` + (x.shippingFee ? ` · 배송비 ${money(x.shippingFee, o.currency)}` : '')))),

@@ -17,7 +17,9 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`
 
 ## 데이터
 
-주문과 검수 기록은 브라우저별로 `localStorage`(`lotlog:` 접두사)에 저장되고 기기 사이에 동기화되지 않습니다. 설정의 백업 파일로 옮길 수 있습니다.
+주문과 검수 기록은 브라우저별로 `localStorage`(`lotlog:` 접두사)에 저장되고 기기 사이에 동기화되지 않습니다. 설정의 `데이터 내보내기 / 가져오기 (.json)`로 옮기고, 주문 카드의 `이 주문 공유`로 1건만 보낼 수 있습니다.
+
+파일 형식: `{ app: "lotlog", version: 1, type: "single" | "full", orders, items, rounds }` (`items`는 검수 기록). API 키는 포함되지 않지만 발주처·금액이 들어 있으니 공개된 곳에 올리지 마세요.
 
 ## 파일
 
