@@ -58,7 +58,7 @@ h1,h2,p{margin:0}
 .round select.in{flex:1 1 150px}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
 .chk input{width:20px;height:20px;accent-color:var(--ink);flex:none}
-@media(min-width:720px){.maintabs{flex:0 0 300px;order:0;margin-right:auto;margin-left:16px}.brand{flex:0 0 auto}.round .in,.round select.in{flex:0 1 260px}}
+@media(min-width:720px){.maintabs{flex:0 0 400px;order:0;margin-right:auto;margin-left:16px}.brand{flex:0 0 auto}.round .in,.round select.in{flex:0 1 260px}}
 
 /* 고정 대시보드 */
 .sticky{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top);padding-bottom:8px}
@@ -202,10 +202,10 @@ dialog::backdrop{background:#12181BA6}
 .note.warn{background:#FFF5C7}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #AEB8BA;border-radius:12px;min-height:132px;width:100%;background:var(--sunk);text-align:center;padding:16px}
 /* 파일을 끌어오는 동안: 놓을 수 있는 곳은 점선, 바로 위에 있는 곳은 안내 문구 */
-.dragging #bPhoto,.dragging #oPhoto,.dragging .th,.dragging #drop,.dragging #thBig{outline:2px dashed var(--over);outline-offset:2px}
-#bPhoto,#oPhoto,.th{position:relative}
+.dragging #bPhoto,.dragging #oAdd,.dragging .th,.dragging #drop,.dragging #thBig{outline:2px dashed var(--over);outline-offset:2px}
+#bPhoto,#oAdd,.th{position:relative}
 .dz::after{content:"여기에 놓아서 업로드";position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:4px;border:3px dashed var(--over);border-radius:inherit;background:#E0EAFCEB;color:var(--over);font-weight:700;font-size:20px;pointer-events:none}
-#bPhoto.dz::after,#oPhoto.dz::after{font-size:15px;border-width:2px;background:var(--over-bg)}
+#bPhoto.dz::after,#oAdd.dz::after{font-size:15px;border-width:2px;background:var(--over-bg)}
 .th.dz::after{content:"놓기";font-size:13px;border-width:2px}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
 .thumb{position:relative;flex:none}
@@ -317,7 +317,14 @@ body:not(.locked)>#login{display:none}
 .stp{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin-top:12px}.led{background:var(--sunk);border-radius:9px;padding:9px 11px;font-size:14px;margin-bottom:8px}.led b{white-space:nowrap}
 .vt.sm{font-size:13px}.vt.sm td,.vt.sm th{padding-left:3px;padding-right:3px}.vt .best{font-weight:800;color:var(--ok)}details.cmp{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}details.cmp summary{font-weight:700;font-size:14px;cursor:pointer;min-height:32px}
 .split{font-size:12px;font-weight:700;background:#E0EAFC;color:var(--over);border-radius:5px;padding:2px 6px;margin-left:6px;white-space:nowrap}
-@media(min-width:1280px){.tabs.ofil{flex:0 1 auto}}@media(min-width:1120px){#dStock{width:1080px}}@media(max-width:719px){#stTags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px -18px 6px;padding:0 18px}}
+@media(min-width:1280px){.tabs.ofil{flex:0 1 auto}}@media(max-width:719px){#stTags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px -12px 6px;padding:0 12px}}
+/* 재고·통계 탭 */
+@media(max-width:719px){.sr1.hd+.sr1{border-top:0}.stt .search{flex:1 1 84px}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px}.panel>.sr1:first-child,.panel>.mx:first-child{border-top:0}.panel h2{font-size:16px;font-weight:700;margin:10px 0 6px}#stList.gal{padding-top:14px}
+.sbar{position:sticky;bottom:0;z-index:15;display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:10px;margin-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px #0001}.sbar .grow{flex:1}
+body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+#vStats main{display:grid;gap:12px}@media(min-width:1000px){#vStats main{grid-template-columns:1fr 1fr;align-items:start}}
+#dAdd .db{display:grid;gap:8px}#dAdd .btn{justify-content:flex-start;min-height:56px;padding:8px 14px;white-space:normal;text-align:left}#dAdd small{display:block;font-weight:400;font-size:13px;color:var(--sub)}@media(min-width:720px){#dAdd{width:380px}}
 .dz2{border-color:var(--over);background:var(--over-bg)}
 .scb{position:relative;aspect-ratio:1;max-height:56dvh;margin:auto;background:#000;border-radius:12px;overflow:hidden}.scb video{width:100%;height:100%;object-fit:cover}.scb::after{content:"";position:absolute;inset:20%;border:3px solid var(--tag);border-radius:14px}
 .in.ask{border-color:#E3B800;background:#FFF9DF;box-shadow:0 0 0 1px #E3B800}
@@ -373,7 +380,7 @@ body:not(.locked)>#login{display:none}
 
 <header class="wrap top">
   <h1 class="brand">LotLog · 랏로그</h1>
-  <nav class="tabs maintabs" id="views" aria-label="화면"><button data-v="orders">주문 내역</button><button data-v="insp">입고 검수</button></nav>
+  <nav class="tabs maintabs" id="views" aria-label="화면"><button data-v="orders">주문</button><button data-v="insp">검수</button><button data-v="stock">재고</button><button data-v="stats">통계</button></nav>
   <span class="offb num" id="offB" role="status" hidden></span>
   <button class="btn icon" id="bSet" aria-label="설정"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
 </header>
@@ -438,14 +445,7 @@ body:not(.locked)>#login{display:none}
 
 <div id="vOrders" hidden>
 <div class="wrap tools print:hidden">
-  <button class="btn primary w-full sm:w-auto" id="oPhoto">+ 사진으로 주문 등록</button>
-  <button class="btn flex-1 sm:flex-none" id="oPaste">엑셀 복붙</button>
-  <button class="btn flex-1 sm:flex-none" id="oNew">직접 입력</button>
-  <button class="btn flex-1 sm:flex-none" id="oCsv">CSV 다운로드</button>
-  <button class="btn flex-1 sm:flex-none" id="oPrint">🖨️ 인쇄하기</button>
-  <button class="btn flex-1 sm:flex-none" data-imp>데이터 가져오기</button>
-  <button class="btn flex-1 sm:flex-none" id="bStock">재고 현황</button>
-  <button class="btn flex-1 sm:flex-none" id="bVend">공급처 통계</button>
+  <button class="btn primary w-full sm:w-auto" id="oAdd" aria-haspopup="dialog">+ 주문 등록</button>
 </div>
 <div class="sticky" id="oSticky"><div class="wrap">
   <section class="dash" aria-label="주문 요약"><dl class="stats num">
@@ -468,6 +468,24 @@ body:not(.locked)>#login{display:none}
 </main>
 </div>
 
+<div id="vStock" hidden><main class="wrap" aria-label="재고">
+  <div class="stt" id="stTools"><button class="btn" id="stOut">출고 CSV 차감</button><button class="btn" id="stCount">실사 체크</button><button class="btn" id="stKit">세트 관리</button><button class="btn" id="stExp">CSV 내보내기</button><button class="btn" id="stHist">이력</button><span class="kpi num" id="stKpi" hidden></span></div>
+  <div class="stt" id="stCt" hidden><div class="tabs num" id="stRecT" role="group" aria-label="실사 대상" style="flex:1 1 200px"><button data-v="0">전체</button><button data-v="1"></button></div><label class="chk"><input type="checkbox" id="stBlind">현재고 숨기기(블라인드)</label></div>
+  <p class="sum1 num" id="stSum"></p>
+  <div class="stt"><input class="search" id="stQ" type="search" placeholder="품명·옵션·위치 검색" aria-label="재고 검색" autocomplete="off" enterkeyhint="search"><div class="tabs" id="stView" role="group" aria-label="보기 방식"><button data-v="list">리스트</button><button data-v="gal">갤러리</button><button data-v="mx">매트릭스</button></div></div>
+  <div class="chips" id="stTags" role="group" aria-label="태그 필터"></div>
+  <div class="stt" id="stBufL" style="align-items:center"><button class="btn" id="stRec" style="flex:none">추천 안전재고 일괄 적용</button><label class="chk" style="font-size:13px"><input type="checkbox" id="stBuf">여유 1.2배</label></div>
+  <p id="stMsg" role="status" style="color:var(--ok)"></p>
+  <div class="panel"><div id="stList"></div></div>
+  <div class="sbar" id="stFoot" hidden><button class="btn" id="stStop">그만하기</button><span class="grow"></span><button class="btn dark" id="stShow">차이 확인</button><button class="btn primary" id="stApply" disabled>실사 차이 반영</button></div>
+  <div class="sbar" id="stPick" hidden><button class="btn" id="stUnpick">선택 해제</button><span class="grow"></span><button class="btn primary num" id="stRe"></button></div>
+</main></div>
+
+<div id="vStats" hidden><main class="wrap" aria-label="통계">
+  <section class="panel"><h2>공급처 통계</h2><table class="vt num" id="veList"></table><p class="sub mt-2" style="font-size:13px">평균 배송일은 주문일부터 도착일까지예요. 주문을 도착·검수중으로 바꾸면 도착일이 자동으로 들어가고, 주문을 고칠 때 바꿀 수 있어요.</p></section>
+  <section class="panel"><h2>수익성 TOP 10</h2><p class="sub" id="toInfo" style="font-size:13px;margin-bottom:6px"></p><table class="vt sm num" id="toList"></table></section>
+</main></div>
+
 <template id="tpl"><tr class="row">
   <td class="c-st"><span class="badge"></span></td>
   <td class="c-name"><div class="nm"><div><input class="in" data-f="name" placeholder="품명" aria-label="품명" autocomplete="off"><input class="in" data-f="option" placeholder="옵션 (색상·사이즈)" aria-label="옵션" autocomplete="off"></div></div></td>
@@ -480,6 +498,16 @@ body:not(.locked)>#login{display:none}
   <td class="c-why"><button class="whyopen" data-a="why">사유·메모 추가</button><div class="whybody"><div class="chips"></div><input class="in" data-f="memo" placeholder="메모" aria-label="사유 메모" autocomplete="off"></div></td>
   <td class="c-del"><button class="del" data-a="del" aria-label="행 삭제">×</button></td>
 </tr></template>
+
+<!-- 주문 등록 방법 고르기 -->
+<dialog id="dAdd" aria-labelledby="hAdd">
+  <div class="dh"><h2 id="hAdd">주문 등록</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db" style="padding-bottom:calc(16px + env(safe-area-inset-bottom))">
+    <button class="btn" id="oPhoto"><span>사진으로 등록 (AI)<small>주문 화면, 거래명세표, 영수증</small></span></button>
+    <button class="btn" id="oPaste"><span>엑셀 붙여넣기<small>엑셀에서 복사한 셀</small></span></button>
+    <button class="btn" id="oNew"><span>직접 입력<small>품목을 하나씩 적기</small></span></button>
+  </div>
+</dialog>
 
 <!-- 사진 등록 -->
 <dialog class="wide" id="dPhoto" aria-labelledby="hPhoto">
@@ -548,21 +576,6 @@ body:not(.locked)>#login{display:none}
 </dialog>
 
 <!-- 재고 현황 -->
-<dialog class="wide" id="dStock" aria-labelledby="hStock">
-  <div class="dh"><h2 id="hStock">재고 현황</h2><button class="del" data-close aria-label="닫기">×</button></div>
-  <div class="db">
-    <div class="stt" id="stTools"><button class="btn" id="stOut">출고 CSV 차감</button><button class="btn" id="stCount">실사 체크</button><span class="kpi num" id="stKpi" hidden></span><button class="btn" id="stRec">추천 안전재고 일괄 적용</button><button class="btn" id="stKit">세트 관리</button><button class="btn" id="stTop">수익성 TOP</button><button class="btn" id="stExp">CSV 내보내기</button><button class="btn" id="stHist">이력</button></div>
-    <div class="stt" id="stCt" hidden><div class="tabs num" id="stRecT" role="group" aria-label="실사 대상" style="flex:1 1 200px"><button data-v="0">전체</button><button data-v="1"></button></div><label class="chk"><input type="checkbox" id="stBlind">현재고 숨기기(블라인드)</label></div>
-    <p class="sum1 num" id="stSum"></p>
-    <div class="stt"><input class="search" id="stQ" type="search" placeholder="품명·옵션·위치 검색" aria-label="재고 검색" autocomplete="off" enterkeyhint="search"><div class="tabs" id="stView" role="group" aria-label="보기 방식"><button data-v="list">리스트</button><button data-v="gal">갤러리</button><button data-v="mx">매트릭스</button></div></div>
-    <div class="chips" id="stTags" role="group" aria-label="태그 필터"></div>
-    <label class="chk" id="stBufL" style="font-size:13px"><input type="checkbox" id="stBuf">추천값에 여유 1.2배 더하기</label>
-    <p id="stMsg" role="status" style="color:var(--ok)"></p>
-    <div id="stList"></div>
-  </div>
-  <div class="df" id="stFoot" hidden><button class="btn" id="stStop">그만하기</button><span class="grow"></span><button class="btn dark" id="stShow">차이 확인</button><button class="btn primary" id="stApply" disabled>실사 차이 반영</button></div>
-  <div class="df" id="stPick" hidden><button class="btn" id="stUnpick">선택 해제</button><span class="grow"></span><button class="btn primary num" id="stRe"></button></div>
-</dialog>
 <dialog id="dItem" aria-labelledby="itName">
   <div class="dh"><h2 id="itName"></h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db" id="itBody"></div>
@@ -589,10 +602,6 @@ body:not(.locked)>#login{display:none}
     <h3>주문별 원가</h3><div id="coList"></div><details class="cmp" id="coCmp" open hidden><summary>공급처별 단가 비교</summary><table class="vt sm num"></table><p class="sub" style="font-size:12px">단가는 낱개 1개 값이에요. 가장 싼 실제 원가와 가장 낮은 불량률을 진하게 표시해요.</p></details></div>
   <div class="df"><button class="btn primary" id="coSave">저장</button></div>
 </dialog>
-<dialog id="dVend" aria-labelledby="hVend">
-  <div class="dh"><h2 id="hVend">공급처 통계</h2><button class="del" data-close aria-label="닫기">×</button></div>
-  <div class="db"><table class="vt num" id="veList"></table><p class="sub mt-2" style="font-size:13px">평균 배송일은 주문일부터 도착일까지예요. 주문을 도착·검수중으로 바꾸면 도착일이 자동으로 들어가고, 주문을 고칠 때 바꿀 수 있어요.</p></div>
-</dialog>
 <dialog id="dLabel" aria-labelledby="hLabel">
   <div class="dh"><h2 id="hLabel">QR 라벨</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db"><div id="laPrev"></div><div class="hf"><label><span class="lab">보관 위치 (선택)</span><input class="in" id="laLoc" maxlength="30" autocomplete="off"></label><label><span class="lab">라벨 크기</span><select class="in" id="laSize"><option value="50x30">50 × 30mm</option><option value="40x30">40 × 30mm</option><option value="60x40">60 × 40mm</option></select></label><label><span class="lab">장수</span><input class="in n" id="laN" inputmode="numeric" value="1" autocomplete="off"></label></div></div>
@@ -615,10 +624,6 @@ body:not(.locked)>#login{display:none}
   <div class="dh"><h2 id="hSub">빠른 차감</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db"><p><b id="suName"></b> <span class="sub num" id="suNow"></span></p><div class="chips" id="suWhy" role="group" aria-label="사유" style="margin-top:12px"></div><div class="stp"><button class="step" id="suM" aria-label="1 줄이기">−</button><input class="in n" id="suQ" inputmode="numeric" aria-label="차감 수량" autocomplete="off" style="text-align:center"><button class="step" id="suP" aria-label="1 늘리기">+</button></div></div>
   <div class="df"><button class="btn primary num" id="suGo">차감</button></div>
-</dialog>
-<dialog id="dTop" aria-labelledby="hTop">
-  <div class="dh"><h2 id="hTop">수익성 TOP 10</h2><button class="del" data-close aria-label="닫기">×</button></div>
-  <div class="db"><p class="sub" id="toInfo" style="font-size:13px;margin-bottom:6px"></p><table class="vt sm num" id="toList"></table></div>
 </dialog>
 <dialog id="dExp" aria-labelledby="hExp">
   <div class="dh"><h2 id="hExp">CSV 내보내기</h2><button class="del" data-close aria-label="닫기">×</button></div>
@@ -686,6 +691,16 @@ body:not(.locked)>#login{display:none}
 <dialog id="dSet" aria-labelledby="hSet">
   <div class="dh"><h2 id="hSet">설정</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db">
+    <section class="set"><h3>데이터·출력</h3>
+      <div class="flex flex-wrap gap-2">
+        <button class="btn" id="oPrint">🖨️ 주문 내역 인쇄하기</button>
+        <button class="btn" id="oCsv">주문 CSV 다운로드</button>
+        <button class="btn" data-imp>데이터 가져오기 (.json)</button>
+        <button class="btn" id="exp">데이터 내보내기 (.json)</button>
+        <button class="btn" id="tsv">검수 결과를 엑셀용으로 복사</button>
+      </div>
+      <p class="mt-2" id="setMsg" role="status"></p>
+    </section>
     <section class="set"><h3>계정과 동기화</h3>
       <p style="overflow-wrap:anywhere"><b id="sMail"></b></p>
       <p class="sub num" id="sSync" role="status" style="font-size:14px;margin:2px 0 10px"></p>
@@ -708,16 +723,12 @@ body:not(.locked)>#login{display:none}
     <section class="set"><h3>검수</h3>
       <label class="line"><input type="checkbox" id="deduct"><span>불량을 늘리면 정상 수량에서 자동으로 빼기</span></label>
     </section>
-    <section class="set"><h3>데이터</h3>
+    <section class="set"><h3>데이터 정리</h3>
       <div class="flex flex-wrap gap-2">
         <button class="btn" data-demo>데모 데이터 불러오기</button>
-        <button class="btn" id="tsv">검수 결과를 엑셀용으로 복사</button>
-        <button class="btn" id="exp">데이터 내보내기 (.json)</button>
-        <button class="btn" data-imp>데이터 가져오기 (.json)</button>
         <button class="btn" id="thClear" style="color:var(--bad)">썸네일만 모두 비우기</button>
         <button class="btn" id="clear" style="color:var(--bad)">검수 목록 비우기</button>
       </div>
-      <p class="mt-2" id="setMsg" role="status"></p>
       <p class="sub num" style="font-size:13px;margin-top:10px" id="verTxt"></p>
     </section>
   </div>
@@ -1181,7 +1192,7 @@ const demo = () => [
   { name: '곰돌이 레진 파츠', option: '브라운 2cm', bundleCount: 2, unitPerBundle: 100, ok: 205 },
   { name: '랍스터 고리 (龙虾扣)', option: '골드 38mm', bundleCount: 5, unitPerBundle: 20 }
 ];
-document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { $('#dSet').close(); if (cfg.view === 'orders') return demoOrders(); hold(addItems(demo().map(x => ({ ...x, orderId: '' })), '데모 데이터를 추가했어요').map(i => 'item:' + i.id)); scrollTo(0, 0); });
+document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { $('#dSet').close(); if (cfg.view !== 'insp') { if (cfg.view !== 'orders') setView('orders'); return demoOrders(); } hold(addItems(demo().map(x => ({ ...x, orderId: '' })), '데모 데이터를 추가했어요').map(i => 'item:' + i.id)); scrollTo(0, 0); });
 
 /* ── 설정 ── */
 const modelOf = p => cfg.models[p] || MODELS[p][0];
@@ -1410,6 +1421,7 @@ function itemRow(x, { price, cur, change, del, drop }) { // 사진 미리보기�
   if (drop) d.append(h('button', { className: 'del rm', ariaLabel: '품목 삭제', onclick: drop }, '×'));
   upd(); return d;
 }
+$('#oAdd').onclick = () => $('#dAdd').showModal(); $('#dAdd').addEventListener('click', e => { if (e.target === $('#dAdd') || e.target.closest('.btn')) $('#dAdd').close(); }, true); // 고르면 메뉴부터 닫고 원래 창을 엶
 $('#bPhoto').onclick = $('#oPhoto').onclick = () => { showErr(''); paintPhoto(); $('#dPhoto').showModal(); };
 $('#drop').onclick = () => $('#file').click();
 $('#file').onchange = e => { addPics(e.target.files); e.target.value = ''; };
@@ -1462,7 +1474,7 @@ const ONLY_IMG = '이미지 파일만 올릴 수 있어요.', hasFiles = e => [.
 function dropZone(el) {
   const top = [...document.querySelectorAll('dialog[open]')].pop(), at = $('#dThumb').open ? $('#dThumb') : top; if (!sess || !el?.closest) return null;
   if (at?.id === 'dThumb') return at; const th = el.closest('.th'); if (th && (!at || at.contains(th))) return th;
-  return at ? (at.id === 'dPhoto' ? at : null) : el.closest('#bPhoto,#oPhoto');
+  return at ? (at.id === 'dPhoto' ? at : null) : el.closest('#bPhoto,#oAdd');
 }
 let dzAt = null, dzT;
 function markZone(z) { if (dzAt !== z) { dzAt?.classList.remove('dz'); z?.classList.add('dz'); dzAt = z; } }
@@ -1486,7 +1498,7 @@ addEventListener('drop', e => {
 
 /* 어디서든 Ctrl+V: 이미지는 사진 등록, 표 텍스트는 엑셀 입력으로 */
 document.addEventListener('paste', e => {
-  if (!sess) return;
+  if (!sess || onStock() || onStats()) return;
   const open = document.querySelector('dialog[open]'), files = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')), text = e.clipboardData?.getData('text/plain') || '';
   const table = text.includes('\t'); // 엑셀은 표를 이미지로도 함께 복사하므로 텍스트 우선
   if (files.length && !table && (!open || open.id === 'dPhoto') && !ctl) { e.preventDefault(); return addPics(files); }
@@ -1648,9 +1660,9 @@ $('#blank').onchange = e => { cfg.blank = e.target.checked; saveCfg(); };
 
 /* 화면 전환 */
 function setView(v) {
-  cfg.view = v; saveCfg(); $('#vInsp').hidden = v !== 'insp'; $('#vOrders').hidden = v !== 'orders';
+  cfg.view = v; saveCfg(); $('#vInsp').hidden = v !== 'insp'; $('#vOrders').hidden = v !== 'orders'; $('#vStock').hidden = v !== 'stock'; $('#vStats').hidden = v !== 'stats';
   document.querySelectorAll('#views button').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  scrollTo(0, 0); if (v === 'orders') renderO(); else refresh();
+  scrollTo(0, 0); if (v === 'orders') renderO(); else if (v === 'stock') enterStock(); else if (v === 'stats') { flushLog(); paintVend(); paintTop(); } else refresh();
 }
 $('#views').onclick = e => { if (e.target.dataset.v) setView(e.target.dataset.v); };
 
@@ -1665,9 +1677,9 @@ const inkW = (t, pt, bold) => { const c = inkW.c ||= h('canvas').getContext('2d'
 const fitCol = (head, vals, bold) => Math.ceil((Math.max(...head.split(' ').map(t => inkW(t, 7.5, 1)), ...vals.map(t => inkW(t, 8.5, bold))) + 3) * 10) / 10;
 const memoCell = a => cell(a.filter(Boolean).join(', '), 'memo'); // 사유가 여러 개면 쉼표로 이어 쓰고 칸 너비에 맞춰 자동 줄바꿈
 const PAGE = 189.5, share = (w, memo) => { const rest = PAGE - w.reduce((a, x) => a + x, 0); return Math.round(rest * memo * 10) / 10; }; // 남는 폭을 품명과 비고가 나눠 가짐
-function buildPrint() {
+function buildPrint(kind = cfg.view === 'insp' ? 'insp' : 'orders') {
   const P = $('#print');
-  if (cfg.view === 'orders') {
+  if (kind === 'orders') {
     const list = shownOrders(), all = list.flatMap(o => o.items.map(x => [x, o.currency])), least = [...new Set(list.map(o => money(999999, o.currency)))];
     const Q = (t, base, f) => fitCol(t, [base, ...all.map(([x]) => fmt(f(x)))]), M = (t, f, sum) => fitCol(t, [...least, ...all.map(([x, c]) => money(f(x), c)), ...(sum ? list.map(o => money(sum(o), o.currency)) : [])], !!sum);
     const w = [M('단가', x => x.price), Q('묶음', '99', x => x.bundleCount), Q('묶음당', '999', x => x.unitPerBundle), Q('총 수량', '99', x => x.totalOrdered), M('상품 금액', goodsOf, goods), M('배송비', x => x.shippingFee, shipping), M('결제 금액', payOf, amount)];
@@ -1693,14 +1705,15 @@ function buildPrint() {
 }
 let ready = false;
 addEventListener('beforeprint', () => { if (sess && !ready) buildPrint(); }); // Ctrl+P로 뽑아도 같은 양식
-$('#bPrint').onclick = $('#oPrint').onclick = async () => {
-  await signThumbs(); buildPrint(); const im = [...document.querySelectorAll('#print img')]; // 썸네일이 빈칸으로 찍히지 않게 먼저 디코딩
+$('#bPrint').onclick = $('#oPrint').onclick = async e => {
+  const kind = e.currentTarget.id === 'bPrint' ? 'insp' : 'orders'; $('#dSet').close(); await signThumbs(); buildPrint(kind); const im = [...document.querySelectorAll('#print img')]; // 썸네일이 빈칸으로 찍히지 않게 먼저 디코딩
   if (im.length) await Promise.race([Promise.allSettled(im.map(x => x.decode())), new Promise(f => setTimeout(f, 5000))]);
   ready = true; try { window.print(); } finally { ready = false; }
 };
 
 /* ── 주문 CSV ── */
 $('#oCsv').onclick = () => {
+  $('#dSet').close();
   const list = shownOrders(); if (!list.length) return toast('내보낼 주문이 없어요');
   // 긴 번호는 엑셀이 지수로 바꾸지 않게 탭을 붙이고, 수식으로 읽힐 글자는 무력화
   const T = v => /^[=+\-@]/.test(v) ? "'" + v : v, L = v => v ? '\t' + v : '', q = v => `"${String(v).replace(/"/g, '""')}"`;
@@ -1767,7 +1780,7 @@ function flushLog() {
   for (const [c, x] of mv) { const e = stock.list[c]; if (!e || [...now.values()].some(y => y.code === c)) continue; const n = entry(x); for (const k of ['min', 'max', 'loc', 'tag', 'sp', 'fee']) if (e[k] != null) { n[k] ??= e[k]; delete e[k]; } if (e.adj) { const q = e.adj; addOp({ code: c, name: e.name, option: e.option }, 'mv', -q, '품명 변경'); addOp(x, 'mv', q, `${e.name}에서 옮김`); } ch = true; } // 품명을 고치면 조정·안전재고도 따라감
   if (D.length > 40) stock.log[uid()] = { t: Date.now(), w: whoAmI(), c: '', n: `여러 품목 ${D.length}개`, k: 'in', q: D.reduce((a, x) => a + x[1], 0) || 1, m: '한꺼번에 변경' };
   else for (const [x, q, m, s] of D) { const old = Object.entries(stock.log).find(([, e]) => e.k === 'in' && e.s === s && e.c === x.code && e.w === whoAmI() && Date.now() - e.t < 6e5); if (!old) addOp(x, 'in', q, m, s); else if (old[1].q + q) Object.assign(old[1], { q: old[1].q + q, t: Date.now() }); else delete stock.log[old[0]]; } // 10분 안에 같은 칸을 고치면 한 줄로 모음
-  if (ch) { stock = normStock(stock); saveStk(); if ($('#dStock').open) paintStock(); }
+  if (ch) { stock = normStock(stock); saveStk(); if (onStock()) paintStock(); }
 }
 addEventListener('pagehide', flushLog);
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (d.contains($('#toast'))) toastHome(); }));
@@ -1881,13 +1894,14 @@ function paintStock() {
   }
   paintCount(M);
 }
-const openStock = () => { flushLog(); counting = null; $('#stQ').value = ''; sTag = sKind = ''; picked.clear(); paintStock(); $('#dStock').showModal(); signThumbs().then(fillThumbs); };
-$('#bStock').onclick = openStock; $('#stQ').oninput = paintStock; $('#stView').onclick = e => { if (e.target.dataset.v) { cfg.stGal = e.target.dataset.v === 'mx' ? 'mx' : e.target.dataset.v === 'gal'; saveCfg(); paintStock(); } };
+const onStock = () => cfg.view === 'stock', onStats = () => cfg.view === 'stats';
+function enterStock() { flushLog(); paintStock(); signThumbs().then(fillThumbs); } // 탭을 옮겨 다녀도 검색·필터·실사 입력은 그대로 둠
+const openStock = k => { if (!counting?.size) counting = null; $('#stQ').value = ''; sTag = ''; sKind = k; setView('stock'); }; // '오늘 챙길 것'에서 필터를 켠 채로 열기
+ $('#stQ').oninput = paintStock; $('#stView').onclick = e => { if (e.target.dataset.v) { cfg.stGal = e.target.dataset.v === 'mx' ? 'mx' : e.target.dataset.v === 'gal'; saveCfg(); paintStock(); } };
 $('#stBuf').onchange = e => { cfg.buf = e.target.checked; saveCfg(); paintStock(); };
 $('#stHist').onclick = () => openHist(''); $('#stCount').onclick = () => { counting = new Map(); cWhy.clear(); cPic.clear(); cAi.clear(); cRec = cShown = false; sTag = sKind = ''; paintStock(); };
 $('#stRecT').onclick = e => { if (e.target.dataset.v) { cRec = e.target.dataset.v === '1'; paintStock(); } }; $('#stBlind').onchange = e => { cfg.blind = e.target.checked; cShown = false; saveCfg(); paintStock(); }; $('#stShow').onclick = () => { cShown = true; paintStock(); };
 $('#stStop').onclick = () => { if (counting.size && !confirm('입력한 실제 수량을 버리고 나갈까요?')) return; counting = null; paintStock(); };
-$('#dStock').addEventListener('cancel', e => { if (counting?.size) { e.preventDefault(); $('#stStop').click(); } });
 $('#stApply').onclick = () => {
   if (hiding()) return; if ([...cPic.values()].includes('wait')) return toast('사진을 올리는 중이에요. 잠시 뒤 다시 눌러 주세요.');
   flushLog(); const M = inventory(), C = [...counting].map(([c, v]) => [M.get(c), v]).filter(([g]) => g), D = C.filter(([g, v]) => v !== g.now); if (!C.length) return; const kpi = () => { stock.kpi = { t: Date.now(), ok: C.length - D.length, n: C.length }; };
@@ -1911,7 +1925,7 @@ $('#adSave').onclick = () => {
   flushLog(); const g = got1(adC); if (!g) return $('#dAdj').close(); const n = int($('#adQ').value) || 0, e = entry(g), put1 = (k, v) => { if (v === '' || v == null) delete e[k]; else e[k] = v; };
   const lo = int($('#adMin').value), hi = int($('#adMax').value); if (hi && lo !== null && hi < lo) return toast('최대 재고는 안전재고 기준보다 커야 해요'); put1('min', lo); put1('max', hi || null); put1('loc', $('#adLoc').value.trim()); const t = $('#adTag').value.trim(); put1('tag', t === NOTAG ? '' : t); addOp(g, 'adj', n * adS, $('#adMemo').value.trim()); saveStk(); $('#dAdj').close(); repaintInv(); toast('저장했어요');
 };
-function repaintInv() { if ($('#dStock').open && !(counting && $('#stList').contains(document.activeElement))) paintStock(); if ($('#dItem').open) paintItem(); if ($('#dVend').open) paintVend(); }
+function repaintInv() { if (onStock() && !(counting && $('#stList').contains(document.activeElement))) paintStock(); if ($('#dItem').open) paintItem(); if (onStats()) { paintVend(); paintTop(); } }
 
 /* 이력 */
 let hiC = '', hiM = 0;
@@ -1954,7 +1968,6 @@ $('#coSave').onclick = () => { const g = got1(coC); if (g) { const e = entry(g),
 
 /* 공급처 통계 */
 const paintVend = () => $('#veList').replaceChildren(h('thead', {}, h('tr', {}, ...['발주처', '건수', '불량률', '평균 배송일', '미해결 이슈'].map(t => h('th', {}, t)))), h('tbody', {}, ...vendors().map(v => h('tr', {}, h('td', {}, h('b', {}, v.name), h('small', { className: 'sub' }, amounts(v.list))), h('td', {}, fmt(v.list.length)), h('td', { className: v.rate >= 5 ? 'hot' : '' }, v.rate === null ? '-' : v.rate.toFixed(1) + '%'), h('td', {}, v.lead === null ? '-' : fmt(Math.round(v.lead * 10) / 10) + '일'), h('td', { className: v.pend ? 'hot' : '' }, fmt(v.pend))))));
-$('#bVend').onclick = () => { paintVend(); $('#dVend').showModal(); };
 
 /* 품목 상세: 갤러리 카드와 QR 스캔이 함께 씀 */
 let itC = '';
@@ -2019,7 +2032,7 @@ $('#dScan').addEventListener('close', camOff); document.addEventListener('visibi
 /* 오늘 챙길 것 */
 let toT; const todaySoon = () => { clearTimeout(toT); toT = setTimeout(paintToday, 250); };
 function paintToday() {
-  const B = $('#today'); B.hidden = !sess || !(orders.length || items.length); if (B.hidden) return; const G = [...grade(inventory()).values()].filter(inStock), n = k => G.filter(g => isKind(g, k)).length, go = k => () => { openStock(); sKind = k; paintStock(); };
+  const B = $('#today'); B.hidden = !sess || !(orders.length || items.length); if (B.hidden) return; const G = [...grade(inventory()).values()].filter(inStock), n = k => G.filter(g => isKind(g, k)).length, go = k => () => openStock(k);
   const L = [['재발주', n('low'), go('low')], ['미해결 이슈', items.filter(pending).length, () => { oTab = UNSOLVED; $('#oq').value = ''; setView('orders'); $('#oTabs').scrollLeft = 9999; if (!shownOrders().length) { oTab = 'all'; cfg.scope = 'free'; resetF(); setView('insp'); render(); } }], ['장기재고', n('old'), go('old')], ['과잉', n('over'), go('over')]].filter(x => x[1]);
   B.firstElementChild.replaceChildren(...(L.length ? [h('b', {}, '오늘 챙길 것'), ...L.map(([t, c, f]) => h('button', { onclick: f }, `${t} ${fmt(c)}건`))] : ['모든 재고·이슈가 안정적이에요']));
 }
@@ -2040,12 +2053,12 @@ function matrix(list) {
 }
 
 /* 수익성 TOP: 개당 순이익 × 최근 30일 CSV출고 수량. 일별 출고량에는 수동 차감도 섞여 있어 이력에서 빼 줌 */
-$('#stTop').onclick = () => {
-  flushLog(); const now = Date.now(), from = today(new Date(now - 29 * DAY)), undone = new Set(Object.values(stock.log).filter(e => e.k === 'undo').map(e => e.s)), hand = new Map(); for (const [id, e] of Object.entries(stock.log)) if (e.k === 'adj' && e.q < 0 && !undone.has(id) && today(new Date(e.t)) >= from) hand.set(e.c, (hand.get(e.c) || 0) - e.q);
+function paintTop() {
+  const now = Date.now(), from = today(new Date(now - 29 * DAY)), undone = new Set(Object.values(stock.log).filter(e => e.k === 'undo').map(e => e.s)), hand = new Map(); for (const [id, e] of Object.entries(stock.log)) if (e.k === 'adj' && e.q < 0 && !undone.has(id) && today(new Date(e.t)) >= from) hand.set(e.c, (hand.get(e.c) || 0) - e.q);
   let miss = 0; const L = []; for (const g of inventory().values()) { const n = Object.entries(g.e.out || {}).reduce((a, [d, q]) => a + (d >= from ? q : 0), 0) - (hand.get(g.code) || 0); if (n <= 0) continue; const p = g.e.sp, u = unit(g); if (!p || !u) { miss++; continue; } const one = p * (1 - (g.e.fee ?? 5.5) / 100) - u; L.push({ g, n, one, all: one * n, r: one / p * 100 }); }
   L.sort((a, b) => b.all - a.all); $('#toInfo').textContent = '최근 30일 CSV출고 기준 예상 순이익이에요.' + (miss ? ` (판매가·원가 미입력 ${miss}건 제외)` : '');
-  $('#toList').replaceChildren(...(L.length ? [h('thead', {}, h('tr', {}, ...['품목', '출고', '개당', '누적 순이익', '마진율'].map(t => h('th', {}, t)))), h('tbody', {}, ...L.slice(0, 10).map((x, k) => h('tr', {}, h('td', {}, h('b', {}, `${k + 1}. ${x.g.name}`), x.g.option ? h('small', { className: 'sub' }, x.g.option) : null), h('td', {}, fmt(x.n)), h('td', {}, won(x.one)), h('td', { className: x.all < 0 ? 'hot' : '' }, won(x.all)), h('td', {}, x.r.toFixed(1) + '%'))))] : [h('tbody', {}, h('tr', {}, h('td', {}, 'CSV로 출고한 품목에 판매가와 원가가 있으면 여기에 순위가 나와요.')))])); $('#dTop').showModal();
-};
+  $('#toList').replaceChildren(...(L.length ? [h('thead', {}, h('tr', {}, ...['품목', '출고', '개당', '누적 순이익', '마진율'].map(t => h('th', {}, t)))), h('tbody', {}, ...L.slice(0, 10).map((x, k) => h('tr', {}, h('td', {}, h('b', {}, `${k + 1}. ${x.g.name}`), x.g.option ? h('small', { className: 'sub' }, x.g.option) : null), h('td', {}, fmt(x.n)), h('td', {}, won(x.one)), h('td', { className: x.all < 0 ? 'hot' : '' }, won(x.all)), h('td', {}, x.r.toFixed(1) + '%'))))] : [h('tbody', {}, h('tr', {}, h('td', {}, 'CSV로 출고한 품목에 판매가와 원가가 있으면 여기에 순위가 나와요.')))]));
+}
 
 /* 정산용 CSV */
 const csvFile = (name, R) => { const T = v => typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v, q = v => `"${String(v ?? '').replace(/"/g, '""')}"`; return new File(['\ufeff' + R.map((r, n) => r.map(v => q(n ? T(v) : v)).join(',')).join('\r\n')], name, { type: 'text/csv' }); }; // BOM: 엑셀에서 한글이 깨지지 않게
@@ -2105,7 +2118,7 @@ $('#stRe').onclick = () => {
 };
 $('#reGo').onclick = () => {
   const list = reG.map(v => normO({ date: today(), supplier: v.supplier, currency: v.cur, status: WAIT, items: v.L.filter(x => x.n).map(({ g, u, n, price }) => ({ name: g.name, option: g.option, bundleCount: n, unitPerBundle: u, totalOrdered: n * u, price, thumbUrl: g.pic?.thumbUrl, thumbPath: g.pic?.thumbPath })) })).filter(o => o.items.length); if (!list.length) return; const ids = new Set(list.map(o => o.id));
-  orders.push(...list); saveO(); picked.clear(); $('#dRe').close(); $('#dStock').close(); if (cfg.view !== 'orders') setView('orders'); oTab = WAIT; $('#oq').value = ''; renderO(); toTop(); toast(`발주대기 주문 ${list.length}건을 만들었어요`, () => { orders = orders.filter(o => !ids.has(o.id)); items = items.filter(i => !ids.has(i.orderId)); if (oTab === WAIT) oTab = 'all'; save(); saveO(); render(); renderO(); });
+  orders.push(...list); saveO(); picked.clear(); $('#dRe').close(); if (cfg.view !== 'orders') setView('orders'); oTab = WAIT; $('#oq').value = ''; renderO(); toTop(); toast(`발주대기 주문 ${list.length}건을 만들었어요`, () => { orders = orders.filter(o => !ids.has(o.id)); items = items.filter(i => !ids.has(i.orderId)); if (oTab === WAIT) oTab = 'all'; save(); saveO(); render(); renderO(); });
 };
 
 /* 출고 CSV 차감 */
@@ -2413,7 +2426,7 @@ function askLogin(msg) { $('#lMsg').textContent = msg || note() || '로그인하
 function enter(session) {
   sess = session; if (!S.init) { rowIds().forEach(id => { if (!S.base[id]) S.held[id] = 1; }); S.init = true; saveS(); } // 로그인 기능이 생기기 전 기록은 확인 없이 공용 목록에 올리지 않음
   $('#sMail').textContent = session.user?.email || ''; $('#lPw').value = ''; document.body.classList.remove('locked');
-  if (lastSync || Object.keys(S.base).length) seen = snap(); render(); renderO(); setView(cfg.view === 'orders' ? 'orders' : 'insp'); todaySoon(); sync();
+  if (lastSync || Object.keys(S.base).length) seen = snap(); render(); renderO(); setView(['orders', 'stock', 'stats'].includes(cfg.view) ? cfg.view : 'insp'); todaySoon(); sync();
 }
 async function boot() {
   $('#lRetry').hidden = true; $('#lForm').hidden = true; $('#lMsg').textContent = '불러오는 중…';
