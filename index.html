@@ -252,6 +252,12 @@ body:not(.locked)>#login{display:none}
 .oh .only{font-size:12px;font-weight:700;background:#FFF0B0;color:#5C4700;border-radius:5px;padding:2px 6px;margin-right:6px;white-space:nowrap}
 .bar2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .bar2 .btn{flex:none}
+/* 이슈 관리 (미송·교환·환불) */
+.isb{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:12px;font-weight:600;min-height:30px;padding:0 8px;margin-top:4px;white-space:nowrap;color:#48535A}
+.isb.pending{background:var(--bad-bg);border-color:#E9A8A2;color:var(--bad)}.isb.resolved{background:var(--ok-bg);border-color:#A8D8BE;color:var(--ok)}
+@media(pointer:coarse){.isb{min-height:38px;padding:0 10px}}
+.oi .isl{grid-column:2/-1}
+#dIssue .tabs{flex:none;margin-bottom:12px}
 /* 제품 썸네일 */
 .nm{display:flex;gap:10px;align-items:center}.nm>div{flex:1 1 0;min-width:0}
 .th{flex:none;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;color:#7C888D}
@@ -419,7 +425,7 @@ body:not(.locked)>#login{display:none}
   <td class="c-t"><span class="lab">총 발주(낱개)</span><input class="in n" data-f="totalOrdered" inputmode="numeric" aria-label="총 발주 낱개" autocomplete="off"><button class="reset num" data-a="reset" hidden></button></td>
   <td class="c-ok"><span class="lab">정상 수량</span><div class="pair"><input class="in n" data-f="ok" inputmode="numeric" placeholder="–" aria-label="정상 수량" autocomplete="off"><button class="okbtn" data-a="ok">전량 OK</button></div><button class="restbtn num" data-a="rest" hidden></button></td>
   <td class="c-bad"><span class="lab">불량 수량</span><div class="pair"><button class="step" data-a="minus" aria-label="불량 1 감소">−1</button><input class="in n" data-f="bad" inputmode="numeric" placeholder="0" aria-label="불량 수량" autocomplete="off"><button class="step plus" data-a="plus" aria-label="불량 1 증가">+1</button></div></td>
-  <td class="c-diff"><span class="lab">차이</span><span class="diff"></span></td>
+  <td class="c-diff"><span class="lab">차이</span><span class="diff"></span><button class="isb" data-a="issue" hidden></button></td>
   <td class="c-why"><button class="whyopen" data-a="why">사유·메모 추가</button><div class="whybody"><div class="chips"></div><input class="in" data-f="memo" placeholder="메모" aria-label="사유 메모" autocomplete="off"></div></td>
   <td class="c-del"><button class="del" data-a="del" aria-label="행 삭제">×</button></td>
 </tr></template>
@@ -484,6 +490,18 @@ body:not(.locked)>#login{display:none}
     <div class="note err mt-3" id="impErr" role="alert" hidden></div>
   </div>
   <div class="df" style="flex-wrap:wrap"><button class="btn" id="impOver" style="color:var(--bad)">전체 덮어쓰기</button><span class="grow"></span><button class="btn primary" id="impMerge">기존 내역에 추가(병합)</button></div>
+</dialog>
+
+<!-- 이슈 관리 -->
+<dialog id="dIssue" aria-labelledby="hIssue">
+  <div class="dh"><h2 id="hIssue">이슈 관리</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db">
+    <p style="margin-bottom:12px"><b id="isName"></b> <span class="sub num" id="isNum"></span></p>
+    <span class="lab">유형</span><div class="tabs" id="isType" role="group" aria-label="유형"></div>
+    <span class="lab">상태</span><div class="tabs" id="isStat" role="group" aria-label="상태"><button data-v="pending">처리대기</button><button data-v="resolved">처리완료</button></div>
+    <label><span class="lab">메모</span><input class="in" id="isMemo" maxlength="100" placeholder="예: 셀러 재발송 예정, 부분환불 신청" autocomplete="off" enterkeyhint="done"></label>
+  </div>
+  <div class="df"><button class="btn" id="isClear" style="color:var(--bad)">이슈 지우기</button><span class="grow"></span><button class="btn primary" id="isSave">저장</button></div>
 </dialog>
 
 <!-- 엑셀 -->
@@ -583,12 +601,15 @@ const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.creat
 // 직접 만든 작은 이미지 Data URL만 허용 (가져온 파일로 다른 주소가 들어오는 것 방지)
 const okThumb = v => typeof v === 'string' && v.length < 60000 && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
 const okPath = v => typeof v === 'string' && v.length < 200 && /^[\w-]+(\/[\w-]+)*\.(webp|jpe?g|png)$/.test(v) ? v : '';
+/* 선택 필드: 이슈를 지정한 품목에만 붙음. 없는 품목은 필드 자체가 없어 기존 데이터와 똑같은 모양 */
+const ISSUE = ['issueStatus', 'issueType', 'issueMemo'], ITYPES = ['미송', '교환', '환불', '재발송'];
+const issueOf = o => ['pending', 'resolved'].includes(o.issueStatus) ? { issueStatus: o.issueStatus, issueType: ITYPES.includes(o.issueType) ? o.issueType : '', issueMemo: str(o.issueMemo).slice(0, 100) } : {};
 function norm(o = {}) {
   const b = int(o.bundleCount) ?? 1, u = int(o.unitPerBundle) ?? 1;
   return { id: str(o.id) || uid(), thumbUrl: okThumb(o.thumbUrl), thumbPath: okPath(o.thumbPath), name: str(o.name), option: str(o.option), bundleCount: b, unitPerBundle: u,
     totalOrdered: int(o.totalOrdered) ?? b * u, ok: o.ok == null || o.ok === '' ? null : int(o.ok), bad: int(o.bad) ?? 0,
     orderId: str(o.orderId), src: str(o.src),
-    tags: Array.isArray(o.tags) ? o.tags.filter(t => TAGS.includes(t)) : [], memo: str(o.memo) };
+    tags: Array.isArray(o.tags) ? o.tags.filter(t => TAGS.includes(t)) : [], memo: str(o.memo), ...issueOf(o) };
 }
 const readItems = () => { const a = load(K_ITEMS, []); return Array.isArray(a) ? a.map(norm) : []; };
 let items = readItems();
@@ -662,6 +683,7 @@ function paint(i, tr = rowOf(i.id)) {
   tr.querySelector('[data-a=minus]').disabled = !i.bad;
   const r = tr.querySelector('[data-a=reset]');
   r.hidden = calc === i.totalOrdered; r.textContent = `${fmt(calc)}로 되돌리기`;
+  paintIssue(tr.querySelector('.isb'), i);
   tr.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', i.tags.includes(c.dataset.tag)));
   if (s === 'issue') tr.querySelector('.c-why').classList.add('open');
 }
@@ -767,6 +789,7 @@ rows.addEventListener('click', e => {
     case 'plus': return step(i, 1);
     case 'minus': return step(i, -1);
     case 'reset': i.totalOrdered = i.bundleCount * i.unitPerBundle; return commit(i);
+    case 'issue': return openIssue(i);
     case 'why': tr.querySelector('.c-why').classList.add('open'); return tr.querySelector('[data-f=memo]').focus();
     case 'del': {
       const at = items.indexOf(i); items.splice(at, 1); tr.remove(); pinned = null; save(); refresh(); syncOrder(i.orderId);
@@ -806,6 +829,32 @@ async function copy(text) {
   (document.querySelector('dialog[open]') || document.body).append(t); t.select();
   let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); return ok;
 }
+
+/* ── 이슈 관리: 미송·교환·환불 추적 ── */
+const mismatch = i => i.bad > 0 || (i.ok !== null && i.ok + i.bad < i.totalOrdered); // 불량이 있거나 부족한 품목
+const pending = i => i.issueStatus === 'pending';
+function paintIssue(b, i) { // 지정해 둔 이슈는 수량을 고친 뒤에도 정리할 수 있게 계속 보임
+  b.hidden = !mismatch(i) && !i.issueStatus; b.className = 'isb ' + (i.issueStatus || '');
+  b.textContent = i.issueStatus ? `${i.issueType || '이슈'} ${pending(i) ? '대기' : '완료'}` : '이슈 관리'; b.title = i.issueMemo || '';
+}
+function issueLine(i, name) {
+  if (!i || (!mismatch(i) && !i.issueStatus)) return null; const b = h('button', { onclick: () => openIssue(i) }); paintIssue(b, i);
+  return h('div', { className: 'isl' }, name ? h('span', { className: 'sub' }, name + ' ') : null, b, i.issueMemo ? h('span', { className: 'sub' }, ' ' + i.issueMemo) : null);
+}
+let isId = null, isVal = {};
+$('#isType').append(...ITYPES.map(t => { const b = h('button', {}, t); b.dataset.v = t; return b; }));
+function paintIs() { for (const [q, k] of [['#isType', 'issueType'], ['#isStat', 'issueStatus']]) document.querySelectorAll(q + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === isVal[k])); }
+function openIssue(i) {
+  const d = diffOf(i); isId = i.id; isVal = { issueStatus: i.issueStatus || 'pending', issueType: i.issueType || (!i.bad && d < 0 ? '미송' : '') };
+  $('#isName').textContent = i.name + (i.option ? ` (${i.option})` : ''); $('#isNum').textContent = [i.bad && `불량 ${fmt(i.bad)}`, d < 0 && `누락 ${fmt(-d)}`].filter(Boolean).join(' · ');
+  $('#isMemo').value = i.issueMemo || ''; $('#isClear').hidden = !i.issueStatus; paintIs(); $('#dIssue').showModal();
+}
+$('#isType').onclick = e => { const v = e.target.dataset.v; if (v) { isVal.issueType = isVal.issueType === v ? '' : v; paintIs(); } };
+$('#isStat').onclick = e => { const v = e.target.dataset.v; if (v) { isVal.issueStatus = v; paintIs(); } };
+function setIssue(v) { const i = byId(isId); $('#dIssue').close(); if (!i) return toast('이 품목은 다른 기기에서 삭제됐어요'); ISSUE.forEach(k => delete i[k]); Object.assign(i, issueOf(v)); commit(i); renderO(); }
+$('#isSave').onclick = () => setIssue({ ...isVal, issueMemo: $('#isMemo').value });
+$('#isClear').onclick = () => setIssue({});
+$('#isMemo').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#isSave').click(); } };
 
 /* ── 제품 썸네일 ── */
 /* 주문에서 온 검수 품목은 주문 쪽 사진을 함께 써서, 같은 이미지를 두 번 저장하지 않음 */
@@ -1281,15 +1330,17 @@ const pieces = o => o.items.reduce((a, x) => a + x.totalOrdered, 0);
 const amounts = (list, of = amount) => ['CNY', 'KRW'].filter(c => list.some(o => o.currency === c)).map(c => money(list.filter(o => o.currency === c).reduce((a, o) => a + of(o), 0), c)).join(' · ') || '0';
 const oName = o => [o.date, o.supplier || '발주처 미입력'].filter(Boolean).join(' ');
 const brief = o => o.items.length ? o.items[0].name + (o.items.length > 1 ? ` 외 ${o.items.length - 1}종` : '') : '품목 없음';
+const UNSOLVED = '미해결 이슈', hasPending = o => items.some(i => i.orderId === o.id && pending(i));
 function shownOrders() {
   const q = $('#oq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return orders.filter(o => { const t = [o.supplier, o.orderNo, o.trackingNo, ...o.items.flatMap(x => [x.name, x.option])].join(' ').toLowerCase(); return (oTab === 'all' || o.status === oTab) && q.every(w => t.includes(w)); })
+  return orders.filter(o => { const t = [o.supplier, o.orderNo, o.trackingNo, ...o.items.flatMap(x => [x.name, x.option])].join(' ').toLowerCase(); return (oTab === 'all' || (oTab === UNSOLVED ? hasPending(o) : o.status === oTab)) && q.every(w => t.includes(w)); })
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 function renderO() {
   const list = shownOrders(), n = s => orders.filter(o => o.status === s).length;
   $('#oAll').textContent = fmt(orders.length); $('#oWay').textContent = fmt(orders.filter(o => AWAY.includes(o.status)).length); $('#oWait').textContent = fmt(n(ST[3])); $('#oAmt').textContent = amounts(orders);
-  $('#oTabs').replaceChildren(...['all', ...ST].map(t => { const b = h('button', { onclick: () => { oTab = t; renderO(); toTop(); } }, (t === 'all' ? '전체' : t) + (t !== 'all' && n(t) ? ` ${n(t)}` : '')); b.setAttribute('aria-pressed', t === oTab); return b; }));
+  const un = orders.filter(hasPending).length, sx = $('#oTabs').scrollLeft;
+  $('#oTabs').replaceChildren(...['all', ...ST, UNSOLVED].map(t => { const b = h('button', { onclick: () => { oTab = t; renderO(); toTop(); } }, (t === 'all' ? '전체' : t) + (t === UNSOLVED ? (un ? ` ${un}` : '') : t !== 'all' && n(t) ? ` ${n(t)}` : '')); b.setAttribute('aria-pressed', t === oTab); return b; })); $('#oTabs').scrollLeft = sx;
   $('#olist').replaceChildren(...list.map(card));
   $('#oEmpty').hidden = orders.length > 0; $('#oNone').hidden = !orders.length || list.length > 0;
 }
@@ -1302,12 +1353,13 @@ function card(o) {
   head.setAttribute('aria-expanded', open);
   const sel = h('select', { className: 'in', ariaLabel: '배송 상태' }, ...ST.map(s => h('option', { value: s, selected: s === o.status }, s)));
   sel.onchange = () => { o.status = sel.value; saveO(); renderO(); };
-  const act = h('div', { className: 'oa' }, sel, h('span', { className: 'prog num' }, L.length ? `검수 ${cnt}/${L.length}` + (iss ? ` · 이슈 ${iss}` : '') : ''),
+  const act = h('div', { className: 'oa' }, sel, h('span', { className: 'prog num' }, L.length ? `검수 ${cnt}/${L.length}` + (iss ? ` · 이슈 ${iss}` : '') + (L.some(pending) ? ` · 미해결 ${L.filter(pending).length}` : '') : ''),
     h('button', { className: 'btn ' + (o.status === ST[4] ? '' : 'dark'), onclick: () => startInsp(o) }, o.status === ST[4] && L.length ? '검수 결과 보기' : '입고 검수하기'),
     h('button', { className: 'btn', onclick: async () => { const m = SAVED[await exportData('single', o)]; if (m) toast(m); } }, '이 주문 공유(.json)'));
   const el = h('article', { className: 'order' }, head, act); el.dataset.oid = o.id;
   if (open) el.append(h('div', { className: 'od' }, ...o.items.map(x => h('div', { className: 'oi t num' }, thumbBtn(x, saveThumb), h('span', {}, x.name || '(품명 없음)'), h('b', { className: 'rt' }, money(payOf(x), o.currency)),
-    h('span', { className: 'sub' }, x.option || '옵션 없음'), h('span', { className: 'sub rt' }, `${money(x.price, o.currency)} × ${fmt(x.bundleCount)}묶음 · 묶음당 ${fmt(x.unitPerBundle)} · 총 ${fmt(x.totalOrdered)}개` + (x.shippingFee ? ` · 배송비 ${money(x.shippingFee, o.currency)}` : '')))),
+    h('span', { className: 'sub' }, x.option || '옵션 없음'), h('span', { className: 'sub rt' }, `${money(x.price, o.currency)} × ${fmt(x.bundleCount)}묶음 · 묶음당 ${fmt(x.unitPerBundle)} · 총 ${fmt(x.totalOrdered)}개` + (x.shippingFee ? ` · 배송비 ${money(x.shippingFee, o.currency)}` : '')), issueLine(L.find(i => i.src === x.id)))),
+    ...L.filter(i => !o.items.some(x => x.id === i.src)).map(i => issueLine(i, i.name)).filter(Boolean),
     h('p', { className: 'paysum num', style: 'padding:10px 0 0;border:0' }, split(goods(o), shipping(o), o.currency) + ' = ', h('b', {}, '총 ' + money(amount(o), o.currency))),
     h('div', { className: 'flex flex-wrap gap-2 mt-3' }, h('button', { className: 'btn', onclick: () => editOrder(o) }, '주문 수정'), h('button', { className: 'btn', style: 'color:var(--bad)', onclick: () => delOrder(o) }, '주문 삭제'))));
   return el;
@@ -1538,7 +1590,7 @@ const eq = (a, b) => stable(a) === stable(b);
 const idList = a => Array.isArray(a) && a.every(x => plain(x) && x.id);
 function merge(b, l, r) { // 3방향 합치기. 같은 칸을 둘 다 바꿨을 때만 내 값이 우선
   if (eq(l, r) || eq(r, b)) return l; if (eq(l, b)) return r;
-  if (plain(l) && plain(r)) { const o = {}; for (const k of new Set([...Object.keys(r), ...Object.keys(l)])) o[k] = merge(plain(b) ? b[k] : undefined, l[k], r[k]); return o; }
+  if (plain(l) && plain(r)) { const o = {}; for (const k of new Set([...Object.keys(r), ...Object.keys(l)])) { const v = merge(plain(b) ? b[k] : undefined, l[k], r[k]); if (v !== undefined) o[k] = v; } return o; }
   if (idList(l) && idList(r)) {
     const B = idList(b) ? b : [], at = (a, id) => a.find(x => x.id === id), out = [];
     for (const x of r) { const y = at(l, x.id), z = at(B, x.id); if (y) out.push(merge(z, y, x)); else if (!z || !eq(z, x)) out.push(x); }
@@ -1549,10 +1601,11 @@ function merge(b, l, r) { // 3방향 합치기. 같은 칸을 둘 다 바꿨을 
 }
 function mergeRow(b, l, r) { const m = merge(b, l, r); if (m.inspection?.length && m.status === ST[3] && m.inspection.every(i => i.ok !== null)) m.status = ST[4]; return m; } // 둘이 나눠 센 경우
 function keepPic(n, old) { if (old?.thumbUrl && !n.thumbUrl && !n.thumbPath) n.thumbUrl = old.thumbUrl; return n; } // 아직 못 올린 내 사진은 서버 내용을 받아도 유지
+const putItem = (old, n) => { ISSUE.forEach(k => { if (!(k in n)) delete old[k]; }); return Object.assign(old, n); };
 function writeRow(id, w) {
-  if (w.kind === 'item') { const old = byId(w.id), n = keepPic(norm(w), old); if (old) Object.assign(old, n); else items.push(n); return; }
+  if (w.kind === 'item') { const old = byId(w.id), n = keepPic(norm(w), old); if (old) putItem(old, n); else items.push(n); return; }
   const o = normO(w), at = orders.findIndex(x => x.id === id); if (at >= 0) o.items.forEach(x => keepPic(x, orders[at].items.find(y => y.id === x.id))); if (at < 0) orders.push(o); else orders[at] = o;
-  const L = w.inspection.map(i => { const old = items.find(x => x.id === i.id && x.orderId === id), n = keepPic(norm(i), old); return old ? Object.assign(old, n) : n; }), first = items.findIndex(i => i.orderId === id), rest = items.filter(i => i.orderId !== id);
+  const L = w.inspection.map(i => { const old = items.find(x => x.id === i.id && x.orderId === id), n = keepPic(norm(i), old); return old ? putItem(old, n) : n; }), first = items.findIndex(i => i.orderId === id), rest = items.filter(i => i.orderId !== id);
   rest.splice(first < 0 ? rest.length : items.slice(0, first).filter(i => i.orderId !== id).length, 0, ...L); items = rest;
   if (w.round) cfg.rounds[id] = w.round; else delete cfg.rounds[id];
 }
@@ -1574,7 +1627,7 @@ function fillFrom(id, s) { // 서버 주문을 기준으로 두고, 비어 있�
   for (const x of s.items) { const k = itemKey(x), y = o.items.find(y => y.id === x.id && itemKey(y) === k && !used.has(y)) || o.items.find(y => itemKey(y) === k && !used.has(y)); if (!y) continue; used.add(y); map.set(x.id, y.id); if (!hasTh(y) && hasTh(x)) { y.thumbUrl = x.thumbUrl; y.thumbPath = x.thumbPath; } }
   for (const i of s.insp) {
     const src = map.get(i.src) || '', j = src ? had.find(j => j.src === src) : had.find(j => j.id === i.id);
-    if (j) { if (j.ok === null && !j.bad && (i.ok !== null || i.bad)) { Object.assign(j, { ok: i.ok, bad: i.bad, tags: j.tags.length ? j.tags : i.tags, memo: j.memo || i.memo }); add = true; } }
+    if (j) { if (j.ok === null && !j.bad && (i.ok !== null || i.bad)) { Object.assign(j, { ok: i.ok, bad: i.bad, tags: j.tags.length ? j.tags : i.tags, memo: j.memo || i.memo }); add = true; } if (!j.issueStatus && i.issueStatus) { Object.assign(j, issueOf(i)); add = true; } }
     else if (!had.length || !src) { items.push(norm({ ...i, id: src ? `${id}-${src}` : uid(), orderId: id, src })); add = true; }
   }
   if (add) { const L = linked(id); if (L.every(i => i.ok !== null)) o.status = ST[4]; else if (AWAY.includes(o.status)) o.status = ST[3]; }
