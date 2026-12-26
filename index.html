@@ -298,8 +298,7 @@ body:not(.locked)>#login{display:none}
   #print .pn{display:flex;align-items:center;gap:1.8mm}
   #print .pn>div{min-width:0}
   #print .pn img{flex:none;width:10mm;height:10mm;object-fit:contain;border:.4pt solid #999;border-radius:1mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  #print .memo{word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;font-size:8.5pt}
-  #print .memo div+div{border-top:.4pt dotted #777;margin-top:.5mm;padding-top:.5mm}
+  #print .memo{white-space:normal;word-break:keep-all;overflow-wrap:break-word;font-size:8.5pt}
   #print small{font-size:8pt;font-weight:400}
   #print .box{display:inline-block;width:4.2mm;height:4.2mm;border:.9pt solid #000;vertical-align:middle}
 }
@@ -1404,7 +1403,7 @@ function printHead(title, subs, tot, more) { const d = new Date(); return h('hea
 /* 인쇄 칸 너비: 칸마다 정한 기준 숫자(묶음 99, 묶음당 999, 정상 1,000 등)와 금액 999,999가 여유 있게 들어가는 폭. 실제 값이 더 길 때만 그만큼 넓혀 옆 칸과 겹치지 않게 함 */
 const inkW = (t, pt, bold) => { const c = inkW.c ||= h('canvas').getContext('2d'); c.font = `${bold ? 700 : 400} ${pt * 10}pt ${getComputedStyle(document.body).fontFamily}`; return c.measureText(t).width / 10 / 96 * 25.4; };
 const fitCol = (head, vals, bold) => Math.ceil((Math.max(...head.split(' ').map(t => inkW(t, 7.5, 1)), ...vals.map(t => inkW(t, 8.5, bold))) + 3) * 10) / 10;
-const memoCell = a => h('td', { className: 'memo' }, ...a.filter(Boolean).map(t => h('div', {}, t))); // 사유가 여러 개면 한 줄에 하나씩 아래로 쌓음
+const memoCell = a => cell(a.filter(Boolean).join(', '), 'memo'); // 사유가 여러 개면 쉼표로 이어 쓰고 칸 너비에 맞춰 자동 줄바꿈
 const PAGE = 189.5, share = (w, memo) => { const rest = PAGE - w.reduce((a, x) => a + x, 0); return Math.round(rest * memo * 10) / 10; }; // 남는 폭을 품명과 비고가 나눠 가짐
 function buildPrint() {
   const P = $('#print');
