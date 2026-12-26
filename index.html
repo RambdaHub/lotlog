@@ -421,8 +421,8 @@ dialog::backdrop{background:#12181BA6}
       <div class="tabs mb-3" id="prov" style="flex:none"><button data-p="gemini">Gemini</button><button data-p="openai">OpenAI</button></div>
       <label class="lab" for="key">API 키</label>
       <div class="pair"><input class="in" id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="keyShow">보기</button></div>
-      <label class="lab mt-3" for="model">모델명</label>
-      <input class="in" id="model" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label class="lab mt-3" for="model">모델명 (직접 수정 가능)</label>
+      <div class="pair"><input class="in" id="model" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="modelReset">기본값</button></div>
       <p class="sub mt-2" style="font-size:13px" id="modelHint"></p>
       <p class="sub mt-2" style="font-size:13px">키는 이 브라우저의 localStorage에만 저장되고, 사진과 함께 선택한 AI 회사로만 전송돼요. 공용 기기에서는 쓰고 나서 지우세요.</p>
     </section>
@@ -454,8 +454,8 @@ const K_ITEMS = 'lotlog:items', K_SET = 'lotlog:settings', K_ORD = 'lotlog:order
 const TAGS = ['파손','색상오류','수량부족','이염','오배송'];
 /* 앞의 모델이 종료되었거나 키에 권한이 없으면(404) 다음 모델로 자동 전환 */
 const MODELS = {
-  gemini: ['gemini-2.5-flash','gemini-3.8-flash','gemini-3.5-flash-lite'],
-  openai: ['gpt-4o-mini','gpt-6-luna']
+  gemini: ['gemini-3.5-flash-lite','gemini-3.8-flash'],
+  openai: ['gpt-6-luna']
 };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -483,6 +483,10 @@ function norm(o = {}) {
 const readItems = () => { const a = load(K_ITEMS, []); return Array.isArray(a) ? a.map(norm) : []; };
 let items = readItems();
 let cfg = { provider: 'gemini', keys: {}, models: {}, deduct: true, view: 'insp', scope: 'all', rounds: {}, blank: false, ...load(K_SET, {}) };
+if (cfg.mv !== 2) { // 예전 버전이 저장한 구세대·자동 전환 모델명은 한 번만 지우고 새 기본값을 사용
+  for (const p in cfg.models) if (['gemini-2.5-flash', 'gemini-3.8-flash', 'gpt-4o-mini'].includes(cfg.models[p])) delete cfg.models[p];
+  cfg.mv = 2; try { localStorage.setItem(K_SET, JSON.stringify(cfg)); } catch {}
+}
 let tab = 'all', pinned = null;
 const inScope = i => cfg.scope === 'all' || (cfg.scope === 'free' ? !i.orderId : i.orderId === cfg.scope);
 const scoped = () => items.filter(inScope);
@@ -765,15 +769,19 @@ const modelOf = p => cfg.models[p] || MODELS[p][0];
 function paintSet() {
   document.querySelectorAll('#prov button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === cfg.provider));
   $('#key').value = cfg.keys[cfg.provider] || ''; $('#key').placeholder = cfg.provider === 'gemini' ? 'Google AI Studio에서 발급한 키' : 'OpenAI Platform에서 발급한 키';
-  $('#model').value = modelOf(cfg.provider);
-  $('#modelHint').textContent = `이 모델을 쓸 수 없으면 ${MODELS[cfg.provider].slice(1).join(', ')} 순서로 자동 전환해요.`;
+  $('#model').value = modelOf(cfg.provider); $('#model').placeholder = MODELS[cfg.provider][0];
+  $('#modelHint').textContent = `기본값은 ${MODELS[cfg.provider][0]}예요. 새 모델이 나오면 여기에 이름만 바꿔 적으면 되고, 입력한 모델을 쓸 수 없을 때는 ${MODELS[cfg.provider].join(', ')} 순서로 시도해요.`;
   $('#deduct').checked = cfg.deduct; $('#setMsg').textContent = ''; armed(false);
 }
 function openSet() { paintSet(); $('#key').type = 'password'; $('#keyShow').textContent = '보기'; $('#dSet').showModal(); }
 $('#bSet').onclick = openSet;
 $('#prov').onclick = e => { const p = e.target.dataset.p; if (p) { cfg.provider = p; saveCfg(); paintSet(); } };
 $('#key').oninput = e => { cfg.keys[cfg.provider] = e.target.value.trim(); saveCfg(); };
-$('#model').oninput = e => { cfg.models[cfg.provider] = e.target.value.trim(); saveCfg(); };
+// 기본값과 같으면 저장하지 않아, 나중에 기본 모델이 바뀌면 자동으로 따라감
+function setModel(p, m) { m = m.trim().replace(/^models\//, ''); if (m && m !== MODELS[p][0]) cfg.models[p] = m; else delete cfg.models[p]; saveCfg(); }
+$('#model').oninput = e => setModel(cfg.provider, e.target.value);
+$('#model').onblur = () => { $('#model').value = modelOf(cfg.provider); };
+$('#modelReset').onclick = () => { setModel(cfg.provider, ''); $('#model').value = modelOf(cfg.provider); };
 $('#keyShow').onclick = () => { const k = $('#key'), s = k.type === 'password'; k.type = s ? 'text' : 'password'; $('#keyShow').textContent = s ? '숨기기' : '보기'; };
 $('#deduct').onchange = e => { cfg.deduct = e.target.checked; saveCfg(); };
 $('#dSet').addEventListener('close', () => { if ($('#dPhoto').open) paintPhoto(); });
@@ -839,7 +847,7 @@ async function callModel(p, model, key, imgs, signal) {
   const S = { type: 'STRING' }, I = { type: 'INTEGER' }, N = { type: 'NUMBER' };
   const body = g ? { contents: [{ role: 'user', parts: [{ text: PROMPT }, ...imgs.map(d => ({ inline_data: { mime_type: 'image/jpeg', data: d } }))] }],
       generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { order: { type: 'OBJECT', properties: { date: S, supplier: S, orderNo: S, trackingNo: S, currency: S } }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: S, option: S, bundleCount: I, unitPerBundle: I, totalOrdered: I, price: N }, required: ['name', 'option', 'bundleCount', 'unitPerBundle', 'totalOrdered'] } } }, required: ['items'] } } }
-    : { model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, ...imgs.map(d => ({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d, detail: 'high' } }))] }] };
+    : { model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, ...imgs.map(d => ({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d } }))] }] };
   let r;
   try { r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal }); }
   catch (e) { if (signal.aborted) throw e; throw new ApiErr('AI 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'); }
@@ -865,7 +873,7 @@ function parseAi(text) {
 async function vision(imgs, signal) {
   const p = cfg.provider, key = cfg.keys[p], first = modelOf(p), chain = [first, ...MODELS[p].filter(m => m !== first)]; let err;
   for (const m of chain) {
-    try { const r = await callModel(p, m, key, imgs, signal); if (m !== first) { cfg.models[p] = m; saveCfg(); } return r; }
+    try { const r = await callModel(p, m, key, imgs, signal); if (m !== first) { setModel(p, m); r.note = `${first} 모델을 쓸 수 없어 ${m}(으)로 바꿔 읽었어요.`; } return r; }
     catch (e) { err = e; if (!e.gone) throw e; }
   }
   throw new ApiErr(`${err.message} 설정에서 모델명을 바꿔 주세요.`);
@@ -925,7 +933,7 @@ $('#pRun').onclick = async () => {
   for (const p of todo) {
     $('#busyT').textContent = `사진 ${++n} / ${todo.length} 읽는 중…`;
     const t = setTimeout(() => my.abort('timeout'), 120000);
-    try { const r = await vision(await slices(p.url), my.signal); if (my.signal.aborted) break; p.done = true; found += r.length; pv.push(...r); for (const k in r.order) if (str(r.order[k]) && !pvHead[k]) pvHead[k] = str(r.order[k]); if (!r.length) errs.push(`${n}번째 사진에서 상품을 찾지 못했어요.`); }
+    try { const r = await vision(await slices(p.url), my.signal); if (my.signal.aborted) break; if (r.note) errs.push(r.note); p.done = true; found += r.length; pv.push(...r); for (const k in r.order) if (str(r.order[k]) && !pvHead[k]) pvHead[k] = str(r.order[k]); if (!r.length) errs.push(`${n}번째 사진에서 상품을 찾지 못했어요.`); }
     catch (e) { if (my.signal.aborted) { if (my.signal.reason === 'timeout') errs.push('응답이 너무 오래 걸려 멈췄어요. 다시 시도해 주세요.'); break; } errs.push(e.message); if (!/사진 형식|읽지 못했/.test(e.message)) break; }
     finally { clearTimeout(t); }
   }
