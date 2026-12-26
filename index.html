@@ -287,9 +287,10 @@ body:not(.locked)>#login{display:none}
   #print thead{display:table-header-group}
   #print tr{break-inside:avoid;page-break-inside:avoid}
   #print th,#print td{border:.6pt solid #333;padding:1mm 1.1mm;text-align:left;vertical-align:middle;background:none}
-  #print th{font-size:8pt;line-height:1.2;word-break:keep-all;overflow-wrap:normal;font-weight:700;border-bottom:1.2pt solid #000}
+  #print th{font-size:7.5pt;line-height:1.2;padding:1mm .7mm;word-break:keep-all;overflow-wrap:normal;font-weight:700;border-bottom:1.2pt solid #000}
   #print td.r,#print th.r{text-align:right;font-variant-numeric:tabular-nums}
-  #print td.r{white-space:nowrap;font-size:8.5pt}
+  #print td.r{white-space:nowrap;font-size:8pt;padding-left:.7mm;padding-right:.7mm}
+  #print td.c{font-size:8pt;padding-left:.5mm;padding-right:.5mm}
   #print td.c,#print th.c{text-align:center}
   #print .insp td{height:10.5mm}
   #print .g td{font-weight:700;border-top:1.2pt solid #000}
@@ -1398,13 +1399,21 @@ const th = a => h('thead', {}, h('tr', {}, ...a.map(([t, c]) => h('th', { classN
 const cols = w => h('colgroup', {}, ...w.map(x => h('col', { style: x ? `width:${x}mm` : '' })));
 const nameCell = x => { const o = owner(x), t = h('div', {}, h('b', {}, x.name), x.option ? h('br') : null, x.option ? h('small', {}, x.option) : null); return cell(h('div', { className: 'pn' }, hasTh(o) && thSrc(o) ? thImg(o, '', { decoding: 'sync', className: 'print:w-10 print:h-10' }) : null, t)); };
 function printHead(title, subs, tot, more) { const d = new Date(); return h('header', {}, h('div', {}, h('p', {}, 'LotLog · 랏로그'), h('h1', {}, title), h('p', {}, ['인쇄 일시 ' + today(d) + ` ${p2(d.getHours())}:${p2(d.getMinutes())}`, ...subs].filter(Boolean).join('  |  '))), h('p', { className: 'tot' }, tot, more ? h('br') : null, more ? h('small', {}, more) : null)); }
+/* 인쇄 칸 너비: 수량은 두 자리, 금액은 999,999가 들어가는 최소 폭. 실제 값이 더 길 때만 그만큼 넓혀 옆 칸과 겹치지 않게 함 */
+const inkW = (t, pt, bold) => { const c = inkW.c ||= h('canvas').getContext('2d'); c.font = `${bold ? 700 : 400} ${pt * 10}pt ${getComputedStyle(document.body).fontFamily}`; return c.measureText(t).width / 10 / 96 * 25.4; };
+const fitCol = (head, vals, bold) => Math.ceil((Math.max(...head.split(' ').map(t => inkW(t, 7.5, 1)), ...vals.map(t => inkW(t, 8, bold))) + 1.9) * 10) / 10;
+const PAGE = 189.5, share = (w, memo) => { const rest = PAGE - w.reduce((a, x) => a + x, 0); return Math.round(rest * memo * 10) / 10; }; // 남는 폭을 품명과 비고가 나눠 가짐
 function buildPrint() {
   const P = $('#print');
   if (cfg.view === 'orders') {
-    const list = shownOrders(), t = h('table', {}, cols([0, 18, 9.5, 11.5, 14, 22.5, 16, 22.5]), th([['품명 / 옵션'], ['단가', 'r'], ['묶음', 'r'], ['묶음당', 'r'], ['총 수량', 'r'], ['상품금액', 'r'], ['배송비', 'r'], ['결제금액', 'r']]));
+    const list = shownOrders(), all = list.flatMap(o => o.items.map(x => [x, o.currency])), least = [...new Set(list.map(o => money(999999, o.currency)))];
+    const Q = (t, f) => fitCol(t, ['99', ...all.map(([x]) => fmt(f(x)))]), M = (t, f, sum) => fitCol(t, [...least, ...all.map(([x, c]) => money(f(x), c)), ...(sum ? list.map(o => money(sum(o), o.currency)) : [])], !!sum);
+    const w = [M('단가', x => x.price), Q('묶음', x => x.bundleCount), Q('묶음 당', x => x.unitPerBundle), Q('총 수량', x => x.totalOrdered), M('상품 금액', goodsOf, goods), M('배송비', x => x.shippingFee, shipping), M('결제 금액', payOf, amount)];
+    const t = h('table', {}, cols([0, ...w, share(w, .42)]), th([['품명 / 옵션'], ['단가', 'r'], ['묶음', 'r'], ['묶음 당', 'r'], ['총 수량', 'r'], ['상품 금액', 'r'], ['배송비', 'r'], ['결제 금액', 'r'], ['비고']]));
+    const memoOf = (o, x) => items.filter(i => i.orderId === o.id && i.src === x.id).flatMap(i => [...i.tags, i.memo.trim()]).filter(Boolean).join(', ');
     for (const o of list) {
       const g = h('td', { colSpan: 5 }, [o.date, o.supplier || '발주처 미입력', o.status].filter(Boolean).join(' · '), ' ', h('small', {}, [o.orderNo && `주문번호 ${o.orderNo}`, o.trackingNo && `송장번호 ${o.trackingNo}`].filter(Boolean).join(' / ')));
-      t.append(h('tbody', {}, h('tr', { className: 'g' }, g, cell(money(goods(o), o.currency), 'r'), cell(money(shipping(o), o.currency), 'r'), cell(money(amount(o), o.currency), 'r')), ...o.items.map(x => h('tr', {}, nameCell(x), cell(money(x.price, o.currency), 'r'), cell(fmt(x.bundleCount), 'r'), cell(fmt(x.unitPerBundle), 'r'), cell(fmt(x.totalOrdered), 'r'), cell(money(goodsOf(x), o.currency), 'r'), cell(money(x.shippingFee, o.currency), 'r'), cell(money(payOf(x), o.currency), 'r')))));
+      t.append(h('tbody', {}, h('tr', { className: 'g' }, g, cell(money(goods(o), o.currency), 'r'), cell(money(shipping(o), o.currency), 'r'), cell(money(amount(o), o.currency), 'r'), cell('')), ...o.items.map(x => h('tr', {}, nameCell(x), cell(money(x.price, o.currency), 'r'), cell(fmt(x.bundleCount), 'r'), cell(fmt(x.unitPerBundle), 'r'), cell(fmt(x.totalOrdered), 'r'), cell(money(goodsOf(x), o.currency), 'r'), cell(money(x.shippingFee, o.currency), 'r'), cell(money(payOf(x), o.currency), 'r'), cell(memoOf(o, x))))));
     }
     return P.replaceChildren(printHead('주문 내역', [oTab !== 'all' && `상태: ${oTab}`, $('#oq').value.trim() && `검색: ${$('#oq').value.trim()}`], `총 ${fmt(list.length)}건 · 결제 ${amounts(list)}`, `상품 ${amounts(list, goods)} / 배송비 ${amounts(list, shipping)}`), t);
   }
@@ -1415,8 +1424,10 @@ function buildPrint() {
       cell(b || i.ok === null ? '' : fmt(i.ok), 'r'), cell(b ? '' : i.bad ? fmt(i.bad) : i.ok === null ? '' : '0', 'r'), cell(b || d === null ? '' : d < 0 ? `누락 ${fmt(d)}` : d > 0 ? `초과 +${fmt(d)}` : '일치', 'c'), cell(B ? '' : why));
   }));
   const f = { all: '', wait: '대기', done: '완료', issue: '이슈' }[tab];
+  const D = i => { const d = diffOf(i); return d === null ? [] : d ? [d < 0 ? '누락' : '초과', (d > 0 ? '+' : '') + fmt(d)] : ['일치']; }, Q = (t, f, b) => fitCol(t, ['99', ...list.map(f)], b);
+  const w = [fitCol('No', [String(list.length)]), fitCol('확인', ['완료']), Q('묶음', i => fmt(i.bundleCount)), Q('묶음 당', i => fmt(i.unitPerBundle)), Q('총 발주', i => fmt(i.totalOrdered), 1), Q('정상 수량', i => fmt(i.ok ?? 0)), Q('불량 수량', i => fmt(i.bad)), fitCol('차이', ['일치', ...list.flatMap(D)])];
   P.replaceChildren(printHead((cfg.rounds[cfg.scope] || '').trim() || defRound(), [f && `필터: ${f}`, $('#q').value.trim() && `검색: ${$('#q').value.trim()}`], `총 ${fmt(list.length)}품목 · 발주 ${fmt(list.reduce((a, i) => a + i.totalOrdered, 0))}개`),
-    h('table', { className: 'insp' }, cols([7, 9, 0, 9.5, 11.5, 14, 14, 14, 16, 38]), th([['No', 'c'], ['확인', 'c'], ['품명 / 옵션'], ['묶음', 'r'], ['묶음당', 'r'], ['총 발주', 'r'], ['정상 수량', 'r'], ['불량 수량', 'r'], ['차이', 'c'], ['사유 / 비고']]), body));
+    h('table', { className: 'insp' }, cols([w[0], w[1], 0, ...w.slice(2), share(w, .45)]), th([['No', 'c'], ['확인', 'c'], ['품명 / 옵션'], ['묶음', 'r'], ['묶음 당', 'r'], ['총 발주', 'r'], ['정상 수량', 'r'], ['불량 수량', 'r'], ['차이', 'c'], ['사유 / 비고']]), body));
 }
 let ready = false;
 addEventListener('beforeprint', () => { if (sess && !ready) buildPrint(); }); // Ctrl+P로 뽑아도 같은 양식
