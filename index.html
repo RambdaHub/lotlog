@@ -200,8 +200,13 @@ dialog::backdrop{background:#12181BA6}
 .drop.over{border-color:var(--over);background:var(--over-bg)}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
 .thumb{position:relative;flex:none}
-.thumb img{display:block;width:76px;height:96px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
-.thumb button.x{position:absolute;top:0;right:0;width:32px;height:32px;border:0;border-radius:0 8px 0 8px;background:#1D2327D9;color:#fff}
+.thumb img{display:block;width:96px;height:120px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
+/* 보이는 원은 28px, 터치 영역은 44px */
+.thumb button.x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;padding:0;background:none;display:grid;place-items:start end}
+.thumb button.x span{display:grid;place-items:center;width:28px;height:28px;margin:4px 4px 0 0;border-radius:50%;background:var(--ink);color:#fff;border:2px solid #fff;font-size:18px;line-height:1}
+.thumb button.x:active span{background:var(--bad)}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 2px 12px}
+.undo button{border:0;background:none;font-weight:700;color:var(--over);min-height:44px;padding:0 10px;white-space:nowrap}
 .thumb button.v{border:0;padding:0;background:none;display:block}
 .zoom{max-height:44dvh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
 .zoom img{display:block;width:100%}
@@ -217,6 +222,10 @@ dialog::backdrop{background:#12181BA6}
 .pv.pr .ck{grid-row:1/4}
 .pv.pr .p1{grid-column:2}
 @media(min-width:720px){.pv.pr{grid-template-columns:36px minmax(0,3fr) repeat(3,76px) 88px 96px}.pv.pr .ck{grid-row:auto}.pv.pr .p1,.pv.pr .sum{grid-column:auto}.pv.pr .sum{padding-bottom:10px;align-self:end}}
+/* 미리보기 줄: 체크칸 + 삭제 버튼 */
+.pv.hx .ck{grid-row:1}
+.pv.hx .rm{grid-column:1;grid-row:2;align-self:end}
+@media(min-width:720px){.pv.hx{grid-template-columns:36px minmax(0,3.6fr) repeat(3,84px) 44px}.pv.pr.hx{grid-template-columns:36px minmax(0,3fr) repeat(3,72px) 84px 88px 44px}.pv.hx .rm{grid-column:-2;grid-row:1}}
 .set{border-top:1px solid var(--line);padding:14px 0}
 .set:first-child{border-top:0;padding-top:4px}
 .set h3{margin:0 0 8px;font-size:15px;font-weight:700}
@@ -361,14 +370,16 @@ dialog::backdrop{background:#12181BA6}
       <button class="drop" id="drop"><b>사진 선택</b><span class="sub">여러 장 가능 · PC는 Ctrl+V 붙여넣기, 끌어놓기도 돼요</span></button>
       <input type="file" id="file" accept="image/*" multiple hidden>
     </div>
+    <div class="flex items-center justify-between mt-2" id="picBar" style="display:flex;align-items:center;justify-content:space-between" hidden><span class="sub num" id="picN"></span><button class="btn" id="pClear" style="color:var(--bad)">전체 삭제</button></div>
     <div class="thumbs" id="thumbs"></div>
+    <div class="note undo" id="pUndo" role="status" hidden><span></span><button>되돌리기</button></div>
     <div class="zoom" id="zoom" hidden><img alt="선택한 사진 크게 보기"></div>
     <div class="note warn mt-2" id="noKey" hidden>사진을 읽으려면 Gemini 또는 OpenAI API 키가 필요해요. <button class="reset" style="font-size:14px" id="toKey">설정에서 키 입력</button></div>
     <div class="note flex items-center gap-2 mt-2" id="busy" role="status" hidden><span class="spin"></span><span id="busyT"></span></div>
     <div class="note err mt-2" id="pErr" role="alert" hidden></div>
     <div id="pvBox" hidden><p class="sub mt-2 mb-2">사진과 비교해 틀린 곳을 고친 뒤 추가하세요. 노란 칸은 묶음 × 묶음당과 총량이 다른 품목이에요.</p><div id="pvList"></div></div>
   </div>
-  <div class="df"><button class="btn" id="pReset" hidden>처음부터 다시</button><span class="grow"></span><button class="btn dark" id="pRun" disabled>사진 읽기</button><button class="btn primary" id="pAdd" hidden>표에 추가</button></div>
+  <div class="df"><span class="grow"></span><button class="btn dark" id="pRun" disabled>사진 읽기</button><button class="btn primary" id="pAdd" hidden>표에 추가</button></div>
 </dialog>
 
 <!-- 주문 편집 -->
@@ -812,7 +823,7 @@ $('#clear').onclick = () => {
 };
 
 /* ── 사진 → AI ── */
-let pics = [], pv = [], pvHead = {}, ctl = null, zoomed = null;
+let pics = [], pv = [], urls = [], ctl = null, zoomed = null;
 const PROMPT = `너는 비즈·레진 부자재·키링 파츠를 사입하는 온라인 샵의 입고 담당자다.
 첨부 이미지는 타오바오/1688/도매처의 주문 내역, 장바구니 또는 영수증이다. 주문한 상품을 옵션별로 한 줄씩 추출해 JSON으로만 답하라.
 형식: {"order":{"date":"YYYY-MM-DD","supplier":"","orderNo":"","trackingNo":"","currency":"CNY|KRW"},"items":[{"name":"","option":"","bundleCount":0,"unitPerBundle":0,"totalOrdered":0,"price":0}]}
@@ -880,7 +891,7 @@ async function vision(imgs, signal) {
 }
 function addPics(files) {
   const f = [...files].filter(x => x.type.startsWith('image/')); if (!f.length) return;
-  pics.push(...f.map(x => ({ url: URL.createObjectURL(x), done: false }))); showErr('');
+  pics.push(...f.map(x => ({ url: URL.createObjectURL(x), done: false, head: {} }))); urls.push(...pics.slice(-f.length).map(p => p.url)); showErr(''); showUndo();
   if (!$('#dPhoto').open) $('#dPhoto').showModal(); paintPhoto();
 }
 const showErr = t => { $('#pErr').hidden = !t; $('#pErr').textContent = t; };
@@ -891,20 +902,20 @@ function paintPhoto() {
     const v = document.createElement('button'); v.className = 'v'; v.setAttribute('aria-label', `사진 ${n + 1} 크게 보기`);
     const im = document.createElement('img'); im.src = p.url; im.alt = ''; v.append(im);
     v.onclick = () => { zoomed = zoomed === p ? null : p; paintZoom(); }; d.append(v);
-    if (!ctl && !p.done) { const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', `사진 ${n + 1} 빼기`); x.onclick = () => { URL.revokeObjectURL(p.url); pics.splice(pics.indexOf(p), 1); if (zoomed === p) zoomed = null; paintPhoto(); }; d.append(x); }
+    const x = h('button', { className: 'x', ariaLabel: `사진 ${n + 1} 삭제`, onclick: () => dropPics([p]) }, h('span', { ariaHidden: 'true' }, '×')); d.append(x);
     return d;
   }));
   paintZoom();
   $('#noKey').hidden = key; $('#busy').hidden = !ctl; $('#drop').disabled = !!ctl;
   $('#pRun').hidden = !left && pv.length > 0; $('#pRun').disabled = !left || !key || !!ctl; $('#pRun').textContent = left ? `사진 ${left}장 읽기` : '사진 읽기';
-  $('#pvBox').hidden = !pv.length; $('#pAdd').hidden = !pv.length; $('#pReset').hidden = !pv.length || !!ctl; $('#drop').style.minHeight = pv.length ? '64px' : '';
+  $('#pvBox').hidden = !pv.length; $('#pAdd').hidden = !pv.length; $('#picBar').hidden = pics.length < 2; $('#picN').textContent = `사진 ${pics.length}장`; $('#drop').style.minHeight = pv.length ? '64px' : '';
   $('#hPhoto').textContent = cfg.view === 'orders' ? '사진으로 주문 등록' : '사진으로 등록';
-  $('#pvList').replaceChildren(...pv.map(x => itemRow(x, { price: cfg.view === 'orders', cur: () => /KRW|원|₩/i.test(pvHead.currency) ? 'KRW' : 'CNY', change: pvCount }))); pvCount();
+  $('#pvList').replaceChildren(...pv.map(x => itemRow(x, { price: cfg.view === 'orders', cur: () => /KRW|원|₩/i.test(pvHead().currency) ? 'KRW' : 'CNY', change: pvCount, drop: () => dropRow(x) }))); pvCount();
 }
 function paintZoom() { $('#zoom').hidden = !zoomed; if (zoomed) $('#zoom img').src = zoomed.url; }
 const pvCount = () => { const n = pv.filter(x => x.on).length; $('#pAdd').textContent = cfg.view === 'orders' ? `${n}개로 주문 만들기` : `${n}개 표에 추가`; $('#pAdd').disabled = !n || !!ctl; };
-function itemRow(x, { price, cur, change, del }) { // 사진 미리보기와 주문 편집이 함께 쓰는 품목 줄
-  const d = h('div', { className: 'pv' + (price ? ' pr' : '') + (x.on === false ? ' off' : '') }), els = {}, sum = h('span', { className: 'sum num' });
+function itemRow(x, { price, cur, change, del, drop }) { // 사진 미리보기와 주문 편집이 함께 쓰는 품목 줄
+  const d = h('div', { className: 'pv' + (price ? ' pr' : '') + (drop ? ' hx' : '') + (x.on === false ? ' off' : '') }), els = {}, sum = h('span', { className: 'sum num' });
   const upd = () => { els.totalOrdered.classList.toggle('mis', x.totalOrdered !== x.bundleCount * x.unitPerBundle); if (price) sum.textContent = money(x.price * x.bundleCount, cur()); change?.(); };
   const mk = (f, l, n) => {
     const i = els[f] = h('input', { className: 'in' + (n ? ' n' : ''), value: x[f], inputMode: n === 2 ? 'decimal' : n ? 'numeric' : 'text', autocomplete: 'off' });
@@ -921,6 +932,7 @@ function itemRow(x, { price, cur, change, del }) { // 사진 미리보기와 주
   else { lead = h('input', { type: 'checkbox', checked: x.on, ariaLabel: '이 품목 추가' }); lead.onchange = () => { x.on = lead.checked; d.classList.toggle('off', !x.on); upd(); }; }
   d.append(h(del ? 'div' : 'label', { className: 'ck' }, lead), h('div', { className: 'w' }, mk('name', '품명'), mk('option', '옵션')), mk('bundleCount', '묶음', 1), mk('unitPerBundle', '묶음당', 1), mk('totalOrdered', '총 수량', 1));
   if (price) d.append(mk('price', '단가', 2), sum);
+  if (drop) d.append(h('button', { className: 'del rm', ariaLabel: '품목 삭제', onclick: drop }, '×'));
   upd(); return d;
 }
 $('#bPhoto').onclick = $('#oPhoto').onclick = () => { showErr(''); paintPhoto(); $('#dPhoto').showModal(); };
@@ -928,21 +940,45 @@ $('#drop').onclick = () => $('#file').click();
 $('#file').onchange = e => { addPics(e.target.files); e.target.value = ''; };
 $('#toKey').onclick = openSet;
 $('#pRun').onclick = async () => {
-  const todo = pics.filter(p => !p.done), my = ctl = new AbortController(); let n = 0, found = 0; const errs = [];
-  showErr(''); paintPhoto();
+  const todo = pics.filter(p => !p.done), my = ctl = new AbortController(); let n = 0; const errs = [];
+  showErr(''); showUndo(); paintPhoto();
   for (const p of todo) {
-    $('#busyT').textContent = `사진 ${++n} / ${todo.length} 읽는 중…`;
-    const t = setTimeout(() => my.abort('timeout'), 120000);
-    try { const r = await vision(await slices(p.url), my.signal); if (my.signal.aborted) break; if (r.note) errs.push(r.note); p.done = true; found += r.length; pv.push(...r); for (const k in r.order) if (str(r.order[k]) && !pvHead[k]) pvHead[k] = str(r.order[k]); if (!r.length) errs.push(`${n}번째 사진에서 상품을 찾지 못했어요.`); }
-    catch (e) { if (my.signal.aborted) { if (my.signal.reason === 'timeout') errs.push('응답이 너무 오래 걸려 멈췄어요. 다시 시도해 주세요.'); break; } errs.push(e.message); if (!/사진 형식|읽지 못했/.test(e.message)) break; }
-    finally { clearTimeout(t); }
+    n++; if (!pics.includes(p)) continue; // 기다리는 동안 지운 사진은 건너뜀
+    $('#busyT').textContent = `사진 ${n} / ${todo.length} 읽는 중…`;
+    const one = p.ctl = new AbortController(), stop = () => one.abort('closed'), t = setTimeout(() => one.abort('timeout'), 120000);
+    my.signal.addEventListener('abort', stop);
+    try {
+      const r = await vision(await slices(p.url), one.signal); if (one.signal.aborted) throw one.signal.reason;
+      if (r.note) errs.push(r.note); if (!r.length) errs.push(`${n}번째 사진에서 상품을 찾지 못했어요.`);
+      p.done = true; p.head = r.order; pv.push(...r.map(x => Object.assign(x, { pic: p })));
+    } catch (e) {
+      const why = one.signal.aborted && one.signal.reason;
+      if (why === 'removed') continue; if (why === 'closed') break;
+      if (why === 'timeout') { errs.push('응답이 너무 오래 걸려 멈췄어요. 다시 시도해 주세요.'); break; }
+      errs.push(e.message); if (!/사진 형식|읽지 못했/.test(e.message)) break;
+    } finally { clearTimeout(t); my.signal.removeEventListener('abort', stop); p.ctl = null; }
   }
   if (ctl === my) ctl = null; showErr([...new Set(errs)].join(' ')); paintPhoto();
 };
 $('#dPhoto').addEventListener('close', () => { ctl?.abort('closed'); ctl = null; });
-function clearPhoto() { pics.forEach(p => URL.revokeObjectURL(p.url)); pics = []; pv = []; pvHead = {}; zoomed = null; showErr(''); paintPhoto(); }
-$('#pReset').onclick = clearPhoto;
-$('#pAdd').onclick = () => { const a = pv.filter(x => x.on); const head = pvHead; $('#dPhoto').close(); clearPhoto();
+function clearPhoto() { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; pics = []; pv = []; zoomed = null; $('#file').value = ''; showErr(''); showUndo(); paintPhoto(); }
+/* 주문 정보(발주처·주문번호 등)는 남아 있는 사진에서 읽은 것만 사용 */
+function pvHead() { const o = {}; for (const p of pics) for (const k in p.head) if (str(p.head[k]) && !o[k]) o[k] = str(p.head[k]); return o; }
+/* 사진·품목 삭제. 사진을 지우면 그 사진에서 읽은 품목도 함께 빠지고, 바로 되돌릴 수 있음 */
+function showUndo(msg, fn) { const u = $('#pUndo'); u.hidden = !msg; u.firstElementChild.textContent = msg || ''; u.lastElementChild.onclick = () => { showUndo(); fn(); paintPhoto(); }; }
+function takeOut(list, bad) { const out = []; list.forEach((x, at) => { if (bad(x)) out.push([at, x]); }); return out; }
+const putBack = (list, out) => out.forEach(([at, x]) => list.splice(Math.min(at, list.length), 0, x));
+function dropPics(gone) {
+  const P = takeOut(pics, p => gone.includes(p)), R = takeOut(pv, x => gone.includes(x.pic)); if (!P.length) return;
+  pics = pics.filter(p => !gone.includes(p)); pv = pv.filter(x => !gone.includes(x.pic));
+  if (gone.includes(zoomed)) zoomed = null;
+  $('#file').value = ''; showErr(''); gone.forEach(p => p.ctl?.abort('removed'));
+  showUndo(`사진 ${P.length}장` + (R.length ? `과 읽어 온 품목 ${R.length}개` : '') + (R.length ? '를 삭제했어요' : '을 삭제했어요'), () => { putBack(pics, P); putBack(pv, R); });
+  paintPhoto();
+}
+function dropRow(x) { const R = takeOut(pv, y => y === x); pv = pv.filter(y => y !== x); showUndo(`${x.name || '품목'} 삭제`, () => putBack(pv, R)); paintPhoto(); }
+$('#pClear').onclick = () => dropPics([...pics]);
+$('#pAdd').onclick = () => { const a = pv.filter(x => x.on); const head = pvHead(); $('#dPhoto').close(); clearPhoto();
   if (cfg.view === 'orders') return editOrder({ ...head, items: a }); addItems(a, `${a.length}개 품목을 추가했어요`); };
 const dz = $('#dPhoto');
 dz.addEventListener('dragover', e => { e.preventDefault(); $('#drop').classList.add('over'); });
