@@ -293,6 +293,8 @@ dialog::backdrop{background:#12181BA6}
 
 <div class="wrap"><div class="note err" id="saveErr" role="alert" hidden><span></span> <button class="reset" style="font-size:14px;color:inherit" id="saveFix">설정 열기</button></div></div>
 
+<div class="wrap" id="newVer" role="status" hidden><div class="note warn" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px"><span>새 버전이 나왔어요. 입력한 기록은 그대로 남아요.</span><button class="btn dark" id="verGo">새로고침</button></div></div>
+
 <div id="vInsp">
 <div class="wrap">
   <div class="tools print:hidden">
@@ -482,6 +484,7 @@ dialog::backdrop{background:#12181BA6}
         <button class="btn" id="clear" style="color:var(--bad)">검수 목록 비우기</button>
       </div>
       <p class="mt-2" id="setMsg" role="status"></p>
+      <p class="sub num" style="font-size:13px;margin-top:10px" id="verTxt"></p>
     </section>
   </div>
 </dialog>
@@ -1289,6 +1292,20 @@ function demoOrders() {
   orders.push(...list); saveO(); renderO(); scrollTo(0, 0); const ids = list.map(o => o.id);
   toast('데모 주문을 추가했어요', () => { orders = orders.filter(o => !ids.includes(o.id)); items = items.filter(i => !ids.includes(i.orderId)); save(); saveO(); render(); renderO(); });
 }
+/* ── 새 버전 알림 ──
+   서비스 워커 없이, 지금 실행 중인 코드가 서버의 index.html에 그대로 있는지 비교. 버전 번호를 따로 올릴 필요 없음 */
+const running = [document.currentScript.textContent, document.querySelector('head style').textContent]; let verAt = 0;
+async function checkVer() {
+  if (!/^https?:$/.test(location.protocol) || Date.now() - verAt < 60000) return; verAt = Date.now();
+  try {
+    const r = await fetch(location.pathname, { cache: 'no-cache' }), t = r.ok ? await r.text() : ''; // 바뀌지 않았으면 서버가 304로 답해 데이터가 거의 들지 않음
+    if (t.includes('LotLog') && !running.every(x => t.includes(x))) $('#newVer').hidden = false;
+  } catch {} // 오프라인이면 조용히 넘어감
+}
+$('#verGo').onclick = async () => { $('#verGo').disabled = true; try { await fetch(location.pathname, { cache: 'reload' }); } catch {} location.reload(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVer(); });
+addEventListener('pageshow', checkVer);
+{ const d = new Date(document.lastModified); $('#verTxt').textContent = `앱 버전 ${today(d)} ${p2(d.getHours())}:${p2(d.getMinutes())}`; }
 render(); renderO(); setView(cfg.view === 'orders' ? 'orders' : 'insp');
 </script>
 </body>
