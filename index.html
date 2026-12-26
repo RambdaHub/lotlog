@@ -1516,9 +1516,30 @@ function writeRow(id, w) {
 function dropRowLocal(id) { if (byOrder(id)) { orders = orders.filter(o => o.id !== id); items = items.filter(i => i.orderId !== id); delete cfg.rounds[id]; openO.delete(id); } else items = items.filter(i => 'item:' + i.id !== id); }
 function keepCopy(id) { // 처음 로그인할 때 서버와 id가 같은데 내용이 다르면, 이 기기 내용을 사본으로 남김
   const o = byOrder(id);
-  if (!o) { const i = byId(id.slice(5)); i.id = uid(); i.name += ' (이 기기 사본)'; S.held['item:' + i.id] = 1; return; }
-  const nid = uid(), c = normO({ ...o, id: nid, supplier: `${o.supplier || '발주처 미입력'} (이 기기 사본)`, items: o.items.map(x => ({ ...x, id: uid() })) }), map = new Map(o.items.map((x, n) => [x.id, c.items[n].id]));
+  if (!o) { const i = byId(id.slice(5)); i.id = uid(); i.name += COPY; S.held['item:' + i.id] = 1; return; }
+  const nid = uid(), c = normO({ ...o, id: nid, supplier: (o.supplier || '발주처 미입력') + COPY, items: o.items.map(x => ({ ...x, id: uid() })) }), map = new Map(o.items.map((x, n) => [x.id, c.items[n].id]));
   linked(id).forEach(i => { i.id = uid(); i.orderId = nid; i.src = map.get(i.src) || ''; }); orders[orders.indexOf(o)] = c; if (cfg.rounds[id]) { cfg.rounds[nid] = cfg.rounds[id]; delete cfg.rounds[id]; } S.held[nid] = 1;
+}
+/* 같은 주문 판별: 발주처·날짜·통화·금액·품목이 모두 같으면 같은 주문. 단, 주문번호가 서로 다르면 별개의 주문 */
+const COPY = ' (이 기기 사본)';
+const itemKey = x => JSON.stringify([x.name.trim(), x.option.trim(), x.bundleCount, x.unitPerBundle, x.totalOrdered, x.price, x.shippingFee]);
+const orderKey = o => JSON.stringify([o.supplier.split(COPY).join('').trim().toLowerCase(), o.date, o.currency, amount(o), o.items.map(itemKey).sort()]);
+const sameOrder = (a, b) => orderKey(a) === orderKey(b) && !(a.orderNo && b.orderNo && a.orderNo !== b.orderNo);
+let dupN = 0;
+function fillFrom(id, s) { // 서버 주문을 기준으로 두고, 비어 있는 사진과 아직 세지 않은 검수 칸만 이 기기 내용으로 채움
+  const o = byOrder(id), used = new Set(), map = new Map(), had = linked(id); let add = false;
+  for (const x of s.items) { const k = itemKey(x), y = o.items.find(y => y.id === x.id && itemKey(y) === k && !used.has(y)) || o.items.find(y => itemKey(y) === k && !used.has(y)); if (!y) continue; used.add(y); map.set(x.id, y.id); if (!hasTh(y) && hasTh(x)) { y.thumbUrl = x.thumbUrl; y.thumbPath = x.thumbPath; } }
+  for (const i of s.insp) {
+    const src = map.get(i.src) || '', j = src ? had.find(j => j.src === src) : had.find(j => j.id === i.id);
+    if (j) { if (j.ok === null && !j.bad && (i.ok !== null || i.bad)) { Object.assign(j, { ok: i.ok, bad: i.bad, tags: j.tags.length ? j.tags : i.tags, memo: j.memo || i.memo }); add = true; } }
+    else if (!had.length || !src) { items.push(norm({ ...i, id: src ? `${id}-${src}` : uid(), orderId: id, src })); add = true; }
+  }
+  if (add) { const L = linked(id); if (L.every(i => i.ok !== null)) o.status = ST[4]; else if (AWAY.includes(o.status)) o.status = ST[3]; }
+}
+function absorbHeld(isServer) { // 아직 안 올린 내역 중 서버에 이미 있는 주문은 합치고 사본을 없앰
+  let n = 0; const server = orders.filter(o => isServer(o.id));
+  for (const id of Object.keys(S.held)) { const o = byOrder(id); if (!o || S.base[id]) continue; const twin = server.find(x => x.id !== id && sameOrder(x, o)); if (!twin) continue; fillFrom(twin.id, { items: o.items, insp: linked(id) }); dropRowLocal(id); delete S.held[id]; n++; }
+  dupN += n; return n;
 }
 function softRender() { // 입력 중인 칸의 커서를 지키려고 바뀐 부분만 다시 그림
   const ids = new Set(items.map(i => i.id)); [...rows.children].forEach(tr => { if (!ids.has(tr.dataset.id)) tr.remove(); });
@@ -1552,7 +1573,7 @@ async function syncOnce(manual) {
     if (R) {
       const take = w => { writeRow(id, w); S.base[id] = R; changed = true; };
       if (!has) take(R.d);
-      else if (!B) { if (eq(L, R.d)) { S.base[id] = R; delete S.held[id]; } else { keepCopy(id); delete S.held[id]; take(R.d); } }
+      else if (!B) { const o = byOrder(id), same = o ? sameOrder(o, normO(R.d)) : eq(bare(L), bare(R.d)); if (eq(L, R.d)) { S.base[id] = R; delete S.held[id]; } else if (same) { const s = o && { items: o.items, insp: linked(id).map(norm) }; take(R.d); if (s) fillFrom(id, s); delete S.held[id]; dupN++; retry = true; } else { keepCopy(id); delete S.held[id]; take(R.d); } }
       else if (eq(L, B.d) ) take(R.d);
       else { const m = mergeRow(B.d, L, R.d); if (eq(m, L)) S.base[id] = R; else take(m); if (!eq(m, R.d)) upd.push([id, wireOf(id), R.v]); }
     } else if (remote.has(id)) {
@@ -1561,6 +1582,7 @@ async function syncOnce(manual) {
     } else if (B) { delete S.base[id]; if (has && eq(L, B.d)) { dropRowLocal(id); changed = true; } else if (has) ins.push([id, L]); }
     else if (!S.held[id]) ins.push([id, L]);
   }
+  if (absorbHeld(id => remote.has(id) && S.base[id])) changed = retry = true;
   if (changed) {
     applying = true; save(); saveO(); saveCfg();
     applying = false; if (!$('#toast button').hidden) $('#toast').hidden = true; softRender(); // 옛 상태로 되돌리는 실행취소가 남의 변경을 지우지 않게 닫음
@@ -1599,7 +1621,15 @@ function paintSync(busy, err) {
   bar.hidden = !msg; bar.querySelector('span').textContent = msg; bar.querySelector('button').hidden = !err; paintHeld();
 }
 function paintHeld() { document.querySelectorAll('.only').forEach(e => { if (!S.held[e.closest('.order')?.dataset.oid]) e.remove(); }); const n = Object.keys(S.held).length; $('#heldBar').hidden = !n; $('#heldBar span').textContent = `이 기기에만 있는 내역 ${n}건이 있어요. 올리면 로그인한 모두가 함께 봐요.`; $('#bUp').textContent = '로컬 데이터를 서버로 올리기' + (n ? ` (${n}건)` : ''); }
-async function pushLocal() { const n = Object.keys(S.held).length; S.held = {}; if (emptied) S.base = {}; saveS(); const ok = await sync(true), m = !ok ? '' : n ? `${n}건을 서버에 올렸어요` : '이 기기 내용이 모두 서버에 올라가 있어요'; if (m) { $('#setMsg').textContent = ''; $('#dSet').open ? $('#sSync').textContent = m : toast(m); } }
+async function pushLocal() { // 먼저 서버와 맞춰 이미 있는 주문을 걸러 낸 다음, 정말 이 기기에만 있는 것만 올림
+  const b = $('#heldBar button'); if (b.disabled) return; b.disabled = $('#bUp').disabled = true; dupN = 0;
+  try {
+    if (!await sync(true)) { if (!emptied) return; S.base = {}; }
+    const n = Object.keys(S.held).length; S.held = {}; saveS(); if (!await sync(true)) return;
+    const m = [dupN && `이미 서버에 있는 ${dupN}건은 건너뛰었어요`, n && `${n}건을 서버에 올렸어요`].filter(Boolean).join('. ') || '이 기기 내용이 모두 서버에 올라가 있어요';
+    $('#setMsg').textContent = ''; $('#dSet').open ? $('#sSync').textContent = m : toast(m);
+  } finally { b.disabled = $('#bUp').disabled = false; }
+}
 /* 서버에 올린 적 없는 내역만 비움. S.base에 있는 행(서버와 맞춘 적 있는 내역)은 어떤 경우에도 건드리지 않음 */
 const names = ids => { const a = ids.map(id => byOrder(id) ? `· ${oName(byOrder(id))} (${brief(byOrder(id))})` : `· 검수 품목: ${byId(id.slice(5))?.name || '이름 없음'}`); return a.slice(0, 8).join('\n') + (a.length > 8 ? `\n· 외 ${a.length - 8}건` : ''); };
 $('#heldDel').onclick = () => {
