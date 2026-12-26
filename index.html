@@ -244,6 +244,7 @@ body:not(.locked)>#login{display:none}
 .lcard h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .lcard form{display:grid;gap:12px;margin-top:20px}
 .lcard .btn{width:100%;min-height:48px;margin-top:4px}
+.oh .only{font-size:12px;font-weight:700;background:#FFF0B0;color:#5C4700;border-radius:5px;padding:2px 6px;margin-right:6px;white-space:nowrap}
 .bar2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .bar2 .btn{flex:none}
 /* 제품 썸네일 */
@@ -1264,7 +1265,7 @@ function card(o) {
   const open = openO.has(o.id), L = linked(o.id), cnt = L.filter(i => i.ok !== null).length, iss = L.filter(i => stat(i) === 'issue').length;
   const head = h('button', { className: 'oh', onclick: () => { open ? openO.delete(o.id) : openO.add(o.id); renderO(); document.querySelector(`[data-oid="${CSS.escape(o.id)}"] .oh`)?.focus({ preventScroll: true }); } },
     h('span', {}, h('span', { className: 'car', ariaHidden: 'true' }, '›'), h('b', {}, o.supplier || '발주처 미입력')), h('span', { className: 'amt num' }, money(amount(o), o.currency)),
-    h('span', { className: 'meta' }, brief(o)), h('span', { className: 'meta rt num' }, `${fmt(pieces(o))}개`),
+    h('span', { className: 'meta' }, S.held[o.id] ? h('b', { className: 'only' }, '이 기기에만 있음') : null, brief(o)), h('span', { className: 'meta rt num' }, `${fmt(pieces(o))}개`),
     h('span', { className: 'meta num', style: 'grid-column:1/-1' }, [o.date, o.orderNo && `주문 ${o.orderNo}`, o.trackingNo && `송장 ${o.trackingNo}`].filter(Boolean).join(' · ')));
   head.setAttribute('aria-expanded', open);
   const sel = h('select', { className: 'in', ariaLabel: '배송 상태' }, ...ST.map(s => h('option', { value: s, selected: s === o.status }, s)));
@@ -1459,24 +1460,30 @@ async function embedThumbs(list) {
   } catch {} }));
   return out;
 }
-async function upThumbs() {
-  if (Date.now() < thumbPause) return; let n = 0;
-  const all = [...orders.flatMap(o => o.items.map(x => [x, o.id])), ...items.map(x => [x, isFree(x) ? 'item:' + x.id : x.orderId])];
-  for (const [x, row] of all) {
-    const u = x.thumbUrl; if (!u || S.held[row]) continue;
-    const type = u.slice(5, u.indexOf(';')), path = `orders/${crypto.randomUUID?.() || uid() + uid()}.${type.slice(6)}`, buf = Uint8Array.from(atob(u.slice(u.indexOf(',') + 1)), c => c.charCodeAt(0)); let error;
+async function upThumbs() { // 올린 장수를 돌려줌. 5장씩 올리고 그때마다 저장해서, 중간에 앱이 꺼져도 이어서 올림
+  if (Date.now() < thumbPause) return 0; let n = 0;
+  const all = [...orders.flatMap(o => o.items.map(x => [x, o.id])), ...items.map(x => [x, isFree(x) ? 'item:' + x.id : x.orderId])].filter(([x, row]) => x.thumbUrl && !S.held[row]);
+  const one = async ([x]) => {
+    const u = x.thumbUrl, type = u.slice(5, u.indexOf(';')), path = `orders/${crypto.randomUUID?.() || uid() + uid()}.${type.slice(6)}`, buf = Uint8Array.from(atob(u.slice(u.indexOf(',') + 1)), c => c.charCodeAt(0)); let error;
     try { ({ error } = await sb.storage.from(BKT).upload(path, new Blob([buf], { type }), { contentType: type, cacheControl: '3600', upsert: false })); } catch (e) { error = e; }
-    if (error) { thumbBad = true; thumbPause = Date.now() + 6e5; break; } // 실패하면 Base64 그대로 주문 데이터에 담아 올리고 나중에 재시도
-    thumbBad = false; if (x.thumbUrl === u) { x.thumbPath = path; x.thumbUrl = ''; signed.set(path, { url: u, exp: Date.now() + 864e5 }); n++; }
+    if (error) return error;
+    if (x.thumbUrl === u) { x.thumbPath = path; x.thumbUrl = ''; signed.set(path, { url: u, exp: Date.now() + 864e5 }); n++; }
+  };
+  for (const c of chunk(all, 5)) {
+    const errs = (await Promise.all(c.map(one))).filter(Boolean); if (!sess || leaving) return 0;
+    applying = true; save(); saveO(); applying = false;
+    if (errs.length) { if (/fetch|network|abort|timed? ?out/i.test(errs[0].message || '')) throw errs[0]; const was = thumbBad; thumbBad = true; thumbPause = Date.now() + 6e5; return was ? n : n || 1; } // 저장소 문제면 Base64를 주문 데이터에 담아 올림
+    thumbBad = false; paintSync(true); if (editing() || again) break; // 새 변경이 있으면 주문부터 저장
   }
-  if (n) { applying = true; save(); saveO(); applying = false; }
+  return n;
 }
 
 /* 이 기기 내용 ↔ 서버 행 */
 const rowIds = () => [...orders.map(o => o.id), ...items.filter(isFree).map(i => 'item:' + i.id)];
+const wireX = x => x.thumbUrl && !thumbBad ? { ...x, thumbUrl: '' } : x;
 function wireOf(id) {
-  const o = byOrder(id); if (o) { const w = normO(o); w.inspection = linked(id).map(norm); w.round = cfg.rounds[id] || ''; return w; }
-  const i = id.startsWith('item:') && byId(id.slice(5)); return i && isFree(i) ? { kind: 'item', ...norm(i), orderId: '', src: '' } : null;
+  const o = byOrder(id); if (o) { const w = normO(o); w.items = w.items.map(wireX); w.inspection = linked(id).map(i => wireX(norm(i))); w.round = cfg.rounds[id] || ''; return w; }
+  const i = id.startsWith('item:') && byId(id.slice(5)); return i && isFree(i) ? { kind: 'item', ...wireX(norm(i)), orderId: '', src: '' } : null;
 }
 function canon(id, d) { // 서버에서 온 값은 그대로 믿지 않고 형식을 맞춤
   if (!plain(d)) d = {}; const list = v => (Array.isArray(v) ? v : []).filter(plain);
@@ -1498,10 +1505,11 @@ function merge(b, l, r) { // 3방향 합치기. 같은 칸을 둘 다 바꿨을 
   return l;
 }
 function mergeRow(b, l, r) { const m = merge(b, l, r); if (m.inspection?.length && m.status === ST[3] && m.inspection.every(i => i.ok !== null)) m.status = ST[4]; return m; } // 둘이 나눠 센 경우
+function keepPic(n, old) { if (old?.thumbUrl && !n.thumbUrl && !n.thumbPath) n.thumbUrl = old.thumbUrl; return n; } // 아직 못 올린 내 사진은 서버 내용을 받아도 유지
 function writeRow(id, w) {
-  if (w.kind === 'item') { const n = norm(w), old = byId(w.id); if (old) Object.assign(old, n); else items.push(n); return; }
-  const o = normO(w), at = orders.findIndex(x => x.id === id); if (at < 0) orders.push(o); else orders[at] = o;
-  const L = w.inspection.map(i => { const n = norm(i), old = items.find(x => x.id === i.id && x.orderId === id); return old ? Object.assign(old, n) : n; }), first = items.findIndex(i => i.orderId === id), rest = items.filter(i => i.orderId !== id);
+  if (w.kind === 'item') { const old = byId(w.id), n = keepPic(norm(w), old); if (old) Object.assign(old, n); else items.push(n); return; }
+  const o = normO(w), at = orders.findIndex(x => x.id === id); if (at >= 0) o.items.forEach(x => keepPic(x, orders[at].items.find(y => y.id === x.id))); if (at < 0) orders.push(o); else orders[at] = o;
+  const L = w.inspection.map(i => { const old = items.find(x => x.id === i.id && x.orderId === id), n = keepPic(norm(i), old); return old ? Object.assign(old, n) : n; }), first = items.findIndex(i => i.orderId === id), rest = items.filter(i => i.orderId !== id);
   rest.splice(first < 0 ? rest.length : items.slice(0, first).filter(i => i.orderId !== id).length, 0, ...L); items = rest;
   if (w.round) cfg.rounds[id] = w.round; else delete cfg.rounds[id];
 }
@@ -1524,7 +1532,7 @@ const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, k) =
 const editing = () => ['#dOrder', '#dThumb', '#dPhoto', '#dImp'].some(q => $(q).open);
 async function syncOnce(manual) {
   const { data: { session } } = await sb.auth.getSession(); if (!session) { expired(); return; }
-  if (editing()) return { later: true }; await upThumbs();
+  if (editing()) return { later: true };
   // 1) 서버 목록 (id와 수정 시각만)
   const remote = new Map(); let total = Infinity, last = null;
   while (remote.size < total) { let q = sb.from(TBL).select('id,updated_at', last === null ? { count: 'exact' } : undefined).order('id').limit(1000); if (last !== null) q = q.gt('id', last); const res = await q, d = must(res); if (last === null) total = res.count ?? Infinity; if (!d.length) break; d.forEach(x => remote.set(x.id, x.updated_at)); last = d[d.length - 1].id; }
@@ -1563,31 +1571,40 @@ async function syncOnce(manual) {
   for (const c of chunk(ins, 20)) { const t = now(), res = await sb.from(TBL).insert(c.map(([id, data]) => ({ id, data, updated_at: t }))).select('id,updated_at'); if (res.error?.code === '23505') { retry = true; continue; } const v = new Map(must(res).map(x => [x.id, x.updated_at])); c.forEach(([id, d]) => { if (v.has(id)) S.base[id] = { v: v.get(id), d }; }); saveS(); }
   for (const [id, data, v] of upd) { const d = must(await same(sb.from(TBL).update({ data, updated_at: now() }).eq('id', id), v).select('updated_at')); if (d.length) { S.base[id] = { v: d[0].updated_at, d: data }; saveS(); } else retry = true; }
   for (const [id, v] of del) { const d = must(await same(sb.from(TBL).delete().eq('id', id), v).select('id')); if (d.length) { delete S.base[id]; saveS(); } else retry = true; }
-  signThumbs().then(fillThumbs); return { retry };
+  signThumbs().then(fillThumbs);
+  if (!retry && await upThumbs()) retry = true; // 주문이 저장된 뒤에 사진을 올리고, 올라간 사진의 경로를 다시 저장
+  return { retry };
 }
 const syncErr = e => emptied ? '서버에 주문이 하나도 없어서 이 기기 내역을 지우지 않고 멈췄어요. 다시 올리려면 설정에서 [로컬 데이터를 서버로 올리기]를, 그대로 비우려면 로그아웃한 뒤 다시 로그인하세요.'
   : e?.code === '42501' ? '서버가 저장을 거부했어요. Supabase의 접근 규칙(RLS)을 확인해 주세요.' : e?.code === 'PGRST205' || e?.code === '42P01' ? '서버에 lotlog_orders 표가 없어요.'
   : '서버와 동기화하지 못했어요. 변경한 내용은 이 기기에 저장돼 있고, 연결되면 자동으로 올려요.';
-function sync(manual) { if (!sess) return Promise.resolve(false); if (run) { again = true; return run; } return run = loop(manual).finally(() => { run = null; if (again) queueSync(500); }); }
+function slowFetch(u, o = {}) { const c = new AbortController(), t = setTimeout(() => c.abort(), 25000); o.signal?.addEventListener('abort', () => c.abort()); return fetch(u, { ...o, signal: c.signal }).finally(() => clearTimeout(t)); }
+let runAt = 0;
+function sync(manual) { if (!sess) return Promise.resolve(false); if (run && Date.now() - runAt > 90000) run = null; // 앱이 뒤로 갔다 오면서 멈춘 동기화는 버리고 새로 시작
+  if (run) { again = true; return run; } runAt = Date.now(); const me = loop(manual).finally(() => { if (run !== me) return; run = null; if (again) queueSync(500); }); return run = me; }
 async function loop(manual) {
   if (manual) thumbPause = 0; paintSync(true);
   try {
-    for (let n = 0; n < 6; n++) { again = false; const res = await syncOnce(manual); if (!sess) return false; if (res?.later) { paintSync(); return false; } if (!res?.retry && !again) break; }
+    for (let n = 0; n < 40; n++) { again = false; runAt = Date.now(); const res = await syncOnce(manual); if (!sess) return false; if (res?.later) { paintSync(); return false; } if (!res?.retry && !again) break; }
     lastSync = Date.now(); paintSync(); return true;
   } catch (e) { again = false; console.warn('sync', e?.code || '', e?.message); paintSync(false, syncErr(e)); return false; }
 }
 function queueSync(ms = 1500) { if (!sess || leaving) return; clearTimeout(sT); sT = setTimeout(() => editing() ? queueSync(1500) : sync(), ms); }
+function unsent() { const ids = rowIds(), has = new Set(ids); return ids.filter(id => !S.held[id] && (!S.base[id] || !eq(wireOf(id), S.base[id].d))).length + Object.keys(S.base).filter(id => !has.has(id)).length; }
+const unsentPics = () => [...orders.flatMap(o => o.items.map(x => [x, o.id])), ...items.map(x => [x, isFree(x) ? 'item:' + x.id : x.orderId])].filter(([x, row]) => x.thumbUrl && !S.held[row]).length;
 function paintSync(busy, err) {
   const d = new Date(lastSync); $('#sSync').textContent = busy ? '동기화하는 중…' : err || (lastSync ? `마지막 동기화 ${p2(d.getHours())}:${p2(d.getMinutes())}` + (thumbBad ? ' · 사진 저장소를 쓸 수 없어 썸네일은 주문 데이터에 함께 저장했어요' : '') : '아직 동기화하지 않았어요');
-  $('#bSync').disabled = !!busy; const bar = $('#syncBar'), first = busy && !lastSync && !items.length && !orders.length;
-  if (!busy || first) { bar.hidden = !(err || first); bar.querySelector('span').textContent = err || '서버에서 주문을 불러오는 중이에요…'; bar.querySelector('button').hidden = !err; } paintHeld();
+  $('#bSync').disabled = !!busy; const bar = $('#syncBar'), first = busy && !lastSync && !items.length && !orders.length, n = busy ? unsent() : 0, p = busy ? unsentPics() : 0;
+  const msg = err || (first ? '서버에서 주문을 불러오는 중이에요…' : n > 1 || p > 3 ? `서버에 저장하는 중이에요. 끝날 때까지 앱을 열어 두세요. (남은 내역 ${n}건, 사진 ${p}장)` : '');
+  bar.hidden = !msg; bar.querySelector('span').textContent = msg; bar.querySelector('button').hidden = !err; paintHeld();
 }
-function paintHeld() { const n = Object.keys(S.held).length; $('#heldBar').hidden = !n; $('#heldBar span').textContent = `이 기기에만 있는 내역 ${n}건이 있어요. 올리면 로그인한 모두가 함께 봐요.`; $('#bUp').textContent = '로컬 데이터를 서버로 올리기' + (n ? ` (${n}건)` : ''); }
+function paintHeld() { document.querySelectorAll('.only').forEach(e => { if (!S.held[e.closest('.order')?.dataset.oid]) e.remove(); }); const n = Object.keys(S.held).length; $('#heldBar').hidden = !n; $('#heldBar span').textContent = `이 기기에만 있는 내역 ${n}건이 있어요. 올리면 로그인한 모두가 함께 봐요.`; $('#bUp').textContent = '로컬 데이터를 서버로 올리기' + (n ? ` (${n}건)` : ''); }
 async function pushLocal() { const n = Object.keys(S.held).length; S.held = {}; if (emptied) S.base = {}; saveS(); const ok = await sync(true), m = !ok ? '' : n ? `${n}건을 서버에 올렸어요` : '이 기기 내용이 모두 서버에 올라가 있어요'; if (m) { $('#setMsg').textContent = ''; $('#dSet').open ? $('#sSync').textContent = m : toast(m); } }
 /* 서버에 올린 적 없는 내역만 비움. S.base에 있는 행(서버와 맞춘 적 있는 내역)은 어떤 경우에도 건드리지 않음 */
+const names = ids => { const a = ids.map(id => byOrder(id) ? `· ${oName(byOrder(id))} (${brief(byOrder(id))})` : `· 검수 품목: ${byId(id.slice(5))?.name || '이름 없음'}`); return a.slice(0, 8).join('\n') + (a.length > 8 ? `\n· 외 ${a.length - 8}건` : ''); };
 $('#heldDel').onclick = () => {
   const local = new Set(rowIds()), ids = Object.keys(S.held).filter(id => !S.base[id] && local.has(id));
-  if (ids.length && !confirm(`이 기기에만 있는 로컬 내역 ${ids.length}건을 서버에 올리지 않고 삭제할까요? (복구할 수 없어요)`)) return;
+  if (ids.length && !confirm(`이 기기에만 있는 로컬 내역 ${ids.length}건을 서버에 올리지 않고 삭제할까요? (복구할 수 없어요)\n\n${names(ids)}\n\n삭제한 뒤 남는 내역: ${local.size - ids.length}건`)) return;
   $('#toast').hidden = true; applying = true; ids.forEach(dropRowLocal); S.held = {}; save(); saveO(); saveCfg(); applying = false; saveS();
   pinned = null; render(); renderO(); paintHeld(); if (ids.length) toast(`이 기기에만 있던 내역 ${ids.length}건을 삭제했어요`);
 };
@@ -1608,7 +1625,7 @@ async function boot() {
   $('#lRetry').hidden = true; $('#lForm').hidden = true; $('#lMsg').textContent = '불러오는 중…';
   try {
     if (!window.supabase) await new Promise((ok, no) => { const t = h('script', { src: LIB, integrity: LIB_SRI, crossOrigin: 'anonymous', onload: ok, onerror: () => { t.remove(); no(Error('lib')); } }); document.head.append(t); });
-    if (!sb) { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }); sb.auth.onAuthStateChange((ev, s) => setTimeout(() => { if (ev === 'SIGNED_OUT') expired(); else if (s && sess) sess = s; })); }
+    if (!sb) { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, global: { fetch: slowFetch } }); sb.auth.onAuthStateChange((ev, s) => setTimeout(() => { if (ev === 'SIGNED_OUT') expired(); else if (s && sess) sess = s; })); }
     const { data } = await sb.auth.getSession(); if (data?.session) enter(data.session); else askLogin();
   } catch { $('#lMsg').textContent = '로그인 화면을 준비하지 못했어요. 인터넷 연결을 확인해 주세요.'; $('#lRetry').hidden = false; }
 }
