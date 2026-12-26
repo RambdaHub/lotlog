@@ -1,6 +1,6 @@
 # LotLog · 랏로그
 
-비즈·레진 부자재·키링 파츠를 소량·다품종으로 사입하는 온라인 샵의 주문 관리·입고 검수 웹앱입니다. 서버 없이 `index.html` 하나로 동작합니다.
+비즈·레진 부자재·키링 파츠를 소량·다품종으로 사입하는 온라인 샵의 주문 관리·입고 검수 웹앱입니다. 화면은 `index.html` 하나로 동작하고, 데이터는 Supabase에 저장해 로그인한 사람들이 함께 씁니다.
 
 ## 기능
 
@@ -15,9 +15,20 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`
 
 사진 인식에는 Gemini 또는 OpenAI API 키가 필요합니다. 키는 앱의 설정 화면에서 입력하며 해당 브라우저의 `localStorage`에만 저장됩니다. **키를 이 저장소에 커밋하지 마세요.**
 
-## 데이터
+## 로그인과 데이터
 
-주문과 검수 기록은 브라우저별로 `localStorage`(`lotlog:` 접두사)에 저장되고 기기 사이에 동기화되지 않습니다. 설정의 `데이터 내보내기 / 가져오기 (.json)`로 옮기고, 주문 카드의 `이 주문 공유`로 1건만 보낼 수 있습니다.
+- 미리 만든 계정(이메일/비밀번호)으로만 들어갈 수 있고, 앱에 회원가입은 없습니다. 로그인한 모두가 같은 주문·검수 목록을 보고 수정합니다.
+- 주문 1건이 `lotlog_orders`의 1행입니다(`data` = 주문 + `inspection` 검수 기록 + `round` 회차명). 주문 없이 추가한 검수 품목은 id가 `item:`으로 시작하는 행입니다.
+- 썸네일은 비공개 버킷 `thumbnails`에 올리고 DB에는 경로(`thumbPath`)만 저장합니다. 화면에는 1시간짜리 Signed URL로 띄웁니다.
+- 기기에는 `localStorage`(`lotlog:` 접두사)에 사본을 두고 약 20초마다 맞춥니다. 여러 명이 동시에 고치면 바뀐 칸만 합칩니다.
+
+### Supabase 필수 설정
+
+`index.html`의 URL과 publishable 키는 공개되는 값이므로 아래 설정이 실제 보안을 담당합니다. `service_role`(secret) 키는 절대 넣지 마세요.
+
+1. Authentication에서 `Allow new users to sign up`과 익명 로그인을 끕니다. 켜져 있으면 누구나 계정을 만들어 데이터를 볼 수 있습니다.
+2. `lotlog_orders`(`id text` PK, `data jsonb`, `updated_at timestamptz`)에 RLS를 켜고 `authenticated`에게만 허용합니다.
+3. 버킷 이름은 소문자 `thumbnails`, 비공개로 만들고 `storage.objects` 정책도 `authenticated`에게만 허용합니다.
 
 파일 형식: `{ app: "lotlog", version: 1, type: "single" | "full", orders, items, rounds }` (`items`는 검수 기록). API 키는 포함되지 않지만 발주처·금액이 들어 있으니 공개된 곳에 올리지 마세요.
 

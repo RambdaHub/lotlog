@@ -235,6 +235,17 @@ dialog::backdrop{background:#12181BA6}
 .pv.hx .ck{grid-row:1}
 .pv.hx .rm{grid-column:1;grid-row:2;align-self:end}
 @media(min-width:720px){.pv.hx{grid-template-columns:36px minmax(0,3.6fr) repeat(3,84px) 44px}.pv.pr.hx{grid-template-columns:36px minmax(0,3fr) repeat(3,60px) 74px 74px 86px 40px}.pv.hx .rm{grid-column:-2;grid-row:1}}
+/* 로그인 전에는 로그인 화면 말고 아무것도 그리지 않음 (인쇄 포함) */
+.locked>*:not(#login){display:none!important}
+body:not(.locked)>#login{display:none}
+#login{min-height:100dvh;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.lcard{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 22px 24px}
+.lcard img{display:block;width:64px;height:64px;border-radius:15px;margin-bottom:14px}
+.lcard h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.lcard form{display:grid;gap:12px;margin-top:20px}
+.lcard .btn{width:100%;min-height:48px;margin-top:4px}
+.bar2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bar2 .btn{flex:none}
 /* 제품 썸네일 */
 .nm{display:flex;gap:10px;align-items:center}.nm>div{flex:1 1 0;min-width:0}
 .th{flex:none;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;color:#7C888D}
@@ -284,7 +295,20 @@ dialog::backdrop{background:#12181BA6}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:2.4s}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="login"><div class="lcard">
+  <img src="./icons/icon-192.png" alt="" width="64" height="64">
+  <h1>LotLog · 랏로그</h1>
+  <p class="sub" id="lMsg" role="status" style="margin-top:6px">불러오는 중…</p>
+  <form id="lForm" hidden>
+    <label><span class="lab">이메일</span><input class="in" id="lMail" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+    <label><span class="lab">비밀번호</span><input class="in" id="lPw" type="password" autocomplete="current-password" required></label>
+    <div class="note err" id="lErr" role="alert" hidden></div>
+    <button class="btn primary" id="lGo">로그인</button>
+  </form>
+  <button class="btn dark" id="lRetry" style="margin-top:18px" hidden>다시 시도</button>
+</div></div>
+
 <header class="wrap top">
   <h1 class="brand">LotLog · 랏로그</h1>
   <nav class="tabs maintabs" id="views" aria-label="화면"><button data-v="orders">주문 내역</button><button data-v="insp">입고 검수</button></nav>
@@ -293,6 +317,8 @@ dialog::backdrop{background:#12181BA6}
 
 <div class="wrap"><div class="note err" id="saveErr" role="alert" hidden><span></span> <button class="reset" style="font-size:14px;color:inherit" id="saveFix">설정 열기</button></div></div>
 
+<div class="wrap" id="syncBar" role="status" hidden><div class="note bar2"><span></span><button class="btn">다시 시도</button></div></div>
+<div class="wrap" id="heldBar" hidden><div class="note warn bar2"><span></span><button class="btn dark">서버로 올리기</button></div></div>
 <div class="wrap" id="newVer" role="status" hidden><div class="note warn" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px"><span>새 버전이 나왔어요. 입력한 기록은 그대로 남아요.</span><button class="btn dark" id="verGo">새로고침</button></div></div>
 
 <div id="vInsp">
@@ -476,6 +502,16 @@ dialog::backdrop{background:#12181BA6}
 <dialog id="dSet" aria-labelledby="hSet">
   <div class="dh"><h2 id="hSet">설정</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db">
+    <section class="set"><h3>계정과 동기화</h3>
+      <p style="overflow-wrap:anywhere"><b id="sMail"></b></p>
+      <p class="sub num" id="sSync" role="status" style="font-size:14px;margin:2px 0 10px"></p>
+      <div class="flex flex-wrap gap-2">
+        <button class="btn" id="bSync">동기화</button>
+        <button class="btn" id="bUp">로컬 데이터를 서버로 올리기</button>
+        <button class="btn" id="bOut">로그아웃</button>
+      </div>
+      <p class="sub mt-2" style="font-size:13px">로그인한 사람 모두가 같은 주문과 검수 목록을 보고 고쳐요. 삭제한 내용도 모두에게서 사라져요.</p>
+    </section>
     <section class="set"><h3>사진 인식 API</h3>
       <div class="tabs mb-3" id="prov" style="flex:none"><button data-p="gemini">Gemini</button><button data-p="openai">OpenAI</button></div>
       <label class="lab" for="key">API 키</label>
@@ -511,7 +547,7 @@ dialog::backdrop{background:#12181BA6}
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
-const K_ITEMS = 'lotlog:items', K_SET = 'lotlog:settings', K_ORD = 'lotlog:orders';
+const K_ITEMS = 'lotlog:items', K_SET = 'lotlog:settings', K_ORD = 'lotlog:orders', K_SYNC = 'lotlog:sync';
 const TAGS = ['파손','색상오류','수량부족','이염','오배송'];
 /* 앞의 모델이 종료되었거나 키에 권한이 없으면(404) 다음 모델로 자동 전환 */
 const MODELS = {
@@ -536,9 +572,10 @@ const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.creat
 
 // 직접 만든 작은 이미지 Data URL만 허용 (가져온 파일로 다른 주소가 들어오는 것 방지)
 const okThumb = v => typeof v === 'string' && v.length < 60000 && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
+const okPath = v => typeof v === 'string' && v.length < 200 && /^[\w-]+(\/[\w-]+)*\.(webp|jpe?g|png)$/.test(v) ? v : '';
 function norm(o = {}) {
   const b = int(o.bundleCount) ?? 1, u = int(o.unitPerBundle) ?? 1;
-  return { id: str(o.id) || uid(), thumbUrl: okThumb(o.thumbUrl), name: str(o.name), option: str(o.option), bundleCount: b, unitPerBundle: u,
+  return { id: str(o.id) || uid(), thumbUrl: okThumb(o.thumbUrl), thumbPath: okPath(o.thumbPath), name: str(o.name), option: str(o.option), bundleCount: b, unitPerBundle: u,
     totalOrdered: int(o.totalOrdered) ?? b * u, ok: o.ok == null || o.ok === '' ? null : int(o.ok), bad: int(o.bad) ?? 0,
     orderId: str(o.orderId), src: str(o.src),
     tags: Array.isArray(o.tags) ? o.tags.filter(t => TAGS.includes(t)) : [], memo: str(o.memo) };
@@ -558,6 +595,7 @@ const byId = id => items.find(i => i.id === id);
 const putBad = new Set();
 function put(k, v) {
   let full = false; const was = putBad.size;
+  if ((k === K_ITEMS || k === K_ORD) && !applying) queueSync();
   try { localStorage.setItem(k, JSON.stringify(v)); putBad.delete(k); }
   catch (e) { putBad.add(k); full = e?.name === 'QuotaExceededError' || e?.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e?.code === 22; }
   if (putBad.size && (full || !was)) $('#saveErr').firstElementChild.textContent = full ? '저장 공간이 가득 차서 방금 바꾼 내용이 저장되지 않았어요. 설정에서 데이터를 내보낸 뒤 "썸네일만 모두 비우기"를 누르면 공간이 생겨요.' : '이 브라우저에 저장하지 못하고 있어요. 창을 닫기 전에 설정에서 데이터를 내보내 두세요.';
@@ -762,11 +800,21 @@ async function copy(text) {
 /* ── 제품 썸네일 ── */
 /* 주문에서 온 검수 품목은 주문 쪽 사진을 함께 써서, 같은 이미지를 두 번 저장하지 않음 */
 const owner = i => (i.orderId && i.src && byOrder(i.orderId)?.items.find(x => x.id === i.src)) || i;
+/* 사진은 둘 중 하나로 존재: thumbUrl(아직 서버에 없는 Base64) 또는 thumbPath(비공개 버킷 안의 경로).
+   thumbPath는 로그인한 상태에서 발급받은 1시간짜리 Signed URL로만 볼 수 있고, 그 주소는 저장하지 않고 메모리에만 둠 */
+const signed = new Map(), hasTh = x => !!(x.thumbUrl || x.thumbPath), thKey = x => x.thumbUrl || x.thumbPath;
+const thSrc = x => { if (x.thumbUrl) return x.thumbUrl; const u = signed.get(x.thumbPath); return u && u.exp > Date.now() ? u.url : ''; };
+function thImg(x, alt, props) {
+  const im = h('img', { alt, ...props }), u = thSrc(x); if (!x.thumbUrl) im.dataset.path = x.thumbPath; if (u) im.src = u;
+  im.onerror = () => { const p = im.dataset.path; if (!p || im.dataset.bad) return; im.dataset.bad = '1'; signed.delete(p); signThumbs().then(fillThumbs); }; // 만료된 주소면 한 번만 다시 발급
+  return im;
+}
+function fillThumbs() { document.querySelectorAll('img[data-path]').forEach(im => { const u = signed.get(im.dataset.path)?.url; if (u && (!im.getAttribute('src') || im.dataset.bad === '1')) { if (im.dataset.bad) im.dataset.bad = '2'; im.src = u; } }); }
 function saveThumb() { save(); saveO(); render(); renderO(); }
 const NOIMG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3 2.5 4-4 4 4"/></svg>';
 function thumbBtn(x, changed) {
   const b = h('button', { type: 'button', onclick: e => { e.stopPropagation(); openThumb(x, () => { draw(); changed?.(); }); } });
-  const draw = () => { b.className = 'th' + (x.thumbUrl ? '' : ' no'); b.ariaLabel = `${x.name || '품목'} 사진 ${x.thumbUrl ? '크게 보기' : '추가'}`; if (x.thumbUrl) b.replaceChildren(h('img', { src: x.thumbUrl, alt: '' })); else b.innerHTML = NOIMG; };
+  const draw = () => { const has = hasTh(x); b.className = 'th' + (has ? '' : ' no'); b.dataset.k = thKey(x); b.ariaLabel = `${x.name || '품목'} 사진 ${has ? '크게 보기' : '추가'}`; if (has) b.replaceChildren(thImg(x, '')); else b.innerHTML = NOIMG; };
   draw(); return b;
 }
 function shrink(im, x, y, w, hh) { // 최대 120px로 줄여 WebP 0.7. WebP 저장을 못 하는 사파리는 JPEG
@@ -788,16 +836,16 @@ function cropBox(cut, box, idx) { // 좌표가 없거나 이상하면 '' → 사
 let cur = null;
 function paintTh(msg = '') {
   $('#hThumb').textContent = cur.x.name || '제품 사진'; $('#thMsg').textContent = msg;
-  $('#thBig').replaceChildren(cur.x.thumbUrl ? h('img', { src: cur.x.thumbUrl, alt: cur.x.name || '제품 사진' }) : '사진이 없어요');
-  $('#thNew').textContent = cur.x.thumbUrl ? '사진 교체' : '사진 추가';
-  $('#thDel').textContent = cur.x.thumbUrl ? '삭제' : '되돌리기'; $('#thDel').hidden = !cur.x.thumbUrl && !cur.old;
+  $('#thBig').replaceChildren(hasTh(cur.x) ? thImg(cur.x, cur.x.name || '제품 사진') : '사진이 없어요');
+  $('#thNew').textContent = hasTh(cur.x) ? '사진 교체' : '사진 추가';
+  $('#thDel').textContent = hasTh(cur.x) ? '삭제' : '되돌리기'; $('#thDel').hidden = !hasTh(cur.x) && !cur.old;
 }
-function openThumb(x, changed) { cur = { x, changed, old: '' }; paintTh(); $('#dThumb').showModal(); }
-$('#thDel').onclick = () => { const x = cur.x; if (x.thumbUrl) { cur.old = x.thumbUrl; x.thumbUrl = ''; } else { x.thumbUrl = cur.old; cur.old = ''; } cur.changed(); paintTh(x.thumbUrl ? '' : '사진을 삭제했어요.'); };
+function openThumb(x, changed) { cur = { x, changed, old: null }; paintTh(); $('#dThumb').showModal(); }
+$('#thDel').onclick = () => { const x = cur.x; if (hasTh(x)) { cur.old = [x.thumbUrl, x.thumbPath]; x.thumbUrl = x.thumbPath = ''; } else { [x.thumbUrl, x.thumbPath] = cur.old; cur.old = null; } cur.changed(); paintTh(hasTh(x) ? '' : '사진을 삭제했어요.'); };
 $('#thNew').onclick = () => $('#thFile').click();
 $('#thFile').onchange = async e => {
   const f = e.target.files[0], t = cur; e.target.value = ''; if (!f) return; const url = URL.createObjectURL(f);
-  try { const im = new Image(); im.src = url; await im.decode(); const u = shrink(im, 0, 0, im.naturalWidth, im.naturalHeight); if (!u) throw 0; t.x.thumbUrl = u; t.old = ''; t.changed(); if (cur === t) paintTh('사진을 바꿨어요.'); }
+  try { const im = new Image(); im.src = url; await im.decode(); const u = shrink(im, 0, 0, im.naturalWidth, im.naturalHeight); if (!u) throw 0; t.x.thumbUrl = u; t.x.thumbPath = ''; t.old = null; t.changed(); if (cur === t) paintTh('사진을 바꿨어요.'); }
   catch { if (cur === t) paintTh('이 사진은 열 수 없어요. JPG나 PNG로 다시 시도해 주세요.'); }
   finally { URL.revokeObjectURL(url); }
 };
@@ -806,7 +854,7 @@ let thArm = false;
 function thArmed(v) { const t = thumbed(), kb = Math.ceil(t.reduce((a, x) => a + x.thumbUrl.length, 0) / 1024); thArm = v; $('#thClear').disabled = !t.length; $('#thClear').textContent = v ? '한 번 더 누르면 비워요' : '썸네일만 모두 비우기' + (t.length ? ` (${fmt(t.length)}장, ${fmt(kb)}KB)` : ''); }
 $('#thClear').onclick = () => {
   if (!thArm) return thArmed(true); const old = thumbed().map(x => [x, x.thumbUrl]); old.forEach(([x]) => { x.thumbUrl = ''; });
-  saveThumb(); $('#dSet').close(); toast(`썸네일 ${old.length}장을 비웠어요. 품목과 수량은 그대로예요.`, () => { old.forEach(([x, u]) => { x.thumbUrl = u; }); saveThumb(); });
+  saveThumb(); $('#dSet').close(); toast(`이 기기에 저장된 썸네일 ${old.length}장을 비웠어요. 사진 저장소에 올린 사진은 그대로예요.`, () => { old.forEach(([x, u]) => { x.thumbUrl = u; }); saveThumb(); });
 };
 $('#saveFix').onclick = () => openSet();
 
@@ -884,7 +932,7 @@ const demo = () => [
   { name: '곰돌이 레진 파츠', option: '브라운 2cm', bundleCount: 2, unitPerBundle: 100, ok: 205 },
   { name: '랍스터 고리 (龙虾扣)', option: '골드 38mm', bundleCount: 5, unitPerBundle: 20 }
 ];
-document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { $('#dSet').close(); if (cfg.view === 'orders') return demoOrders(); addItems(demo(), '데모 데이터를 추가했어요'); scrollTo(0, 0); });
+document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { $('#dSet').close(); if (cfg.view === 'orders') return demoOrders(); hold(addItems(demo().map(x => ({ ...x, orderId: '' })), '데모 데이터를 추가했어요').map(i => 'item:' + i.id)); scrollTo(0, 0); });
 
 /* ── 설정 ── */
 const modelOf = p => cfg.models[p] || MODELS[p][0];
@@ -915,7 +963,8 @@ $('#tsv').onclick = async () => {
 /* ── 데이터 내보내기 / 가져오기 ──
    공통 포맷 { app:'lotlog', version:1, type:'full'|'single', orders, items(검수 기록), rounds }. API 키는 넣지 않음 */
 async function exportData(type, o) {
-  const pack = { app: 'lotlog', version: 1, type, exportedAt: new Date().toISOString(), orders: o ? [o] : orders, items: o ? linked(o.id) : items,
+  await signThumbs(); const O = o ? [o] : orders, I = o ? linked(o.id) : items, pics = await embedThumbs([...O.flatMap(x => x.items), ...I]), E = x => pics.has(x.thumbPath) ? { ...x, thumbUrl: pics.get(x.thumbPath), thumbPath: '' } : x;
+  const pack = { app: 'lotlog', version: 1, type, exportedAt: new Date().toISOString(), orders: O.map(x => ({ ...x, items: x.items.map(E) })), items: I.map(E),
     rounds: o ? (cfg.rounds[o.id] ? { [o.id]: cfg.rounds[o.id] } : {}) : cfg.rounds };
   const who = o ? (o.supplier || '주문').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 20) || '주문' : '';
   const f = new File([JSON.stringify(pack)], o ? `lotlog-order-${who}-${o.date || today()}.json` : `lotlog-backup-${today()}.json`, { type: 'application/json' });
@@ -954,7 +1003,7 @@ $('#impF').onchange = async e => {
   }
   $('#dImp').showModal();
 };
-const sig = (o, list) => JSON.stringify([normO(o), list.filter(i => i.orderId === o.id).map(norm).sort((a, b) => a.id < b.id ? -1 : 1)]);
+const bare = x => ({ ...x, thumbUrl: '', thumbPath: '' }), sig = (o, list) => { const w = normO(o); w.items = w.items.map(bare); return JSON.stringify([w, list.filter(i => i.orderId === o.id).map(i => bare(norm(i))).sort((a, b) => a.id < b.id ? -1 : 1)]); }; // 사진은 보관 방식이 달라질 수 있어 비교에서 제외
 const changed = o => sig(o, pack.I) !== sig(byOrder(o.id), items);
 function applyData(nextO, nextI, nextR, msg) { // 저장에 실패하면 원래대로 돌려 데이터가 섞이거나 사라지지 않게 함
   const old = [orders, items, cfg.rounds, cfg.scope], had = putBad.size, set = (o, i, r, sc) => { orders = o; items = i; cfg.rounds = r; cfg.scope = sc; save(); saveO(); saveCfg(); };
@@ -978,10 +1027,10 @@ $('#impMerge').onclick = () => {
 };
 let over = false; const overArm = v => { over = v; $('#impOver').textContent = v ? `한 번 더 누르면 지금 내역을 지우고 바꿔요` : '전체 덮어쓰기'; };
 $('#impOver').onclick = () => {
-  if (!over) { overArm(true); $('#impDup').hidden = false; $('#impDup').textContent = `지금 있는 주문 ${orders.length}건과 검수 품목 ${items.length}개가 모두 지워지고 파일 내용으로 바뀌어요.`; $('#impRepL').hidden = true; return; }
+  if (!over) { overArm(true); $('#impDup').hidden = false; $('#impDup').textContent = `지금 있는 주문 ${orders.length}건과 검수 품목 ${items.length}개가 모두 지워지고 파일 내용으로 바뀌어요. 로그인한 모두의 목록에서 바뀌어요.`; $('#impRepL').hidden = true; return; }
   if (applyData(pack.O, pack.I, pack.R, `파일 내용으로 바꿨어요 (주문 ${pack.O.length}건, 검수 품목 ${pack.I.length}개)`)) setView(pack.O.length ? 'orders' : 'insp');
 };
-let arm = false; const armed = v => { arm = v; $('#clear').textContent = v ? '한 번 더 누르면 비워요' : '검수 목록 비우기'; };
+let arm = false; const armed = v => { arm = v; $('#clear').textContent = v ? '한 번 더 누르면 모두의 목록에서 비워요' : '검수 목록 비우기'; };
 $('#clear').onclick = () => {
   if (!arm) return armed(true); const old = items; items = []; cfg.scope = 'all'; saveCfg(); save(); resetF(); render(); renderO(); $('#dSet').close();
   toast('검수 목록을 비웠어요. 주문 내역은 그대로예요.', () => { items = [...old, ...items]; save(); render(); renderO(); });
@@ -1157,13 +1206,14 @@ dz.addEventListener('drop', e => { e.preventDefault(); $('#drop').classList.remo
 
 /* 어디서든 Ctrl+V: 이미지는 사진 등록, 표 텍스트는 엑셀 입력으로 */
 document.addEventListener('paste', e => {
+  if (!sess) return;
   const open = document.querySelector('dialog[open]'), files = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')), text = e.clipboardData?.getData('text/plain') || '';
   const table = text.includes('\t'); // 엑셀은 표를 이미지로도 함께 복사하므로 텍스트 우선
   if (files.length && !table && (!open || open.id === 'dPhoto') && !ctl) { e.preventDefault(); return addPics(files); }
   if (!open && table && !e.target.closest?.('input,textarea')) { e.preventDefault(); openPaste(text); }
 });
 /* 다른 탭에서 바뀐 내용 반영 */
-addEventListener('storage', e => { if (e.key === K_ITEMS) { items = readItems(); render(); } if (e.key === K_ORD) { orders = readOrders(); renderO(); refresh(); } if (e.key === K_SET) { const { view, scope } = cfg; cfg = { ...cfg, ...load(K_SET, {}), view, scope }; } });
+addEventListener('storage', e => { if (!sess) return; if (e.key === K_SYNC) S = readS(); if (e.key === K_ITEMS) { items = readItems(); render(); } if (e.key === K_ORD) { orders = readOrders(); renderO(); refresh(); } if (e.key === K_SET) { const { view, scope } = cfg; cfg = { ...cfg, ...load(K_SET, {}), view, scope }; } });
 new ResizeObserver(() => document.documentElement.style.setProperty('--sh', $('#sticky').offsetHeight + 'px')).observe($('#sticky'));
 
 /* share=true: 폰·태블릿에서는 카톡·에어드롭 공유 시트를 먼저 띄우고, 안 되면 다운로드. 홈 화면 앱(iOS)은 다운로드가 불안정해 항상 공유 시트 */
@@ -1180,7 +1230,7 @@ function normO(o = {}) {
   const d = str(o.date).replace(/[./년월]/g, '-').match(/(\d{4})-\s*(\d{1,2})-\s*(\d{1,2})/);
   return { id: str(o.id) || uid(), date: d ? `${d[1]}-${p2(d[2])}-${p2(d[3])}` : '', supplier: str(o.supplier), orderNo: str(o.orderNo), trackingNo: str(o.trackingNo),
     currency: /KRW|원|₩/i.test(o.currency) ? 'KRW' : 'CNY', status: ST.includes(o.status) ? o.status : ST[0],
-    items: (Array.isArray(o.items) ? o.items : []).map(x => { const { id, name, option, bundleCount, unitPerBundle, totalOrdered, thumbUrl } = norm(x); return { id, name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), shippingFee: dec(x.shippingFee), thumbUrl }; }) };
+    items: (Array.isArray(o.items) ? o.items : []).map(x => { const { id, name, option, bundleCount, unitPerBundle, totalOrdered, thumbUrl, thumbPath } = norm(x); return { id, name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), shippingFee: dec(x.shippingFee), thumbUrl, thumbPath }; }) };
 }
 const readOrders = () => { const a = load(K_ORD, []); return Array.isArray(a) ? a.map(normO) : []; };
 let orders = readOrders(), oTab = 'all', openO = new Set();
@@ -1263,7 +1313,7 @@ $('#oSave').onclick = () => {
   document.querySelector(`[data-oid="${CSS.escape(ed.id)}"]`)?.scrollIntoView({ block: 'center' }); toast(old ? '주문을 수정했어요' : '주문을 저장했어요');
 };
 const FIELDS = ['name', 'option', 'bundleCount', 'unitPerBundle', 'totalOrdered'];
-const toInsp = (o, x) => norm({ ...Object.fromEntries(FIELDS.map(f => [f, x[f]])), orderId: o.id, src: x.id });
+const toInsp = (o, x) => norm({ id: `${o.id}-${x.id}`, ...Object.fromEntries(FIELDS.map(f => [f, x[f]])), orderId: o.id, src: x.id });
 function pushEdit(a, b) { // 이미 검수 중인 주문을 고치면, 바뀐 값만 검수 표에 반영 (입력한 정상·불량은 유지)
   for (const x of b.items) {
     const was = a.items.find(y => y.id === x.id), i = items.find(y => y.orderId === b.id && y.src === x.id);
@@ -1300,7 +1350,7 @@ function paintScope() {
 }
 const defRound = () => byOrder(cfg.scope) ? oName(byOrder(cfg.scope)) : `${today()} 입고`;
 $('#scope').onchange = e => { cfg.scope = e.target.value; saveCfg(); resetF(); refresh(); toTop(); };
-$('#rname').oninput = e => { const v = e.target.value; if (v.trim()) cfg.rounds[cfg.scope] = v; else delete cfg.rounds[cfg.scope]; saveCfg(); };
+$('#rname').oninput = e => { const v = e.target.value; if (v.trim()) cfg.rounds[cfg.scope] = v; else delete cfg.rounds[cfg.scope]; saveCfg(); queueSync(); };
 $('#blank').onchange = e => { cfg.blank = e.target.checked; saveCfg(); };
 
 /* 화면 전환 */
@@ -1315,7 +1365,7 @@ $('#views').onclick = e => { if (e.target.dataset.v) setView(e.target.dataset.v)
 const cell = (t, c = '') => h('td', { className: c }, ...[].concat(t));
 const th = a => h('thead', {}, h('tr', {}, ...a.map(([t, c]) => h('th', { className: c || '' }, t))));
 const cols = w => h('colgroup', {}, ...w.map(x => h('col', { style: x ? `width:${x}mm` : '' })));
-const nameCell = x => { const u = owner(x).thumbUrl, t = h('div', {}, h('b', {}, x.name), x.option ? h('br') : null, x.option ? h('small', {}, x.option) : null); return cell(h('div', { className: 'pn' }, u ? h('img', { src: u, alt: '', decoding: 'sync', className: 'print:w-10 print:h-10' }) : null, t)); };
+const nameCell = x => { const o = owner(x), t = h('div', {}, h('b', {}, x.name), x.option ? h('br') : null, x.option ? h('small', {}, x.option) : null); return cell(h('div', { className: 'pn' }, hasTh(o) && thSrc(o) ? thImg(o, '', { decoding: 'sync', className: 'print:w-10 print:h-10' }) : null, t)); };
 function printHead(title, subs, tot, more) { const d = new Date(); return h('header', {}, h('div', {}, h('p', {}, 'LotLog · 랏로그'), h('h1', {}, title), h('p', {}, ['인쇄 일시 ' + today(d) + ` ${p2(d.getHours())}:${p2(d.getMinutes())}`, ...subs].filter(Boolean).join('  |  '))), h('p', { className: 'tot' }, tot, more ? h('br') : null, more ? h('small', {}, more) : null)); }
 function buildPrint() {
   const P = $('#print');
@@ -1338,10 +1388,10 @@ function buildPrint() {
     h('table', { className: 'insp' }, cols([9, 13, 0, 14, 16, 20, 25, 25, 25, 60]), th([['No', 'c'], ['확인', 'c'], ['품명 / 옵션'], ['묶음', 'r'], ['묶음당', 'r'], ['총 발주', 'r'], ['정상 수량', 'r'], ['불량 수량', 'r'], ['차이', 'c'], ['사유 / 비고']]), body));
 }
 let ready = false;
-addEventListener('beforeprint', () => { if (!ready) buildPrint(); }); // Ctrl+P로 뽑아도 같은 양식
+addEventListener('beforeprint', () => { if (sess && !ready) buildPrint(); }); // Ctrl+P로 뽑아도 같은 양식
 $('#bPrint').onclick = $('#oPrint').onclick = async () => {
-  buildPrint(); const im = [...document.querySelectorAll('#print img')]; // 썸네일이 빈칸으로 찍히지 않게 먼저 디코딩
-  if (im.length) await Promise.race([Promise.allSettled(im.map(x => x.decode())), new Promise(f => setTimeout(f, 1500))]);
+  await signThumbs(); buildPrint(); const im = [...document.querySelectorAll('#print img')]; // 썸네일이 빈칸으로 찍히지 않게 먼저 디코딩
+  if (im.length) await Promise.race([Promise.allSettled(im.map(x => x.decode())), new Promise(f => setTimeout(f, 5000))]);
   ready = true; try { window.print(); } finally { ready = false; }
 };
 
@@ -1359,7 +1409,7 @@ function demoOrders() {
     { date: D(9), supplier: '1688', orderNo: '2846193750182736451', trackingNo: 'YT8812340056712', status: ST[3], currency: 'CNY', items: [{ name: '하트 키링 파츠 (爱心挂件)', option: '핑크', bundleCount: 5, unitPerBundle: 100, price: 18.5, shippingFee: 8 }, { name: '랍스터 고리 (龙虾扣)', option: '골드 38mm', bundleCount: 5, unitPerBundle: 20, price: 9.8 }] },
     { date: D(4), supplier: '타오바오', orderNo: '3310582774019283746', status: ST[2], currency: 'CNY', items: [{ name: '레진 몰드 (滴胶模具)', option: '6x10cm 투명', bundleCount: 3, unitPerBundle: 1, price: 12 }, { name: '글리터 파우더', option: '오로라 10g', bundleCount: 12, unitPerBundle: 1, price: 3.2 }] },
     { date: D(1), supplier: '동대문 부자재', status: ST[0], currency: 'KRW', items: [{ name: 'O링 군번줄 체인', option: '실버 12cm', bundleCount: 4, unitPerBundle: 50, price: 4500 }] }].map(normO);
-  orders.push(...list); saveO(); renderO(); scrollTo(0, 0); const ids = list.map(o => o.id);
+  hold(list.map(o => o.id)); orders.push(...list); saveO(); renderO(); scrollTo(0, 0); const ids = list.map(o => o.id);
   toast('데모 주문을 추가했어요', () => { orders = orders.filter(o => !ids.includes(o.id)); items = items.filter(i => !ids.includes(i.orderId)); save(); saveO(); render(); renderO(); });
 }
 /* ── 새 버전 알림 ──
@@ -1376,7 +1426,204 @@ $('#verGo').onclick = async () => { $('#verGo').disabled = true; try { await fet
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVer(); });
 addEventListener('pageshow', checkVer);
 { const d = new Date(document.lastModified); $('#verTxt').textContent = `앱 버전 ${today(d)} ${p2(d.getHours())}:${p2(d.getMinutes())}`; }
-render(); renderO(); setView(cfg.view === 'orders' ? 'orders' : 'insp');
+/* ════ 로그인 + 서버 동기화 (Supabase) ════
+   화면은 전처럼 localStorage 데이터로 움직이고, 뒤에서 lotlog_orders 표와 맞춤.
+   - 주문 1건 = 1행: { ...주문, inspection:[검수 기록], round:회차명 }. 주문 없는 검수 품목은 id 'item:…'인 행
+   - S.base = 마지막으로 맞춘 서버 내용. 이걸 기준으로 내가 바꾼 값과 남이 바꾼 값을 칸 단위로 합침
+   - 아래 키는 공개되어도 되는 publishable 키. 실제 보호는 서버의 RLS 정책과 회원가입 차단이 담당 */
+const SB_URL = 'https://jxliemfbdzmpehuoyyjn.supabase.co', SB_KEY = 'sb_publishable_ICvv6Vtt5yFGL5BuIH2osQ_2AciSyU3', TBL = 'lotlog_orders', BKT = 'thumbnails';
+const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js', LIB_SRI = 'sha256-TsO36HseQcOxHmL/OloGa7jzXMGKnwbql+A+1YlSt4I=';
+var applying = false, sess = null; // put()에서 먼저 참조하므로 var
+let sb = null, run = null, again = false, sT, lastSync = 0, thumbPause = 0, thumbBad = false, emptied = false, leaving = false;
+function readS() { const v = load(K_SYNC, {}); return { init: !!v.init, base: plain(v.base) ? v.base : {}, held: plain(v.held) ? v.held : {} }; }
+let S = readS();
+// 데이터 저장이 실패했는데 기준만 앞서가면 옛 내용이 '내 수정'으로 보이므로, 그때는 기준도 저장하지 않음
+function saveS() { if (!putBad.has(K_ITEMS) && !putBad.has(K_ORD)) put(K_SYNC, S); }
+function hold(ids) { ids.forEach(id => { S.held[id] = 1; }); saveS(); paintHeld(); }
+
+const isFree = i => !i.orderId || !byOrder(i.orderId);
+
+/* 썸네일: 비공개 버킷에 올리고 경로만 남김 */
+const EXP = 3600;
+async function signThumbs() { // 5분 안에 만료될 것까지 미리 다시 발급
+  if (!sess || !sb) return; const soon = Date.now() + 3e5, need = [...new Set([...orders.flatMap(o => o.items), ...items].map(x => x.thumbPath).filter(p => p && !(signed.get(p)?.exp > soon)))];
+  for (const c of chunk(need, 100)) try {
+    const { data } = await sb.storage.from(BKT).createSignedUrls(c, EXP); // createSignedUrl의 여러 장 버전
+    (data || []).forEach(d => { if (d.signedUrl && !d.error) signed.set(d.path, { url: d.signedUrl, exp: Date.now() + EXP * 1000 - 3e4 }); });
+  } catch { return; }
+}
+async function embedThumbs(list) {
+  const q = [...new Set(list.filter(x => !x.thumbUrl && x.thumbPath).map(x => x.thumbPath))], out = new Map();
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let p; (p = q.pop());) try {
+    const r = await fetch(signed.get(p).url); if (!r.ok) continue; const b = await r.blob(), u = okThumb(await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); })); if (u) out.set(p, u);
+  } catch {} }));
+  return out;
+}
+async function upThumbs() {
+  if (Date.now() < thumbPause) return; let n = 0;
+  const all = [...orders.flatMap(o => o.items.map(x => [x, o.id])), ...items.map(x => [x, isFree(x) ? 'item:' + x.id : x.orderId])];
+  for (const [x, row] of all) {
+    const u = x.thumbUrl; if (!u || S.held[row]) continue;
+    const type = u.slice(5, u.indexOf(';')), path = `orders/${crypto.randomUUID?.() || uid() + uid()}.${type.slice(6)}`, buf = Uint8Array.from(atob(u.slice(u.indexOf(',') + 1)), c => c.charCodeAt(0)); let error;
+    try { ({ error } = await sb.storage.from(BKT).upload(path, new Blob([buf], { type }), { contentType: type, cacheControl: '3600', upsert: false })); } catch (e) { error = e; }
+    if (error) { thumbBad = true; thumbPause = Date.now() + 6e5; break; } // 실패하면 Base64 그대로 주문 데이터에 담아 올리고 나중에 재시도
+    thumbBad = false; if (x.thumbUrl === u) { x.thumbPath = path; x.thumbUrl = ''; signed.set(path, { url: u, exp: Date.now() + 864e5 }); n++; }
+  }
+  if (n) { applying = true; save(); saveO(); applying = false; }
+}
+
+/* 이 기기 내용 ↔ 서버 행 */
+const rowIds = () => [...orders.map(o => o.id), ...items.filter(isFree).map(i => 'item:' + i.id)];
+function wireOf(id) {
+  const o = byOrder(id); if (o) { const w = normO(o); w.inspection = linked(id).map(norm); w.round = cfg.rounds[id] || ''; return w; }
+  const i = id.startsWith('item:') && byId(id.slice(5)); return i && isFree(i) ? { kind: 'item', ...norm(i), orderId: '', src: '' } : null;
+}
+function canon(id, d) { // 서버에서 온 값은 그대로 믿지 않고 형식을 맞춤
+  if (!plain(d)) d = {}; const list = v => (Array.isArray(v) ? v : []).filter(plain);
+  if (id.startsWith('item:')) return { kind: 'item', ...norm({ ...d, id: id.slice(5), orderId: '', src: '' }) };
+  const w = normO({ ...d, id, items: list(d.items) }); w.inspection = list(d.inspection).map(i => norm({ ...i, orderId: id })); w.round = str(d.round); return w;
+}
+const stable = v => Array.isArray(v) ? '[' + v.map(stable).join() + ']' : plain(v) ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join() + '}' : JSON.stringify(v) ?? 'null';
+const eq = (a, b) => stable(a) === stable(b);
+const idList = a => Array.isArray(a) && a.every(x => plain(x) && x.id);
+function merge(b, l, r) { // 3방향 합치기. 같은 칸을 둘 다 바꿨을 때만 내 값이 우선
+  if (eq(l, r) || eq(r, b)) return l; if (eq(l, b)) return r;
+  if (plain(l) && plain(r)) { const o = {}; for (const k of new Set([...Object.keys(r), ...Object.keys(l)])) o[k] = merge(plain(b) ? b[k] : undefined, l[k], r[k]); return o; }
+  if (idList(l) && idList(r)) {
+    const B = idList(b) ? b : [], at = (a, id) => a.find(x => x.id === id), out = [];
+    for (const x of r) { const y = at(l, x.id), z = at(B, x.id); if (y) out.push(merge(z, y, x)); else if (!z || !eq(z, x)) out.push(x); }
+    for (const y of l) if (!at(r, y.id)) { const z = at(B, y.id); if (!z || !eq(z, y)) out.push(y); }
+    return out;
+  }
+  return l;
+}
+function mergeRow(b, l, r) { const m = merge(b, l, r); if (m.inspection?.length && m.status === ST[3] && m.inspection.every(i => i.ok !== null)) m.status = ST[4]; return m; } // 둘이 나눠 센 경우
+function writeRow(id, w) {
+  if (w.kind === 'item') { const n = norm(w), old = byId(w.id); if (old) Object.assign(old, n); else items.push(n); return; }
+  const o = normO(w), at = orders.findIndex(x => x.id === id); if (at < 0) orders.push(o); else orders[at] = o;
+  const L = w.inspection.map(i => { const n = norm(i), old = items.find(x => x.id === i.id && x.orderId === id); return old ? Object.assign(old, n) : n; }), first = items.findIndex(i => i.orderId === id), rest = items.filter(i => i.orderId !== id);
+  rest.splice(first < 0 ? rest.length : items.slice(0, first).filter(i => i.orderId !== id).length, 0, ...L); items = rest;
+  if (w.round) cfg.rounds[id] = w.round; else delete cfg.rounds[id];
+}
+function dropRowLocal(id) { if (byOrder(id)) { orders = orders.filter(o => o.id !== id); items = items.filter(i => i.orderId !== id); delete cfg.rounds[id]; openO.delete(id); } else items = items.filter(i => 'item:' + i.id !== id); }
+function keepCopy(id) { // 처음 로그인할 때 서버와 id가 같은데 내용이 다르면, 이 기기 내용을 사본으로 남김
+  const o = byOrder(id);
+  if (!o) { const i = byId(id.slice(5)); i.id = uid(); i.name += ' (이 기기 사본)'; S.held['item:' + i.id] = 1; return; }
+  const nid = uid(), c = normO({ ...o, id: nid, supplier: `${o.supplier || '발주처 미입력'} (이 기기 사본)`, items: o.items.map(x => ({ ...x, id: uid() })) }), map = new Map(o.items.map((x, n) => [x.id, c.items[n].id]));
+  linked(id).forEach(i => { i.id = uid(); i.orderId = nid; i.src = map.get(i.src) || ''; }); orders[orders.indexOf(o)] = c; if (cfg.rounds[id]) { cfg.rounds[nid] = cfg.rounds[id]; delete cfg.rounds[id]; } S.held[nid] = 1;
+}
+function softRender() { // 입력 중인 칸의 커서를 지키려고 바뀐 부분만 다시 그림
+  const ids = new Set(items.map(i => i.id)); [...rows.children].forEach(tr => { if (!ids.has(tr.dataset.id)) tr.remove(); });
+  items.forEach((i, n) => { let tr = rowOf(i.id); if (!tr) tr = makeRow(i); else { paint(i, tr); const t = tr.querySelector('.th'), n2 = thumbBtn(owner(i), saveThumb); if (t.dataset.k === n2.dataset.k && t.firstElementChild?.src) n2.replaceChildren(t.firstElementChild); t.replaceWith(n2); } if (rows.children[n] !== tr) rows.insertBefore(tr, rows.children[n] || null); });
+  refresh(); renderO();
+}
+
+/* 동기화 1회 */
+const must = ({ data, error }) => { if (error) throw error; return data; };
+const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, k) => a.slice(k * n, k * n + n));
+const editing = () => ['#dOrder', '#dThumb', '#dPhoto', '#dImp'].some(q => $(q).open);
+async function syncOnce(manual) {
+  const { data: { session } } = await sb.auth.getSession(); if (!session) { expired(); return; }
+  if (editing()) return { later: true }; await upThumbs();
+  // 1) 서버 목록 (id와 수정 시각만)
+  const remote = new Map(); let total = Infinity, last = null;
+  while (remote.size < total) { let q = sb.from(TBL).select('id,updated_at', last === null ? { count: 'exact' } : undefined).order('id').limit(1000); if (last !== null) q = q.gt('id', last); const res = await q, d = must(res); if (last === null) total = res.count ?? Infinity; if (!d.length) break; d.forEach(x => remote.set(x.id, x.updated_at)); last = d[d.length - 1].id; }
+  // 권한이 끊겨도 서버는 '0건'으로 답하므로, 사라진 행이 있으면 로그인부터 재확인하고 전부 사라졌으면 멈춤
+  const missing = Object.keys(S.base).filter(id => !remote.has(id));
+  if (missing.length) { const { data, error } = await sb.auth.getUser(); if (error || !data?.user) throw error || Error('auth'); if (!remote.size && missing.length >= 3) { emptied = true; throw Error('emptied'); } }
+  emptied = false;
+  // 2) 새로 바뀐 행 받기
+  const want = [...remote].filter(([id, v]) => !S.base[id] || S.base[id].v !== v).map(x => x[0]), got = new Map();
+  for (const c of chunk(want, 30)) must(await sb.from(TBL).select('id,data,updated_at').in('id', c)).forEach(x => got.set(x.id, { v: x.updated_at, d: canon(x.id, x.data) }));
+  // 3) 합치기: 여기부터는 중간에 기다리지 않으므로 사용자의 입력과 엇갈리지 않음
+  if (!sess || leaving) return; if (editing()) return { later: true };
+  const ins = [], upd = [], del = []; let changed = false, retry = false;
+  const local = new Set(rowIds()); for (const id of Object.keys(S.held)) if (!local.has(id)) delete S.held[id];
+  for (const id of new Set([...Object.keys(S.base), ...remote.keys(), ...local])) {
+    const B = S.base[id], has = local.has(id), R = got.get(id), L = has ? wireOf(id) : null;
+    if (R) {
+      const take = w => { writeRow(id, w); S.base[id] = R; changed = true; };
+      if (!has) take(R.d);
+      else if (!B) { if (eq(L, R.d)) { S.base[id] = R; delete S.held[id]; } else { keepCopy(id); delete S.held[id]; take(R.d); } }
+      else if (eq(L, B.d) ) take(R.d);
+      else { const m = mergeRow(B.d, L, R.d); if (eq(m, L)) S.base[id] = R; else take(m); if (!eq(m, R.d)) upd.push([id, wireOf(id), R.v]); }
+    } else if (remote.has(id)) {
+      if (!B) { retry = true; continue; } // 목록을 받은 뒤 지워진 행
+      if (!has) del.push([id, B.v]); else if (!eq(L, B.d)) upd.push([id, L, B.v]);
+    } else if (B) { delete S.base[id]; if (has && eq(L, B.d)) { dropRowLocal(id); changed = true; } else if (has) ins.push([id, L]); }
+    else if (!S.held[id]) ins.push([id, L]);
+  }
+  if (changed) {
+    applying = true; save(); saveO(); saveCfg();
+    applying = false; if (!$('#toast button').hidden) $('#toast').hidden = true; softRender(); // 옛 상태로 되돌리는 실행취소가 남의 변경을 지우지 않게 닫음
+  }
+  saveS();
+  // 4) 올리기: 내가 본 뒤로 서버가 바뀌지 않았을 때만 저장되고, 바뀌었으면 처음부터 다시
+  const now = () => new Date().toISOString(), same = (q, v) => v === null ? q.is('updated_at', null) : q.eq('updated_at', v);
+  for (const c of chunk(ins, 20)) { const t = now(), res = await sb.from(TBL).insert(c.map(([id, data]) => ({ id, data, updated_at: t }))).select('id,updated_at'); if (res.error?.code === '23505') { retry = true; continue; } const v = new Map(must(res).map(x => [x.id, x.updated_at])); c.forEach(([id, d]) => { if (v.has(id)) S.base[id] = { v: v.get(id), d }; }); saveS(); }
+  for (const [id, data, v] of upd) { const d = must(await same(sb.from(TBL).update({ data, updated_at: now() }).eq('id', id), v).select('updated_at')); if (d.length) { S.base[id] = { v: d[0].updated_at, d: data }; saveS(); } else retry = true; }
+  for (const [id, v] of del) { const d = must(await same(sb.from(TBL).delete().eq('id', id), v).select('id')); if (d.length) { delete S.base[id]; saveS(); } else retry = true; }
+  signThumbs().then(fillThumbs); return { retry };
+}
+const syncErr = e => emptied ? '서버에 주문이 하나도 없어서 이 기기 내역을 지우지 않고 멈췄어요. 다시 올리려면 설정에서 [로컬 데이터를 서버로 올리기]를, 그대로 비우려면 로그아웃한 뒤 다시 로그인하세요.'
+  : e?.code === '42501' ? '서버가 저장을 거부했어요. Supabase의 접근 규칙(RLS)을 확인해 주세요.' : e?.code === 'PGRST205' || e?.code === '42P01' ? '서버에 lotlog_orders 표가 없어요.'
+  : '서버와 동기화하지 못했어요. 변경한 내용은 이 기기에 저장돼 있고, 연결되면 자동으로 올려요.';
+function sync(manual) { if (!sess) return Promise.resolve(false); if (run) { again = true; return run; } return run = loop(manual).finally(() => { run = null; if (again) queueSync(500); }); }
+async function loop(manual) {
+  if (manual) thumbPause = 0; paintSync(true);
+  try {
+    for (let n = 0; n < 6; n++) { again = false; const res = await syncOnce(manual); if (!sess) return false; if (res?.later) { paintSync(); return false; } if (!res?.retry && !again) break; }
+    lastSync = Date.now(); paintSync(); return true;
+  } catch (e) { again = false; console.warn('sync', e?.code || '', e?.message); paintSync(false, syncErr(e)); return false; }
+}
+function queueSync(ms = 1500) { if (!sess || leaving) return; clearTimeout(sT); sT = setTimeout(() => editing() ? queueSync(1500) : sync(), ms); }
+function paintSync(busy, err) {
+  const d = new Date(lastSync); $('#sSync').textContent = busy ? '동기화하는 중…' : err || (lastSync ? `마지막 동기화 ${p2(d.getHours())}:${p2(d.getMinutes())}` + (thumbBad ? ' · 사진 저장소를 쓸 수 없어 썸네일은 주문 데이터에 함께 저장했어요' : '') : '아직 동기화하지 않았어요');
+  $('#bSync').disabled = !!busy; const bar = $('#syncBar'), first = busy && !lastSync && !items.length && !orders.length;
+  if (!busy || first) { bar.hidden = !(err || first); bar.querySelector('span').textContent = err || '서버에서 주문을 불러오는 중이에요…'; bar.querySelector('button').hidden = !err; } paintHeld();
+}
+function paintHeld() { const n = Object.keys(S.held).length; $('#heldBar').hidden = !n; $('#heldBar span').textContent = `이 기기에만 있는 내역 ${n}건이 있어요. 올리면 로그인한 모두가 함께 봐요.`; $('#bUp').textContent = '로컬 데이터를 서버로 올리기' + (n ? ` (${n}건)` : ''); }
+async function pushLocal() { const n = Object.keys(S.held).length; S.held = {}; if (emptied) S.base = {}; saveS(); const ok = await sync(true), m = !ok ? '' : n ? `${n}건을 서버에 올렸어요` : '이 기기 내용이 모두 서버에 올라가 있어요'; if (m) { $('#setMsg').textContent = ''; $('#dSet').open ? $('#sSync').textContent = m : toast(m); } }
+$('#bSync').onclick = () => sync(true); $('#syncBar button').onclick = () => sync(true); $('#bUp').onclick = $('#heldBar button').onclick = pushLocal;
+['#dOrder', '#dThumb', '#dPhoto', '#dImp'].forEach(q => $(q).addEventListener('close', () => queueSync(400)));
+setInterval(() => { if (!document.hidden) queueSync(0); }, 20000); addEventListener('online', () => queueSync(200)); document.addEventListener('visibilitychange', () => { if (!document.hidden) queueSync(200); });
+
+/* 로그인 / 로그아웃 */
+const NOTE = 'lotlog:note', note = v => { try { if (v === undefined) { const x = sessionStorage.getItem(NOTE); sessionStorage.removeItem(NOTE); return x; } sessionStorage.setItem(NOTE, v); } catch { return null; } };
+function expired() { if (!sess || leaving) return; leaving = true; note('로그인이 만료됐어요. 다시 로그인해 주세요. 입력한 내용은 이 기기에 남아 있어요.'); location.reload(); }
+function askLogin(msg) { $('#lMsg').textContent = msg || note() || '로그인하면 주문과 검수 목록을 볼 수 있어요.'; $('#lForm').hidden = false; $('#lRetry').hidden = true; }
+function enter(session) {
+  sess = session; if (!S.init) { rowIds().forEach(id => { if (!S.base[id]) S.held[id] = 1; }); S.init = true; saveS(); } // 로그인 기능이 생기기 전 기록은 확인 없이 공용 목록에 올리지 않음
+  $('#sMail').textContent = session.user?.email || ''; $('#lPw').value = ''; document.body.classList.remove('locked');
+  render(); renderO(); setView(cfg.view === 'orders' ? 'orders' : 'insp'); sync();
+}
+async function boot() {
+  $('#lRetry').hidden = true; $('#lForm').hidden = true; $('#lMsg').textContent = '불러오는 중…';
+  try {
+    if (!window.supabase) await new Promise((ok, no) => { const t = h('script', { src: LIB, integrity: LIB_SRI, crossOrigin: 'anonymous', onload: ok, onerror: () => { t.remove(); no(Error('lib')); } }); document.head.append(t); });
+    if (!sb) { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }); sb.auth.onAuthStateChange((ev, s) => setTimeout(() => { if (ev === 'SIGNED_OUT') expired(); else if (s && sess) sess = s; })); }
+    const { data } = await sb.auth.getSession(); if (data?.session) enter(data.session); else askLogin();
+  } catch { $('#lMsg').textContent = '로그인 화면을 준비하지 못했어요. 인터넷 연결을 확인해 주세요.'; $('#lRetry').hidden = false; }
+}
+$('#lRetry').onclick = boot;
+$('#lForm').onsubmit = async e => {
+  e.preventDefault(); const b = $('#lGo'), E = $('#lErr'); if (b.disabled) return; b.disabled = true; b.textContent = '로그인하는 중…'; E.hidden = true;
+  let res; try { res = await sb.auth.signInWithPassword({ email: $('#lMail').value.trim(), password: $('#lPw').value }); } catch (x) { res = { error: x }; }
+  b.disabled = false; b.textContent = '로그인'; const x = res.error;
+  if (!x && res.data?.session) return enter(res.data.session);
+  E.textContent = x?.code === 'invalid_credentials' || /invalid login/i.test(x?.message) ? '이메일 또는 비밀번호가 맞지 않아요.' : x?.code === 'email_not_confirmed' ? '아직 확인되지 않은 계정이에요. 관리자에게 문의해 주세요.' : x?.status === 429 ? '시도가 너무 많았어요. 잠시 뒤 다시 해 주세요.' : x?.code === 'user_banned' ? '사용이 중지된 계정이에요.' : '로그인하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'; E.hidden = false; $('#lPw').select();
+};
+$('#bOut').onclick = async () => {
+  const b = $('#bOut'); b.disabled = true; b.textContent = '로그아웃하는 중…'; clearTimeout(sT);
+  $('#dSet').close(); await Promise.race([(async () => { await run; await sync(); })().catch(() => {}), new Promise(f => setTimeout(f, 8000))]);
+  leaving = true; const keep = new Set(rowIds().filter(id => S.held[id] || !S.base[id] || !eq(wireOf(id), S.base[id].d))); // 서버에 없는 내용만 이 기기에 남김
+  try { await sb.auth.signOut({ scope: 'local' }); } catch {}
+  applying = true; rowIds().forEach(id => { if (!keep.has(id)) dropRowLocal(id); });
+  for (const k of Object.keys(cfg.rounds)) if (!keep.has(k) && k !== 'all' && k !== 'free') delete cfg.rounds[k];
+  S.base = Object.fromEntries(Object.entries(S.base).filter(([id]) => keep.has(id))); cfg.scope = 'all'; save(); saveO(); saveCfg(); saveS();
+  note(keep.size ? `로그아웃했어요. 서버에 올리지 않은 ${keep.size}건은 이 기기에 남겨 뒀고, 다시 로그인하면 보여요.` : '로그아웃했어요.'); location.reload();
+};
+boot();
 </script>
 </body>
 </html>
