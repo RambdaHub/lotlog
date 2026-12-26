@@ -222,14 +222,19 @@ dialog::backdrop{background:#12181BA6}
 .pv .in{min-height:40px}
 .pv .in.mis{border-color:#C99700;background:#FFF9DF}
 @media(min-width:720px){.pv{grid-template-columns:36px minmax(0,3.6fr) repeat(3,84px)}.pv .ck{grid-row:auto;padding-top:28px}.pv .w{grid-column:auto;grid-template-columns:1.5fr 1fr}}
-.pv .sum{align-self:center;text-align:right;grid-column:3/-1;font-size:14px}
+.pv .sum{text-align:right;align-self:end;font-weight:700;padding-bottom:9px;overflow-wrap:anywhere}
+.pv .brk{grid-column:2/-1;text-align:right;font-size:13px;color:var(--sub)}
+.paysum{padding:10px 18px 0;border-top:1px solid var(--line);text-align:right;font-size:14px;color:var(--sub)}
+.paysum b{color:var(--ink);font-size:17px;white-space:nowrap}
+.paysum+.df{border-top:0}
 .pv.pr .ck{grid-row:1/4}
+.pv.pr .ship{grid-column:3}
 .pv.pr .p1{grid-column:2}
-@media(min-width:720px){.pv.pr{grid-template-columns:36px minmax(0,3fr) repeat(3,76px) 88px 96px}.pv.pr .ck{grid-row:auto}.pv.pr .p1,.pv.pr .sum{grid-column:auto}.pv.pr .sum{padding-bottom:10px;align-self:end}}
+@media(min-width:720px){.pv.pr{grid-template-columns:36px minmax(0,3fr) repeat(3,64px) 78px 78px 92px}.pv.pr .ck{grid-row:auto}.pv.pr .p1,.pv.pr .ship,.pv.pr .sum{grid-column:auto}}
 /* 미리보기 줄: 체크칸 + 삭제 버튼 */
 .pv.hx .ck{grid-row:1}
 .pv.hx .rm{grid-column:1;grid-row:2;align-self:end}
-@media(min-width:720px){.pv.hx{grid-template-columns:36px minmax(0,3.6fr) repeat(3,84px) 44px}.pv.pr.hx{grid-template-columns:36px minmax(0,3fr) repeat(3,72px) 84px 88px 44px}.pv.hx .rm{grid-column:-2;grid-row:1}}
+@media(min-width:720px){.pv.hx{grid-template-columns:36px minmax(0,3.6fr) repeat(3,84px) 44px}.pv.pr.hx{grid-template-columns:36px minmax(0,3fr) repeat(3,60px) 74px 74px 86px 40px}.pv.hx .rm{grid-column:-2;grid-row:1}}
 /* 제품 썸네일 */
 .nm{display:flex;gap:10px;align-items:center}.nm>div{flex:1 1 0;min-width:0}
 .th{flex:none;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;color:#7C888D}
@@ -397,6 +402,7 @@ dialog::backdrop{background:#12181BA6}
     <div class="note err mt-2" id="pErr" role="alert" hidden></div>
     <div id="pvBox" hidden><p class="sub mt-2 mb-2">사진과 비교해 틀린 곳을 고친 뒤 추가하세요. 노란 칸은 묶음 × 묶음당과 총량이 다른 품목이에요.</p><div id="pvList"></div></div>
   </div>
+  <div class="paysum num" id="pvSum" role="status" hidden></div>
   <div class="df"><span class="grow"></span><button class="btn dark" id="pRun" disabled>사진 읽기</button><button class="btn primary" id="pAdd" hidden>표에 추가</button></div>
 </dialog>
 
@@ -412,12 +418,13 @@ dialog::backdrop{background:#12181BA6}
       <label><span class="lab">송장번호</span><input class="in" id="fTrk" autocomplete="off"></label>
       <label><span class="lab">결제 통화</span><select class="in" id="fCur"><option value="CNY">CNY (위안)</option><option value="KRW">KRW (원)</option></select></label>
     </div>
-    <p class="sub" style="font-size:13px">단가는 1묶음 가격이에요. 합계는 단가 × 묶음 수로 계산돼요.</p>
+    <p class="sub" style="font-size:13px">단가는 1묶음 가격이에요. 소계는 단가 × 묶음 수 + 배송비로 계산돼요.</p>
     <div id="oiList"></div>
     <button class="btn mt-2" id="oiAdd">품목 추가</button>
     <div class="note err mt-2" id="oErr" role="alert" hidden></div>
   </div>
-  <div class="df"><b class="num" id="oSum" style="align-self:center"></b><span class="grow"></span><button class="btn primary" id="oSave">주문 저장</button></div>
+  <div class="paysum num" id="oSum"></div>
+  <div class="df"><span class="grow"></span><button class="btn primary" id="oSave">주문 저장</button></div>
 </dialog>
 
 <!-- 썸네일 보기·교체 (주문/사진 모달 위에도 뜸) -->
@@ -808,13 +815,13 @@ function parsePaste(text) {
     if (/^(품명|상품명|품목|name)$/i.test(r[0])) continue;
     if (!r[0]) { skipped++; continue; }
     if ([r[2], r[3]].some(x => x && int(x) === null)) { skipped++; continue; }
-    good.push({ name: r[0], option: r[1], bundleCount: r[2], unitPerBundle: r[3], price: dec(r[4]) });
+    good.push({ name: r[0], option: r[1], bundleCount: r[2], unitPerBundle: r[3], price: dec(r[4]), shippingFee: dec(r[5]) });
   }
   return { good, skipped };
 }
 function openPaste(text) { if (text != null) $('#pasteT').value = text; const o = cfg.view === 'orders';
-  $('#pasteCols').textContent = '품명 · 옵션 · 묶음수 · 묶음당개수' + (o ? ' · 단가' : ''); $('#pasteAdd').textContent = o ? '주문 만들기' : '행으로 추가';
-  $('#pasteT').placeholder = '하트 키링 파츠 | 핑크 | 5 | 100' + (o ? ' | 12.5' : ''); pasteInfo(); $('#dPaste').showModal(); $('#pasteT').focus(); }
+  $('#pasteCols').textContent = '품명 · 옵션 · 묶음수 · 묶음당개수' + (o ? ' · 단가 · 배송비(선택)' : ''); $('#pasteAdd').textContent = o ? '주문 만들기' : '행으로 추가';
+  $('#pasteT').placeholder = '하트 키링 파츠 | 핑크 | 5 | 100' + (o ? ' | 12.5 | 8' : ''); pasteInfo(); $('#dPaste').showModal(); $('#pasteT').focus(); }
 function pasteInfo() {
   const { good, skipped } = parsePaste($('#pasteT').value), total = good.map(norm).reduce((a, i) => a + i.totalOrdered, 0);
   $('#pasteInfo').textContent = good.length ? `${good.length}개 품목, 총 ${fmt(total)}개를 인식했어요.` + (skipped ? ` 읽지 못한 ${skipped}줄은 빠져요.` : '') : skipped ? '형식에 맞는 줄이 없어요. 셀 순서를 확인해 주세요.' : '';
@@ -913,15 +920,16 @@ $('#clear').onclick = () => {
 let pics = [], pv = [], urls = [], ctl = null, zoomed = null;
 const PROMPT = `너는 비즈·레진 부자재·키링 파츠를 사입하는 온라인 샵의 입고 담당자다.
 첨부 이미지는 타오바오/1688/도매처의 주문 내역, 장바구니 또는 영수증이다. 주문한 상품을 옵션별로 한 줄씩 추출해 JSON으로만 답하라.
-형식: {"order":{"date":"YYYY-MM-DD","supplier":"","orderNo":"","trackingNo":"","currency":"CNY|KRW"},"items":[{"name":"","option":"","bundleCount":0,"unitPerBundle":0,"totalOrdered":0,"price":0,"thumbBox":[ymin,xmin,ymax,xmax],"sourceImageIndex":0}]}
+형식: {"order":{"date":"YYYY-MM-DD","supplier":"","orderNo":"","trackingNo":"","currency":"CNY|KRW"},"items":[{"name":"","option":"","bundleCount":0,"unitPerBundle":0,"totalOrdered":0,"price":0,"shippingFee":0,"thumbBox":[ymin,xmin,ymax,xmax],"sourceImageIndex":0}]}
 - name: 품명. 중국어면 자연스러운 한국어로 번역하고 짧은 원문을 괄호로 병기한다. 판매자 광고 문구는 뺀다.
 - option: 색상, 사이즈, 옵션명을 한국어로. 없으면 "".
 - bundleCount: 주문 수량(x5, 数量5, 5件 등). 안 보이면 1.
 - unitPerBundle: 1묶음에 든 낱개 수. "100개입", "50个/包", "20pcs"처럼 명시된 경우에만 그 숫자, 아니면 1. 사이즈(6x10cm, 8mm)나 무게(10g)를 개수로 착각하지 말 것.
 - totalOrdered: 낱개 총량이 명시되어 있으면 그 값, 아니면 bundleCount*unitPerBundle.
 - price: 1묶음(주문 수량 1)당 단가. 숫자만. 안 보이면 0.
+- shippingFee: 그 품목에 붙은 배송비(운송비, 运费, 快递费, Shipping). 숫자만. 무료배송(包邮, 免运费)이거나 안 보이면 0. 상점이나 주문 전체에 배송비가 하나만 표시되면 그 묶음의 첫 번째 품목에만 넣고 나머지는 0으로 해서 중복 합산되지 않게 한다. price에는 배송비를 더하지 않는다.
 - order: 주문일, 발주처(1688/타오바오/도매처명), 주문번호, 송장번호, 결제 통화. 안 보이면 "".
-- 배송비, 쿠폰, 합계, 추천 상품은 제외한다. 보이지 않는 내용은 지어내지 않는다.
+- 배송비, 쿠폰, 합계, 추천 상품은 품목으로 만들지 않는다. 보이지 않는 내용은 지어내지 않는다.
 - 이미지가 여러 장이면 긴 스크린샷 하나를 위에서 아래로 겹치게 자른 조각이다. 겹쳐 보이는 같은 줄은 한 번만 적는다.
 - thumbBox: 그 품목 줄에 있는 제품 사진(썸네일)만 타이트하게 감싸는 박스. [ymin, xmin, ymax, xmax] 순서로, 그 이미지의 높이·너비를 각각 0~1000으로 정규화한 정수. 글자, 가격, 체크박스, 판매자 로고는 넣지 않는다. 사진이 없거나 확실하지 않으면 [].
 - sourceImageIndex: thumbBox를 잰 이미지의 순번. 첫 번째 이미지가 0. 제품 사진이 잘리지 않고 온전히 보이는 이미지를 고른다.
@@ -946,7 +954,7 @@ async function callModel(p, model, key, imgs, signal) {
   const headers = { 'Content-Type': 'application/json', ...(g ? { 'x-goog-api-key': key } : { Authorization: 'Bearer ' + key }) };
   const S = { type: 'STRING' }, I = { type: 'INTEGER' }, N = { type: 'NUMBER' };
   const body = g ? { contents: [{ role: 'user', parts: [{ text: PROMPT }, ...imgs.map(d => ({ inline_data: { mime_type: 'image/jpeg', data: d } }))] }],
-      generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { order: { type: 'OBJECT', properties: { date: S, supplier: S, orderNo: S, trackingNo: S, currency: S } }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: S, option: S, bundleCount: I, unitPerBundle: I, totalOrdered: I, price: N, thumbBox: { type: 'ARRAY', items: I }, sourceImageIndex: I }, required: ['thumbBox', 'sourceImageIndex', 'name', 'option', 'bundleCount', 'unitPerBundle', 'totalOrdered'] } } }, required: ['items'] } } }
+      generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { order: { type: 'OBJECT', properties: { date: S, supplier: S, orderNo: S, trackingNo: S, currency: S } }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: S, option: S, bundleCount: I, unitPerBundle: I, totalOrdered: I, price: N, shippingFee: N, thumbBox: { type: 'ARRAY', items: I }, sourceImageIndex: I }, required: ['thumbBox', 'sourceImageIndex', 'name', 'option', 'bundleCount', 'unitPerBundle', 'totalOrdered', 'shippingFee'] } } }, required: ['items'] } } }
     : { model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, ...imgs.map(d => ({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d } }))] }] };
   let r;
   try { r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal }); }
@@ -967,7 +975,7 @@ function parseAi(text) {
   let t = text.replace(/```(?:json)?/gi, '').trim(), j;
   try { j = JSON.parse(t); } catch { const m = t.match(/[\[{][\s\S]*[\]}]/); try { j = JSON.parse(m[0]); } catch { throw new ApiErr('AI 응답을 읽지 못했어요. 다시 시도해 주세요.'); } }
   const a = Array.isArray(j) ? j : j.items; if (!Array.isArray(a)) throw new ApiErr('AI 응답을 읽지 못했어요. 다시 시도해 주세요.');
-  const out = a.filter(x => x && str(x.name)).map(x => { const { name, option, bundleCount, unitPerBundle, totalOrdered } = norm({ ...x, totalOrdered: int(x.totalOrdered) || null }); return { name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), thumbUrl: '', box: x.thumbBox, at: x.sourceImageIndex, on: true }; });
+  const out = a.filter(x => x && str(x.name)).map(x => { const { name, option, bundleCount, unitPerBundle, totalOrdered } = norm({ ...x, totalOrdered: int(x.totalOrdered) || null }); return { name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), shippingFee: dec(x.shippingFee), thumbUrl: '', box: x.thumbBox, at: x.sourceImageIndex, on: true }; });
   out.order = j.order && typeof j.order === 'object' ? j.order : {}; return out;
 }
 async function vision(imgs, signal) {
@@ -999,28 +1007,29 @@ function paintPhoto() {
   $('#pRun').hidden = !left && pv.length > 0; $('#pRun').disabled = !left || !key || !!ctl; $('#pRun').textContent = left ? `사진 ${left}장 읽기` : '사진 읽기';
   $('#pvBox').hidden = !pv.length; $('#pAdd').hidden = !pv.length; $('#picBar').hidden = pics.length < 2; $('#picN').textContent = `사진 ${pics.length}장`; $('#drop').style.minHeight = pv.length ? '64px' : '';
   $('#hPhoto').textContent = cfg.view === 'orders' ? '사진으로 주문 등록' : '사진으로 등록';
-  $('#pvList').replaceChildren(...pv.map(x => itemRow(x, { price: cfg.view === 'orders', cur: () => /KRW|원|₩/i.test(pvHead().currency) ? 'KRW' : 'CNY', change: pvCount, drop: () => dropRow(x) }))); pvCount();
+  $('#pvList').replaceChildren(...pv.map(x => itemRow(x, { price: cfg.view === 'orders', cur: pvCur, change: pvCount, drop: () => dropRow(x) }))); pvCount();
 }
 function paintZoom() { $('#zoom').hidden = !zoomed; if (zoomed) $('#zoom img').src = zoomed.url; }
-const pvCount = () => { const n = pv.filter(x => x.on).length; $('#pAdd').textContent = cfg.view === 'orders' ? `${n}개로 주문 만들기` : `${n}개 표에 추가`; $('#pAdd').disabled = !n || !!ctl; };
+const pvCur = () => /KRW|원|₩/i.test(pvHead().currency) ? 'KRW' : 'CNY';
+const pvCount = () => { const on = pv.filter(x => x.on), n = on.length; $('#pvSum').hidden = !pv.length || cfg.view !== 'orders'; paySum($('#pvSum'), on, pvCur()); $('#pAdd').textContent = cfg.view === 'orders' ? `${n}개로 주문 만들기` : `${n}개 표에 추가`; $('#pAdd').disabled = !n || !!ctl; };
 function itemRow(x, { price, cur, change, del, drop }) { // 사진 미리보기와 주문 편집이 함께 쓰는 품목 줄
-  const d = h('div', { className: 'pv' + (price ? ' pr' : '') + (drop ? ' hx' : '') + (x.on === false ? ' off' : '') }), els = {}, sum = h('span', { className: 'sum num' });
-  const upd = () => { els.totalOrdered.classList.toggle('mis', x.totalOrdered !== x.bundleCount * x.unitPerBundle); if (price) sum.textContent = money(x.price * x.bundleCount, cur()); change?.(); };
+  const d = h('div', { className: 'pv' + (price ? ' pr' : '') + (drop ? ' hx' : '') + (x.on === false ? ' off' : '') }), els = {}, sum = h('span', { className: 'sum num' }), brk = h('span', { className: 'brk num' });
+  const upd = () => { els.totalOrdered.classList.toggle('mis', x.totalOrdered !== x.bundleCount * x.unitPerBundle); if (price) { sum.textContent = money(payOf(x), cur()); brk.hidden = !x.shippingFee; brk.textContent = split(goodsOf(x), x.shippingFee, cur()); } change?.(); };
   const mk = (f, l, n) => {
     const i = els[f] = h('input', { className: 'in' + (n ? ' n' : ''), value: x[f], inputMode: n === 2 ? 'decimal' : n ? 'numeric' : 'text', autocomplete: 'off' });
     i.oninput = () => {
-      if (n === 2) { i.value = i.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'); x.price = dec(i.value); }
+      if (n === 2) { i.value = i.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'); x[f] = dec(i.value); }
       else if (n) { i.value = i.value.replace(/\D/g, '').slice(0, 7); x[f] = +i.value || 0; if (f !== 'totalOrdered') { x.totalOrdered = x.bundleCount * x.unitPerBundle; els.totalOrdered.value = x.totalOrdered; } }
       else x[f] = i.value;
       upd();
     };
-    return h('label', { className: n === 2 ? 'p1' : '' }, h('span', { className: 'lab' }, l), i);
+    return h('label', { className: f === 'price' ? 'p1' : f === 'shippingFee' ? 'ship' : '' }, h('span', { className: 'lab' }, l), i);
   };
   let lead;
   if (del) { lead = h('button', { className: 'del', ariaLabel: '품목 빼기', onclick: del }, '×'); }
   else { lead = h('input', { type: 'checkbox', checked: x.on, ariaLabel: '이 품목 추가' }); lead.onchange = () => { x.on = lead.checked; d.classList.toggle('off', !x.on); upd(); }; }
   d.append(h(del ? 'div' : 'label', { className: 'ck' }, lead), h('div', { className: 'w' }, thumbBtn(x), mk('name', '품명'), mk('option', '옵션')), mk('bundleCount', '묶음', 1), mk('unitPerBundle', '묶음당', 1), mk('totalOrdered', '총 수량', 1));
-  if (price) d.append(mk('price', '단가', 2), sum);
+  if (price) d.append(mk('price', '단가', 2), mk('shippingFee', '배송비', 2), sum, brk);
   if (drop) d.append(h('button', { className: 'del rm', ariaLabel: '품목 삭제', onclick: drop }, '×'));
   upd(); return d;
 }
@@ -1099,16 +1108,22 @@ function normO(o = {}) {
   const d = str(o.date).replace(/[./년월]/g, '-').match(/(\d{4})-\s*(\d{1,2})-\s*(\d{1,2})/);
   return { id: str(o.id) || uid(), date: d ? `${d[1]}-${p2(d[2])}-${p2(d[3])}` : '', supplier: str(o.supplier), orderNo: str(o.orderNo), trackingNo: str(o.trackingNo),
     currency: /KRW|원|₩/i.test(o.currency) ? 'KRW' : 'CNY', status: ST.includes(o.status) ? o.status : ST[0],
-    items: (Array.isArray(o.items) ? o.items : []).map(x => { const { id, name, option, bundleCount, unitPerBundle, totalOrdered, thumbUrl } = norm(x); return { id, name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), thumbUrl }; }) };
+    items: (Array.isArray(o.items) ? o.items : []).map(x => { const { id, name, option, bundleCount, unitPerBundle, totalOrdered, thumbUrl } = norm(x); return { id, name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), shippingFee: dec(x.shippingFee), thumbUrl }; }) };
 }
 const readOrders = () => { const a = load(K_ORD, []); return Array.isArray(a) ? a.map(normO) : []; };
 let orders = readOrders(), oTab = 'all', openO = new Set();
 const saveO = () => put(K_ORD, orders);
 const byOrder = id => orders.find(o => o.id === id);
 const linked = id => items.filter(i => i.orderId === id);
-const amount = o => o.items.reduce((a, x) => a + x.price * x.bundleCount, 0);
+const cents = n => Math.round(n * 100) / 100;
+const goodsOf = x => cents(x.price * x.bundleCount), payOf = x => cents(goodsOf(x) + x.shippingFee);
+const goods = o => cents(o.items.reduce((a, x) => a + goodsOf(x), 0));
+const shipping = o => cents(o.items.reduce((a, x) => a + x.shippingFee, 0));
+const amount = o => cents(goods(o) + shipping(o)); // 결제금액 = 상품금액 + 품목별 배송비
+const split = (g, f, c) => `상품 ${money(g, c)} + 배송비 ${money(f, c)}`;
+function paySum(el, list, c) { const o = { items: list }; el.replaceChildren(split(goods(o), shipping(o), c) + ' = ', h('b', {}, '총 ' + money(amount(o), c))); }
 const pieces = o => o.items.reduce((a, x) => a + x.totalOrdered, 0);
-const amounts = list => ['CNY', 'KRW'].filter(c => list.some(o => o.currency === c)).map(c => money(list.filter(o => o.currency === c).reduce((a, o) => a + amount(o), 0), c)).join(' · ') || '0';
+const amounts = (list, of = amount) => ['CNY', 'KRW'].filter(c => list.some(o => o.currency === c)).map(c => money(list.filter(o => o.currency === c).reduce((a, o) => a + of(o), 0), c)).join(' · ') || '0';
 const oName = o => [o.date, o.supplier || '발주처 미입력'].filter(Boolean).join(' ');
 const brief = o => o.items.length ? o.items[0].name + (o.items.length > 1 ? ` 외 ${o.items.length - 1}종` : '') : '품목 없음';
 function shownOrders() {
@@ -1135,8 +1150,9 @@ function card(o) {
   const act = h('div', { className: 'oa' }, sel, h('span', { className: 'prog num' }, L.length ? `검수 ${cnt}/${L.length}` + (iss ? ` · 이슈 ${iss}` : '') : ''),
     h('button', { className: 'btn ' + (o.status === ST[4] ? '' : 'dark'), onclick: () => startInsp(o) }, o.status === ST[4] && L.length ? '검수 결과 보기' : '입고 검수하기'));
   const el = h('article', { className: 'order' }, head, act); el.dataset.oid = o.id;
-  if (open) el.append(h('div', { className: 'od' }, ...o.items.map(x => h('div', { className: 'oi t num' }, thumbBtn(x, saveThumb), h('span', {}, x.name || '(품명 없음)'), h('b', { className: 'rt' }, money(x.price * x.bundleCount, o.currency)),
-    h('span', { className: 'sub' }, x.option || '옵션 없음'), h('span', { className: 'sub rt' }, `${money(x.price, o.currency)} × ${fmt(x.bundleCount)}묶음 · 묶음당 ${fmt(x.unitPerBundle)} · 총 ${fmt(x.totalOrdered)}개`))),
+  if (open) el.append(h('div', { className: 'od' }, ...o.items.map(x => h('div', { className: 'oi t num' }, thumbBtn(x, saveThumb), h('span', {}, x.name || '(품명 없음)'), h('b', { className: 'rt' }, money(payOf(x), o.currency)),
+    h('span', { className: 'sub' }, x.option || '옵션 없음'), h('span', { className: 'sub rt' }, `${money(x.price, o.currency)} × ${fmt(x.bundleCount)}묶음 · 묶음당 ${fmt(x.unitPerBundle)} · 총 ${fmt(x.totalOrdered)}개` + (x.shippingFee ? ` · 배송비 ${money(x.shippingFee, o.currency)}` : '')))),
+    h('p', { className: 'paysum num', style: 'padding:10px 0 0;border:0' }, split(goods(o), shipping(o), o.currency) + ' = ', h('b', {}, '총 ' + money(amount(o), o.currency))),
     h('div', { className: 'flex flex-wrap gap-2 mt-3' }, h('button', { className: 'btn', onclick: () => editOrder(o) }, '주문 수정'), h('button', { className: 'btn', style: 'color:var(--bad)', onclick: () => delOrder(o) }, '주문 삭제'))));
   return el;
 }
@@ -1159,13 +1175,13 @@ function editOrder(o) {
   $('#sups').replaceChildren(...[...new Set(['1688', '타오바오', ...orders.map(x => x.supplier).filter(Boolean)])].map(v => h('option', { value: v })));
   paintEd(); if (!$('#dOrder').open) $('#dOrder').showModal(); $('#dOrder .db').scrollTop = 0;
 }
-const edSum = () => $('#oSum').textContent = '합계 ' + money(amount(ed), ed.currency);
+const edSum = () => paySum($('#oSum'), ed.items, ed.currency);
 function paintEd() { $('#oiList').replaceChildren(...ed.items.map(x => itemRow(x, { price: true, cur: () => ed.currency, change: edSum, del: () => { ed.items = ed.items.filter(y => y !== x); paintEd(); } }))); edSum(); }
 $('#oiAdd').onclick = () => { ed.items.push(normO({ items: [{}] }).items[0]); paintEd(); $('#oiList').lastElementChild.querySelector('.w input').focus(); };
 $('#fCur').onchange = e => { ed.currency = e.target.value; paintEd(); };
 $('#oNew').onclick = $('#oNew2').onclick = () => editOrder({});
 $('#oSave').onclick = () => {
-  ed.items = ed.items.filter(x => x.name.trim() || x.option.trim() || x.price);
+  ed.items = ed.items.filter(x => x.name.trim() || x.option.trim() || x.price || x.shippingFee);
   if (!ed.items.length) { ed.items = normO({ items: [{}] }).items; paintEd(); $('#oErr').textContent = '품목을 하나 이상 입력해 주세요.'; $('#oErr').hidden = false; return; }
   Object.assign(ed, { date: $('#fDate').value, supplier: $('#fSup').value.trim(), orderNo: $('#fNo').value.trim(), trackingNo: $('#fTrk').value.trim(), currency: $('#fCur').value, status: $('#fSt').value });
   const old = byOrder(ed.id);
@@ -1227,16 +1243,16 @@ const cell = (t, c = '') => h('td', { className: c }, ...[].concat(t));
 const th = a => h('thead', {}, h('tr', {}, ...a.map(([t, c]) => h('th', { className: c || '' }, t))));
 const cols = w => h('colgroup', {}, ...w.map(x => h('col', { style: x ? `width:${x}mm` : '' })));
 const nameCell = x => { const u = owner(x).thumbUrl, t = h('div', {}, h('b', {}, x.name), x.option ? h('br') : null, x.option ? h('small', {}, x.option) : null); return cell(h('div', { className: 'pn' }, u ? h('img', { src: u, alt: '', decoding: 'sync', className: 'print:w-10 print:h-10' }) : null, t)); };
-function printHead(title, subs, tot) { const d = new Date(); return h('header', {}, h('div', {}, h('p', {}, 'LotLog · 랏로그'), h('h1', {}, title), h('p', {}, ['인쇄 일시 ' + today(d) + ` ${p2(d.getHours())}:${p2(d.getMinutes())}`, ...subs].filter(Boolean).join('  |  '))), h('p', { className: 'tot' }, tot)); }
+function printHead(title, subs, tot, more) { const d = new Date(); return h('header', {}, h('div', {}, h('p', {}, 'LotLog · 랏로그'), h('h1', {}, title), h('p', {}, ['인쇄 일시 ' + today(d) + ` ${p2(d.getHours())}:${p2(d.getMinutes())}`, ...subs].filter(Boolean).join('  |  '))), h('p', { className: 'tot' }, tot, more ? h('br') : null, more ? h('small', {}, more) : null)); }
 function buildPrint() {
   const P = $('#print');
   if (cfg.view === 'orders') {
-    const list = shownOrders(), t = h('table', {}, cols([0, 26, 18, 20, 24, 32]), th([['품명 / 옵션'], ['단가', 'r'], ['묶음', 'r'], ['묶음당', 'r'], ['총 수량', 'r'], ['금액', 'r']]));
+    const list = shownOrders(), t = h('table', {}, cols([0, 25, 15, 17, 20, 29, 25, 31]), th([['품명 / 옵션'], ['단가', 'r'], ['묶음', 'r'], ['묶음당', 'r'], ['총 수량', 'r'], ['상품금액', 'r'], ['배송비', 'r'], ['결제금액', 'r']]));
     for (const o of list) {
       const g = h('td', { colSpan: 5 }, [o.date, o.supplier || '발주처 미입력', o.status].filter(Boolean).join(' · '), ' ', h('small', {}, [o.orderNo && `주문번호 ${o.orderNo}`, o.trackingNo && `송장번호 ${o.trackingNo}`].filter(Boolean).join(' / ')));
-      t.append(h('tbody', {}, h('tr', { className: 'g' }, g, cell(money(amount(o), o.currency), 'r')), ...o.items.map(x => h('tr', {}, nameCell(x), cell(money(x.price, o.currency), 'r'), cell(fmt(x.bundleCount), 'r'), cell(fmt(x.unitPerBundle), 'r'), cell(fmt(x.totalOrdered), 'r'), cell(money(x.price * x.bundleCount, o.currency), 'r')))));
+      t.append(h('tbody', {}, h('tr', { className: 'g' }, g, cell(money(goods(o), o.currency), 'r'), cell(money(shipping(o), o.currency), 'r'), cell(money(amount(o), o.currency), 'r')), ...o.items.map(x => h('tr', {}, nameCell(x), cell(money(x.price, o.currency), 'r'), cell(fmt(x.bundleCount), 'r'), cell(fmt(x.unitPerBundle), 'r'), cell(fmt(x.totalOrdered), 'r'), cell(money(goodsOf(x), o.currency), 'r'), cell(money(x.shippingFee, o.currency), 'r'), cell(money(payOf(x), o.currency), 'r')))));
     }
-    return P.replaceChildren(printHead('주문 내역', [oTab !== 'all' && `상태: ${oTab}`, $('#oq').value.trim() && `검색: ${$('#oq').value.trim()}`], `총 ${fmt(list.length)}건 · ${amounts(list)}`), t);
+    return P.replaceChildren(printHead('주문 내역', [oTab !== 'all' && `상태: ${oTab}`, $('#oq').value.trim() && `검색: ${$('#oq').value.trim()}`], `총 ${fmt(list.length)}건 · 결제 ${amounts(list)}`, `상품 ${amounts(list, goods)} / 배송비 ${amounts(list, shipping)}`), t);
   }
   const list = items.filter(i => !rowOf(i.id)?.hidden), B = cfg.blank;
   const body = h('tbody', {}, ...list.map((i, n) => {
@@ -1261,13 +1277,13 @@ $('#oCsv').onclick = () => {
   const list = shownOrders(); if (!list.length) return toast('내보낼 주문이 없어요');
   // 긴 번호는 엑셀이 지수로 바꾸지 않게 탭을 붙이고, 수식으로 읽힐 글자는 무력화
   const T = v => /^[=+\-@]/.test(v) ? "'" + v : v, L = v => v ? '\t' + v : '', q = v => `"${String(v).replace(/"/g, '""')}"`;
-  const R = [['주문일','발주처','주문번호','송장번호','통화','배송상태','품명','옵션','단가','주문묶음수','묶음당개수','총수량','품목합계'],
-    ...list.flatMap(o => o.items.map(x => [o.date, T(o.supplier), L(o.orderNo), L(o.trackingNo), o.currency, o.status, T(x.name), T(x.option), x.price, x.bundleCount, x.unitPerBundle, x.totalOrdered, Math.round(x.price * x.bundleCount * 100) / 100]))];
+  const R = [['주문일','발주처','주문번호','송장번호','통화','배송상태','품명','옵션','단가','주문묶음수','묶음당개수','총수량','상품금액','품목 배송비','품목 결제금액'],
+    ...list.flatMap(o => o.items.map(x => [o.date, T(o.supplier), L(o.orderNo), L(o.trackingNo), o.currency, o.status, T(x.name), T(x.option), x.price, x.bundleCount, x.unitPerBundle, x.totalOrdered, goodsOf(x), x.shippingFee, payOf(x)]))];
   saveFile(new File(['\ufeff' + R.map(r => r.map(q).join(',')).join('\r\n')], `lotlog-orders-${today()}.csv`, { type: 'text/csv' }));
 };
 function demoOrders() {
   const D = n => today(new Date(Date.now() - n * 864e5)), list = [
-    { date: D(9), supplier: '1688', orderNo: '2846193750182736451', trackingNo: 'YT8812340056712', status: ST[3], currency: 'CNY', items: [{ name: '하트 키링 파츠 (爱心挂件)', option: '핑크', bundleCount: 5, unitPerBundle: 100, price: 18.5 }, { name: '랍스터 고리 (龙虾扣)', option: '골드 38mm', bundleCount: 5, unitPerBundle: 20, price: 9.8 }] },
+    { date: D(9), supplier: '1688', orderNo: '2846193750182736451', trackingNo: 'YT8812340056712', status: ST[3], currency: 'CNY', items: [{ name: '하트 키링 파츠 (爱心挂件)', option: '핑크', bundleCount: 5, unitPerBundle: 100, price: 18.5, shippingFee: 8 }, { name: '랍스터 고리 (龙虾扣)', option: '골드 38mm', bundleCount: 5, unitPerBundle: 20, price: 9.8 }] },
     { date: D(4), supplier: '타오바오', orderNo: '3310582774019283746', status: ST[2], currency: 'CNY', items: [{ name: '레진 몰드 (滴胶模具)', option: '6x10cm 투명', bundleCount: 3, unitPerBundle: 1, price: 12 }, { name: '글리터 파우더', option: '오로라 10g', bundleCount: 12, unitPerBundle: 1, price: 3.2 }] },
     { date: D(1), supplier: '동대문 부자재', status: ST[0], currency: 'KRW', items: [{ name: 'O링 군번줄 체인', option: '실버 12cm', bundleCount: 4, unitPerBundle: 50, price: 4500 }] }].map(normO);
   orders.push(...list); saveO(); renderO(); scrollTo(0, 0); const ids = list.map(o => o.id);
