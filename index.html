@@ -278,6 +278,36 @@ body:not(.locked)>#login{display:none}
 @keyframes sp{to{transform:rotate(1turn)}}
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:10px;padding:4px 8px 4px 16px;min-height:48px;width:max-content;max-width:calc(100vw - 24px);font-size:14px;box-shadow:0 6px 20px #0004}
 #toast button{border:0;background:none;color:var(--tag);font-weight:700;min-height:40px;padding:0 10px;white-space:nowrap}
+/* 재고·통계·라벨·스캔 */
+.fsearch{display:flex;gap:8px;flex:1 1 200px;min-width:0}.scan{flex:none;width:44px;padding:0}
+@media(min-width:1280px){.fsearch{flex:0 1 368px}.fsearch .search{flex:1 1 0}}
+.stt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.stt .tabs{flex:0 0 140px}.stt .search{flex:1 1 130px}.sr1 small.rc{display:block;font-size:12px}.stt .btn{flex:1 1 auto;font-size:14px;padding:0 10px}
+@media(min-width:720px){.stt .btn{flex:none}}
+#stTags{margin:2px 0 6px}
+.mini{display:inline-block;font-size:11px;font-weight:700;line-height:18px;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap;background:#E2E7E7;color:#48535A;vertical-align:1px}
+.mini.tr{background:var(--over-bg);color:var(--over)}.mini.low{background:var(--bad);color:#fff}.mini.soft{background:#FFF0B0;color:#5C4700}
+.sr1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.sr1.hd{display:none}.sr1 .gl{grid-column:1/-1;border:0;background:none;padding:0;text-align:left}.gn b,.gn small{display:block}.sr1 .sa,.sr1 .cntc{grid-column:1/-1}
+.sa,.itb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sa .isb,.itb .isb{margin:0}.sa .mini,.itb .mini{margin:0}
+.cntc{display:flex;gap:10px;align-items:center}.cntc .in{width:130px}
+@media(min-width:720px){.sr1{grid-template-columns:minmax(0,1.6fr) 70px 74px 120px 84px minmax(250px,1.5fr);align-items:center}.sr1.hd{display:grid;font-size:12px;color:var(--sub);border:0;padding:4px 0}.sr1 .lab{display:none}.sr1 .gl,.sr1 .sa,.sr1 .cntc{grid-column:auto}}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}@media(min-width:720px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:960px){.gal{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gc{border:0;background:none;padding:0;text-align:left;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}.gp{position:relative;display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sunk);font-size:13px}.gp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gp .mini{position:absolute;top:6px;right:6px;margin:0}
+.gt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;margin-top:6px;line-height:1.35}.gb b{font-size:17px}
+.hi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+#dItem h3,#dCost h3{font-size:14px;font-weight:700;margin:14px 0 4px}
+.ith{display:flex;gap:12px;margin-bottom:12px}.itp{flex:none;position:relative;width:112px;height:112px;border-radius:12px;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;background:var(--sunk);font-size:13px}.itp img{width:100%;height:100%;object-fit:cover}.ith .itb{margin-top:8px}
+.it4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.it4 b{font-size:17px}
+.cobox{display:flex;justify-content:space-between;align-items:baseline;padding:9px 12px;border-radius:9px;background:var(--sunk);margin-top:6px}.cobox b{font-size:18px}
+.vt{width:100%;border-collapse:collapse;font-size:14px}.vt th{font-size:12px;font-weight:600;color:var(--sub);text-align:right;padding:4px 4px 6px;vertical-align:bottom}.vt td{text-align:right;padding:9px 4px;border-top:1px solid var(--line);white-space:nowrap}.vt th:first-child,.vt td:first-child{text-align:left;white-space:normal}.vt td b,.vt td small{display:block}.vt .hot{color:var(--bad);font-weight:700}
+.ou{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ou>div{grid-column:1/-1}.ou.skip select{border-color:#C99700;background:#FFF9DF}
+@media(min-width:720px){.ou{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 80px 110px}.ou>div{grid-column:auto}}.ou>span{text-align:right;white-space:nowrap;font-size:14px}
+.dz2{border-color:var(--over);background:var(--over-bg)}
+.scb{position:relative;aspect-ratio:1;max-height:56dvh;margin:auto;background:#000;border-radius:12px;overflow:hidden}.scb video{width:100%;height:100%;object-fit:cover}.scb::after{content:"";position:absolute;inset:20%;border:3px solid var(--tag);border-radius:14px}
+.in.ask{border-color:#E3B800;background:#FFF9DF;box-shadow:0 0 0 1px #E3B800}
+#label{display:none}#laPrev{display:grid;place-items:center;background:var(--sunk);border-radius:10px;padding:16px;margin-bottom:12px}#laPrev .lone{box-shadow:0 1px 6px #0003}
+.lone{display:flex;align-items:center;gap:1.5mm;padding:2mm;background:#fff;color:#000;overflow:hidden;box-sizing:border-box}.lone .lq{flex:none;width:var(--q);height:var(--q)}.lone svg{display:block;width:100%;height:100%}.lone .lt{min-width:0;font-size:8.5pt;line-height:1.25;display:grid;gap:.8mm}.lone b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lone span{font-size:7.5pt;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.lone i{font-style:normal;font-weight:700;font-size:8pt;border:.5pt solid #000;border-radius:1mm;padding:0 1mm;justify-self:start;max-width:100%}
+@media print{body.lbl>#print{display:none!important}body.lbl>#label.lsheet{display:block!important}body.lbl .lone{break-after:page;page-break-after:always;break-inside:avoid}body.lbl .lone:last-child{break-after:auto;page-break-after:auto}html:has(body.lbl){overflow:visible!important}}
 /* ── A4 인쇄: 화면 UI 대신 #print 전용 문서만 출력 ── */
 #print{display:none}
 @page{size:A4 portrait;margin:10mm} /* 인쇄 폭 190mm. 숫자 칸은 최소로, 남는 폭은 품명·비고로 */
@@ -367,7 +397,7 @@ body:not(.locked)>#login{display:none}
     <div class="tabs num" id="tabs" role="group" aria-label="상태 필터">
       <button data-t="all" aria-pressed="true">전체</button><button data-t="wait" aria-pressed="false">대기</button><button data-t="done" aria-pressed="false">완료</button><button data-t="issue" aria-pressed="false">이슈만 보기</button>
     </div>
-    <input class="search" id="q" type="search" placeholder="품명·옵션 검색" aria-label="품명·옵션 검색" autocomplete="off" enterkeyhint="search">
+    <div class="fsearch"><input class="search" id="q" type="search" placeholder="품명·옵션 검색" aria-label="품명·옵션 검색" autocomplete="off" enterkeyhint="search"><button class="btn scan" data-scan aria-label="QR 스캔" title="QR 스캔"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></button></div>
     <p class="kbd"><kbd>Enter</kbd> <kbd>↑</kbd> <kbd>↓</kbd> 행 이동 &nbsp; 정상 칸에서 <kbd>Space</kbd> 전량 OK</p>
   </div>
 </div></div>
@@ -395,6 +425,8 @@ body:not(.locked)>#login{display:none}
   <button class="btn flex-1 sm:flex-none" id="oCsv">CSV 다운로드</button>
   <button class="btn flex-1 sm:flex-none" id="oPrint">🖨️ 인쇄하기</button>
   <button class="btn flex-1 sm:flex-none" data-imp>데이터 가져오기</button>
+  <button class="btn flex-1 sm:flex-none" id="bStock">재고 현황</button>
+  <button class="btn flex-1 sm:flex-none" id="bVend">공급처 통계</button>
 </div>
 <div class="sticky" id="oSticky"><div class="wrap">
   <section class="dash" aria-label="주문 요약"><dl class="stats num">
@@ -405,7 +437,7 @@ body:not(.locked)>#login{display:none}
   </dl></section>
   <div class="filters">
     <div class="tabs ofil num" id="oTabs" role="group" aria-label="배송 상태 필터"></div>
-    <input class="search" id="oq" type="search" placeholder="발주처·품명·송장번호 검색" aria-label="발주처·품명·송장번호 검색" autocomplete="off" enterkeyhint="search">
+    <div class="fsearch"><input class="search" id="oq" type="search" placeholder="발주처·품명·송장번호 검색" aria-label="발주처·품명·송장번호 검색" autocomplete="off" enterkeyhint="search"><button class="btn scan" data-scan aria-label="QR 스캔" title="QR 스캔"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></button></div>
   </div>
 </div></div>
 <main class="wrap">
@@ -445,7 +477,7 @@ body:not(.locked)>#login{display:none}
     <div class="note warn mt-2" id="noKey" hidden>사진을 읽으려면 Gemini 또는 OpenAI API 키가 필요해요. <button class="reset" style="font-size:14px" id="toKey">설정에서 키 입력</button></div>
     <div class="note flex items-center gap-2 mt-2" id="busy" role="status" hidden><span class="spin"></span><span id="busyT"></span></div>
     <div class="note err mt-2" id="pErr" role="alert" hidden></div>
-    <div id="pvBox" hidden><p class="sub mt-2 mb-2">사진과 비교해 틀린 곳을 고친 뒤 추가하세요. 노란 칸은 묶음 × 묶음당과 총량이 다른 품목이에요.</p><div id="pvList"></div></div>
+    <div id="pvBox" hidden><p class="sub mt-2 mb-2">사진과 비교해 틀린 곳을 고친 뒤 추가하세요. 노란 칸은 확실히 읽지 못했거나, 묶음 × 묶음당과 총량이 다른 칸이에요.</p><div id="pvList"></div></div>
   </div>
   <div class="paysum num" id="pvSum" role="status" hidden></div>
   <div class="df"><span class="grow"></span><button class="btn dark" id="pRun" disabled>사진 읽기</button><button class="btn primary" id="pAdd" hidden>표에 추가</button></div>
@@ -462,7 +494,11 @@ body:not(.locked)>#login{display:none}
       <label><span class="lab">주문번호</span><input class="in" id="fNo" autocomplete="off"></label>
       <label><span class="lab">송장번호</span><input class="in" id="fTrk" autocomplete="off"></label>
       <label><span class="lab">결제 통화</span><select class="in" id="fCur"><option value="CNY">CNY (위안)</option><option value="KRW">KRW (원)</option></select></label>
+      <label><span class="lab">도착일</span><input class="in" type="date" id="fArr"></label>
+      <label><span class="lab">부대비용 합계 (원)</span><input class="in n" id="fExtra" inputmode="decimal" placeholder="해외배송·배대지·관부가세" autocomplete="off"></label>
+      <label id="fFxL"><span class="lab">환율 (1위안 = 몇 원)</span><input class="in n" id="fFx" inputmode="decimal" placeholder="원가 계산용" autocomplete="off"></label>
     </div>
+    <div class="note warn mb-2" id="oAsk" role="status" hidden></div>
     <p class="sub" style="font-size:13px">단가는 1묶음 가격이에요. 소계는 단가 × 묶음 수 + 배송비로 계산돼요.</p>
     <div id="oiList"></div>
     <button class="btn mt-2" id="oiAdd">품목 추가</button>
@@ -490,6 +526,67 @@ body:not(.locked)>#login{display:none}
     <div class="note err mt-3" id="impErr" role="alert" hidden></div>
   </div>
   <div class="df" style="flex-wrap:wrap"><button class="btn" id="impOver" style="color:var(--bad)">전체 덮어쓰기</button><span class="grow"></span><button class="btn primary" id="impMerge">기존 내역에 추가(병합)</button></div>
+</dialog>
+
+<!-- 재고 현황 -->
+<dialog class="wide" id="dStock" aria-labelledby="hStock">
+  <div class="dh"><h2 id="hStock">재고 현황</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db">
+    <div class="stt" id="stTools"><button class="btn" id="stOut">출고 CSV 차감</button><button class="btn" id="stCount">실사 체크</button><button class="btn" id="stRec">추천 안전재고 일괄 적용</button><button class="btn" id="stHist">이력</button></div>
+    <div class="stt"><input class="search" id="stQ" type="search" placeholder="품명·옵션·위치 검색" aria-label="재고 검색" autocomplete="off" enterkeyhint="search"><div class="tabs" id="stView" role="group" aria-label="보기 방식"><button data-v="list">리스트</button><button data-v="gal">갤러리</button></div></div>
+    <div class="chips" id="stTags" role="group" aria-label="태그 필터"></div>
+    <label class="chk" id="stBufL" style="font-size:13px"><input type="checkbox" id="stBuf">추천값에 여유 1.2배 더하기</label>
+    <p id="stMsg" role="status" style="color:var(--ok)"></p>
+    <div id="stList"></div>
+  </div>
+  <div class="df" id="stFoot" hidden><button class="btn" id="stStop">그만하기</button><span class="grow"></span><button class="btn primary" id="stApply" disabled>실사 차이 반영</button></div>
+</dialog>
+<dialog id="dItem" aria-labelledby="itName">
+  <div class="dh"><h2 id="itName"></h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db" id="itBody"></div>
+</dialog>
+<dialog id="dAdj" aria-labelledby="hAdj">
+  <div class="dh"><h2 id="hAdj">재고 조정</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><p style="margin-bottom:10px"><b id="adName"></b> <span class="sub num" id="adNow"></span></p>
+    <div class="tabs" id="adDir" role="group" aria-label="조정 방향" style="flex:none;margin-bottom:8px"><button data-v="-1">빼기 (판매·출고)</button><button data-v="1">더하기</button></div>
+    <div class="hf"><label><span class="lab">수량</span><input class="in n" id="adQ" inputmode="numeric" placeholder="0" autocomplete="off"></label><label><span class="lab">메모</span><input class="in" id="adMemo" maxlength="60" autocomplete="off"></label>
+      <label><span class="lab">안전재고 기준</span><input class="in n" id="adMin" inputmode="numeric" placeholder="없음" autocomplete="off"></label><label><span class="lab">보관 위치</span><input class="in" id="adLoc" maxlength="30" autocomplete="off"></label>
+      <label><span class="lab">태그</span><input class="in" id="adTag" list="tagList" maxlength="12" placeholder="미분류" autocomplete="off"><datalist id="tagList"></datalist></label></div></div>
+  <div class="df"><button class="btn primary" id="adSave">저장</button></div>
+</dialog>
+<dialog id="dHist" aria-labelledby="hHist">
+  <div class="dh"><h2 id="hHist">재고 변경 이력</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><p class="sub" id="hiName" style="margin-bottom:6px"></p><div id="hiList"></div></div>
+</dialog>
+<dialog id="dCost" aria-labelledby="hCost">
+  <div class="dh"><h2 id="hCost">원가 / 마진</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><p><b id="coName"></b></p>
+    <div class="cobox num"><span>개당 실제 원가</span><b id="coUnit"></b></div><p class="sub" id="coWhy" style="font-size:13px;margin:4px 0 12px"></p>
+    <div class="hf"><label id="coFxL" style="grid-column:1/-1"><span class="lab">환율 (1위안 = 몇 원). 주문에 환율을 적지 않은 위안 주문에 써요</span><input class="in n" id="coFx" inputmode="decimal" autocomplete="off"></label><label><span class="lab">희망 판매가 (원)</span><input class="in n" id="coPrice" inputmode="decimal" autocomplete="off"></label><label><span class="lab">판매 수수료율 (%)</span><input class="in n" id="coFee" inputmode="decimal" autocomplete="off"></label></div>
+    <div class="cobox num"><span>예상 순이익</span><b id="coNet"></b></div><div class="cobox num"><span>마진율</span><b id="coRate"></b></div>
+    <h3>주문별 원가</h3><div id="coList"></div></div>
+  <div class="df"><button class="btn primary" id="coSave">저장</button></div>
+</dialog>
+<dialog id="dVend" aria-labelledby="hVend">
+  <div class="dh"><h2 id="hVend">공급처 통계</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><table class="vt num" id="veList"></table><p class="sub mt-2" style="font-size:13px">평균 배송일은 주문일부터 도착일까지예요. 주문을 도착·검수중으로 바꾸면 도착일이 자동으로 들어가고, 주문을 고칠 때 바꿀 수 있어요.</p></div>
+</dialog>
+<dialog id="dLabel" aria-labelledby="hLabel">
+  <div class="dh"><h2 id="hLabel">QR 라벨</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><div id="laPrev"></div><div class="hf"><label><span class="lab">보관 위치 (선택)</span><input class="in" id="laLoc" maxlength="30" autocomplete="off"></label><label><span class="lab">라벨 크기</span><select class="in" id="laSize"><option value="50x30">50 × 30mm</option><option value="40x30">40 × 30mm</option><option value="60x40">60 × 40mm</option></select></label><label><span class="lab">장수</span><input class="in n" id="laN" inputmode="numeric" value="1" autocomplete="off"></label></div></div>
+  <div class="df"><button class="btn primary" id="laPrint">라벨 인쇄</button></div>
+</dialog>
+<dialog id="dScan" aria-labelledby="hScan">
+  <div class="dh"><h2 id="hScan">QR 스캔</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><div class="scb"><video id="scV" muted playsinline></video></div><p id="scMsg" role="status" style="margin-top:10px;text-align:center"></p></div>
+</dialog>
+<dialog class="wide" id="dOut" aria-labelledby="hOut">
+  <div class="dh"><h2 id="hOut">출고 CSV 차감</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><button class="drop" id="ouDrop" style="min-height:84px"><b>CSV 파일 선택</b><span class="sub">스마트스토어 등 판매 채널의 주문 파일 · 끌어다 놓아도 돼요</span></button><input type="file" id="ouF" accept=".csv,.txt,text/csv,text/plain,application/vnd.ms-excel" hidden>
+    <p class="sub mt-2" id="ouRecent" style="font-size:13px"></p><div class="note err mt-2" id="ouErr" role="alert" hidden></div>
+    <div id="ouBox" hidden><div class="hf mt-3"><label><span class="lab">품목명 칸</span><select class="in" id="ouN"></select></label><label><span class="lab">옵션 칸</span><select class="in" id="ouO"></select></label><label><span class="lab">수량 칸</span><select class="in" id="ouQ"></select></label></div>
+      <div class="note warn mb-2" id="ouDup" role="alert" hidden></div><p id="ouInfo" role="status"></p><div id="ouList"></div></div></div>
+  <div class="df"><button class="btn primary" id="ouGo" hidden>출고 차감 반영</button></div>
 </dialog>
 
 <!-- 이슈 관리 -->
@@ -570,12 +667,14 @@ body:not(.locked)>#login{display:none}
 <!-- 인쇄 전용 문서 (print:block) -->
 <div id="print" class="hidden print:block" aria-hidden="true"></div>
 
+<div id="label" class="lsheet" aria-hidden="true"></div>
+
 <div id="toast" role="status" hidden><span></span><button hidden>실행취소</button></div>
 
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
-const K_ITEMS = 'lotlog:items', K_SET = 'lotlog:settings', K_ORD = 'lotlog:orders', K_SYNC = 'lotlog:sync';
+const K_ITEMS = 'lotlog:items', K_SET = 'lotlog:settings', K_ORD = 'lotlog:orders', K_SYNC = 'lotlog:sync', K_STK = 'lotlog:stock';
 const TAGS = ['파손','색상오류','수량부족','이염','오배송'];
 /* 앞의 모델이 종료되었거나 키에 권한이 없으면(404) 다음 모델로 자동 전환 */
 const MODELS = {
@@ -626,7 +725,7 @@ const byId = id => items.find(i => i.id === id);
 const putBad = new Set();
 function put(k, v) {
   let full = false; const was = putBad.size;
-  if ((k === K_ITEMS || k === K_ORD) && !applying) queueSync();
+  if ((k === K_ITEMS || k === K_ORD || k === K_STK) && !applying) { queueSync(); if (k !== K_STK) logSoon(); }
   try { localStorage.setItem(k, JSON.stringify(v)); putBad.delete(k); }
   catch (e) { putBad.add(k); full = e?.name === 'QuotaExceededError' || e?.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e?.code === 22; }
   if (putBad.size && (full || !was)) $('#saveErr').firstElementChild.textContent = full ? '저장 공간이 가득 차서 방금 바꾼 내용이 저장되지 않았어요. 설정에서 데이터를 내보낸 뒤 "썸네일만 모두 비우기"를 누르면 공간이 생겨요.' : '이 브라우저에 저장하지 못하고 있어요. 창을 닫기 전에 설정에서 데이터를 내보내 두세요.';
@@ -815,8 +914,10 @@ $('#bAdd').onclick = () => { const [i] = addItems([{}]); rowOf(i.id).querySelect
 
 /* ── 알림 ── */
 let tT;
+// 창이 열려 있으면 그 창 안으로 옮겨야 창 위에 보이고 눌림
+const toastHome = () => { const d = [...document.querySelectorAll('dialog[open]')].pop(), t = $('#toast'); if (t.parentNode !== (d || document.body)) (d || document.body).append(t); };
 function toast(msg, undo) {
-  const t = $('#toast'), b = t.querySelector('button'); t.firstElementChild.textContent = msg; t.hidden = false;
+  toastHome(); const t = $('#toast'), b = t.querySelector('button'); t.firstElementChild.textContent = msg; t.hidden = false;
   b.hidden = !undo; t.style.paddingRight = undo ? '' : '16px';
   b.onclick = () => { t.hidden = true; undo(); }; clearTimeout(tT); tT = setTimeout(() => t.hidden = true, undo ? 7000 : 3000);
 }
@@ -876,8 +977,8 @@ function thumbBtn(x, changed) {
   const draw = () => { const has = hasTh(x); b.className = 'th' + (has ? '' : ' no'); b.dataset.k = thKey(x); b.ariaLabel = `${x.name || '품목'} 사진 ${has ? '크게 보기' : '추가'}`; if (has) b.replaceChildren(thImg(x, '')); else b.innerHTML = NOIMG; };
   b.openTh = () => b.onclick({ stopPropagation() {} }); draw(); return b;
 }
-function shrink(im, x, y, w, hh) { // 최대 120px로 줄여 WebP 0.7. WebP 저장을 못 하는 사파리는 JPEG
-  const k = Math.min(1, 120 / Math.max(w, hh)), c = h('canvas', { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(hh * k)) }), g = c.getContext('2d');
+function shrink(im, x, y, w, hh) { // 갤러리에서도 보이게 최대 240px로 줄여 WebP 0.7. WebP 저장을 못 하는 사파리는 JPEG
+  const k = Math.min(1, 240 / Math.max(w, hh)), c = h('canvas', { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(hh * k)) }), g = c.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(im, x, y, w, hh, 0, 0, c.width, c.height);
   const u = c.toDataURL('image/webp', .7); return okThumb(u.startsWith('data:image/webp') ? u : c.toDataURL('image/jpeg', .7));
 }
@@ -1025,7 +1126,7 @@ $('#tsv').onclick = async () => {
 async function exportData(type, o) {
   await signThumbs(); const O = o ? [o] : orders, I = o ? linked(o.id) : items, pics = await embedThumbs([...O.flatMap(x => x.items), ...I]), E = x => pics.has(x.thumbPath) ? { ...x, thumbUrl: pics.get(x.thumbPath), thumbPath: '' } : x;
   const pack = { app: 'lotlog', version: 1, type, exportedAt: new Date().toISOString(), orders: O.map(x => ({ ...x, items: x.items.map(E) })), items: I.map(E),
-    rounds: o ? (cfg.rounds[o.id] ? { [o.id]: cfg.rounds[o.id] } : {}) : cfg.rounds };
+    rounds: o ? (cfg.rounds[o.id] ? { [o.id]: cfg.rounds[o.id] } : {}) : cfg.rounds, ...(!o && stockUsed() ? { stock } : {}) };
   const who = o ? (o.supplier || '주문').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 20) || '주문' : '';
   const f = new File([JSON.stringify(pack)], o ? `lotlog-order-${who}-${o.date || today()}.json` : `lotlog-backup-${today()}.json`, { type: 'application/json' });
   return saveFile(f, true);
@@ -1044,7 +1145,7 @@ function readPack(text) { // 형식 검사 + 정리. 예전 백업 파일(v:2)�
   const I = rawI.filter(plain).map(norm).map(i => { if (seenI.has(i.id)) i.id = uid(); seenI.add(i.id); if (i.orderId && !seenO.has(i.orderId)) { i.orderId = ''; i.src = ''; } return i; });
   if (!O.length && !I.length) throw Error(rawO.length ? '파일 속 주문의 형식이 맞지 않아 읽을 수 없어요.' : '파일에 담긴 주문이 없어요.');
   const R = {}; if (plain(j.rounds)) for (const k of ['all', 'free', ...seenO]) if (Object.hasOwn(j.rounds, k) && typeof j.rounds[k] === 'string') R[k] = j.rounds[k];
-  return { type: j.type === 'single' ? 'single' : 'full', at: str(j.exportedAt), O, I, R, bad: rawO.length - okO.length };
+  return { type: j.type === 'single' ? 'single' : 'full', at: str(j.exportedAt), O, I, R, K: plain(j.stock) ? normStock(j.stock) : null, bad: rawO.length - okO.length };
 }
 let pack = null;
 document.querySelectorAll('[data-imp]').forEach(b => b.onclick = () => $('#impF').click());
@@ -1065,9 +1166,9 @@ $('#impF').onchange = async e => {
 };
 const bare = x => ({ ...x, thumbUrl: '', thumbPath: '' }), sig = (o, list) => { const w = normO(o); w.items = w.items.map(bare); return JSON.stringify([w, list.filter(i => i.orderId === o.id).map(i => bare(norm(i))).sort((a, b) => a.id < b.id ? -1 : 1)]); }; // 사진은 보관 방식이 달라질 수 있어 비교에서 제외
 const changed = o => sig(o, pack.I) !== sig(byOrder(o.id), items);
-function applyData(nextO, nextI, nextR, msg) { // 저장에 실패하면 원래대로 돌려 데이터가 섞이거나 사라지지 않게 함
-  const old = [orders, items, cfg.rounds, cfg.scope], had = putBad.size, set = (o, i, r, sc) => { orders = o; items = i; cfg.rounds = r; cfg.scope = sc; save(); saveO(); saveCfg(); };
-  set(nextO, nextI, nextR, 'all');
+function applyData(nextO, nextI, nextR, msg, nextK = stock) { // 저장에 실패하면 원래대로 돌려 데이터가 섞이거나 사라지지 않게 함
+  flushLog(); const old = [orders, items, cfg.rounds, cfg.scope, stock], had = putBad.size, set = (o, i, r, sc, k) => { orders = o; items = i; cfg.rounds = r; cfg.scope = sc; if (k !== stock) { stock = k; saveStk(); } save(); saveO(); saveCfg(); };
+  set(nextO, nextI, nextR, 'all', nextK);
   if (putBad.size && !had) { set(...old); $('#impErr').textContent = '저장 공간이 부족해서 가져오지 못했어요. 기존 내역은 그대로예요. 설정에서 썸네일을 비운 뒤 다시 시도해 주세요.'; $('#impErr').hidden = false; return false; }
   const draw = () => { resetF(); render(); oTab = 'all'; $('#oq').value = ''; renderO(); };
   $('#dImp').close(); draw(); toast(msg, () => { set(...old); draw(); }); return true;
@@ -1083,12 +1184,12 @@ $('#impMerge').onclick = () => {
   const rounds = { ...cfg.rounds }; for (const id of take) if (R[id] && (repIds.has(id) || !rounds[id])) rounds[id] = R[id];
   const skip = O.length - take.size, parts = [add.length && `주문 ${add.length}건 추가`, rep.length && `${rep.length}건 바꿈`, free && `검수 품목 ${free}개 추가`, skip && `${skip}건 건너뜀`].filter(Boolean);
   if (!take.size && !free) { $('#dImp').close(); return toast('모두 이미 있는 내역이라 추가한 것이 없어요'); }
-  if (applyData(nextO, [...keep, ...more], rounds, parts.join(', ')) && take.size) { take.size === 1 && openO.add([...take][0]); setView('orders'); document.querySelector(`[data-oid="${CSS.escape([...take][0])}"]`)?.scrollIntoView({ block: 'center' }); }
+  if (applyData(nextO, [...keep, ...more], rounds, parts.join(', '), pack.K && !stockUsed() ? pack.K : stock) && take.size) { take.size === 1 && openO.add([...take][0]); setView('orders'); document.querySelector(`[data-oid="${CSS.escape([...take][0])}"]`)?.scrollIntoView({ block: 'center' }); }
 };
 let over = false; const overArm = v => { over = v; $('#impOver').textContent = v ? `한 번 더 누르면 지금 내역을 지우고 바꿔요` : '전체 덮어쓰기'; };
 $('#impOver').onclick = () => {
   if (!over) { overArm(true); $('#impDup').hidden = false; $('#impDup').textContent = `지금 있는 주문 ${orders.length}건과 검수 품목 ${items.length}개가 모두 지워지고 파일 내용으로 바뀌어요. 로그인한 모두의 목록에서 바뀌어요.`; $('#impRepL').hidden = true; return; }
-  if (applyData(pack.O, pack.I, pack.R, `파일 내용으로 바꿨어요 (주문 ${pack.O.length}건, 검수 품목 ${pack.I.length}개)`)) setView(pack.O.length ? 'orders' : 'insp');
+  if (applyData(pack.O, pack.I, pack.R, `파일 내용으로 바꿨어요 (주문 ${pack.O.length}건, 검수 품목 ${pack.I.length}개)`, pack.K || stock)) setView(pack.O.length ? 'orders' : 'insp');
 };
 let arm = false; const armed = v => { arm = v; $('#clear').textContent = v ? '한 번 더 누르면 모두의 목록에서 비워요' : '검수 목록 비우기'; };
 $('#clear').onclick = () => {
@@ -1099,8 +1200,8 @@ $('#clear').onclick = () => {
 /* ── 사진 → AI ── */
 let pics = [], pv = [], urls = [], ctl = null, zoomed = null;
 const PROMPT = `너는 비즈·레진 부자재·키링 파츠를 사입하는 온라인 샵의 입고 담당자다.
-첨부 이미지는 타오바오/1688/도매처의 주문 내역, 장바구니 또는 영수증이다. 주문한 상품을 옵션별로 한 줄씩 추출해 JSON으로만 답하라.
-형식: {"order":{"date":"YYYY-MM-DD","supplier":"","orderNo":"","trackingNo":"","currency":"CNY|KRW"},"items":[{"name":"","option":"","bundleCount":0,"unitPerBundle":0,"totalOrdered":0,"price":0,"shippingFee":0,"thumbBox":[ymin,xmin,ymax,xmax],"sourceImageIndex":0}]}
+첨부 이미지는 타오바오/1688/도매처의 주문 내역·장바구니 화면, 배대지(배송대행지) 입고 내역, 거래명세표, 영수증 중 하나다. 비스듬히 찍은 종이 사진일 수도 있다. 주문한 상품을 옵션별로 한 줄씩 추출해 JSON으로만 답하라.
+형식: {"order":{"date":"YYYY-MM-DD","supplier":"","orderNo":"","trackingNo":"","currency":"CNY|KRW","total":0,"unsure":[]},"items":[{"name":"","option":"","bundleCount":0,"unitPerBundle":0,"totalOrdered":0,"price":0,"shippingFee":0,"thumbBox":[ymin,xmin,ymax,xmax],"sourceImageIndex":0,"unsure":[]}]}
 - name: 품명. 중국어면 자연스러운 한국어로 번역하고 짧은 원문을 괄호로 병기한다. 판매자 광고 문구는 뺀다.
 - option: 색상, 사이즈, 옵션명을 한국어로. 없으면 "".
 - bundleCount: 주문 수량(x5, 数量5, 5件 등). 안 보이면 1.
@@ -1109,6 +1210,11 @@ const PROMPT = `너는 비즈·레진 부자재·키링 파츠를 사입하는 �
 - price: 1묶음(주문 수량 1)당 단가. 숫자만. 안 보이면 0.
 - shippingFee: 그 품목에 붙은 배송비(운송비, 运费, 快递费, Shipping). 숫자만. 무료배송(包邮, 免运费)이거나 안 보이면 0. 상점이나 주문 전체에 배송비가 하나만 표시되면 그 묶음의 첫 번째 품목에만 넣고 나머지는 0으로 해서 중복 합산되지 않게 한다. price에는 배송비를 더하지 않는다.
 - order: 주문일, 발주처(1688/타오바오/도매처명), 주문번호, 송장번호, 결제 통화. 안 보이면 "".
+- order.supplier: 거래명세표·영수증이면 공급자(판매한 쪽) 상호다. 공급받는 자(구매한 쪽)와 배대지 상호는 넣지 않는다. order.date: 주문일이 없으면 거래일·발행일. 도착예정일이나 입고일은 넣지 않는다.
+- order.total: 실제 결제한 총액(실결제금액, 합계금액, 实付款). 숫자만. 안 보이면 0. 품목 합계를 직접 더해서 지어내지 않는다.
+- 거래명세표 표: 품목/규격/수량/단가/공급가액/세액 열을 구분한다. 규격은 option, 수량은 bundleCount, 단가는 price다. 공급가액과 세액을 단가로 적지 않는다.
+- 배대지 입고 내역: 가격이 없는 경우가 많다. 없으면 price는 0. 배대지 신청번호·창고 사서함번호는 orderNo나 trackingNo로 쓰지 않는다. trackingNo는 택배 송장번호(运单号, 快递单号)만.
+- unsure: 글자가 흐리거나 잘렸거나 추측이 섞여 확실하지 않은 필드 이름의 배열. 예: ["price","option"]. 모두 확실하면 []. order에도 같은 방식으로 적는다.
 - 배송비, 쿠폰, 합계, 추천 상품은 품목으로 만들지 않는다. 보이지 않는 내용은 지어내지 않는다.
 - 이미지가 여러 장이면 긴 스크린샷 하나를 위에서 아래로 겹치게 자른 조각이다. 겹쳐 보이는 같은 줄은 한 번만 적는다.
 - thumbBox: 그 품목 줄에 있는 제품 사진(썸네일)만 타이트하게 감싸는 박스. [ymin, xmin, ymax, xmax] 순서로, 그 이미지의 높이·너비를 각각 0~1000으로 정규화한 정수. 글자, 가격, 체크박스, 판매자 로고는 넣지 않는다. 사진이 없거나 확실하지 않으면 [].
@@ -1134,7 +1240,7 @@ async function callModel(p, model, key, imgs, signal) {
   const headers = { 'Content-Type': 'application/json', ...(g ? { 'x-goog-api-key': key } : { Authorization: 'Bearer ' + key }) };
   const S = { type: 'STRING' }, I = { type: 'INTEGER' }, N = { type: 'NUMBER' };
   const body = g ? { contents: [{ role: 'user', parts: [{ text: PROMPT }, ...imgs.map(d => ({ inline_data: { mime_type: 'image/jpeg', data: d } }))] }],
-      generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { order: { type: 'OBJECT', properties: { date: S, supplier: S, orderNo: S, trackingNo: S, currency: S } }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: S, option: S, bundleCount: I, unitPerBundle: I, totalOrdered: I, price: N, shippingFee: N, thumbBox: { type: 'ARRAY', items: I }, sourceImageIndex: I }, required: ['thumbBox', 'sourceImageIndex', 'name', 'option', 'bundleCount', 'unitPerBundle', 'totalOrdered', 'shippingFee'] } } }, required: ['items'] } } }
+      generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { order: { type: 'OBJECT', properties: { date: S, supplier: S, orderNo: S, trackingNo: S, currency: S, total: N, unsure: { type: 'ARRAY', items: S } } }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: S, option: S, bundleCount: I, unitPerBundle: I, totalOrdered: I, price: N, shippingFee: N, thumbBox: { type: 'ARRAY', items: I }, sourceImageIndex: I, unsure: { type: 'ARRAY', items: S } }, required: ['thumbBox', 'sourceImageIndex', 'name', 'option', 'bundleCount', 'unitPerBundle', 'totalOrdered', 'shippingFee'] } } }, required: ['items'] } } }
     : { model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [{ type: 'text', text: PROMPT }, ...imgs.map(d => ({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d } }))] }] };
   let r;
   try { r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal }); }
@@ -1151,11 +1257,12 @@ async function callModel(p, model, key, imgs, signal) {
   const text = g ? (j.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('') : j.choices?.[0]?.message?.content || '';
   return parseAi(text);
 }
+const ASKF = ['name', 'option', 'bundleCount', 'unitPerBundle', 'totalOrdered', 'price', 'shippingFee'], doubt = new WeakMap(); // 확인이 필요한 칸. 화면에서만 쓰고 저장하지 않음
 function parseAi(text) {
   let t = text.replace(/```(?:json)?/gi, '').trim(), j;
   try { j = JSON.parse(t); } catch { const m = t.match(/[\[{][\s\S]*[\]}]/); try { j = JSON.parse(m[0]); } catch { throw new ApiErr('AI 응답을 읽지 못했어요. 다시 시도해 주세요.'); } }
   const a = Array.isArray(j) ? j : j.items; if (!Array.isArray(a)) throw new ApiErr('AI 응답을 읽지 못했어요. 다시 시도해 주세요.');
-  const out = a.filter(x => x && str(x.name)).map(x => { const { name, option, bundleCount, unitPerBundle, totalOrdered } = norm({ ...x, totalOrdered: int(x.totalOrdered) || null }); return { name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), shippingFee: dec(x.shippingFee), thumbUrl: '', box: x.thumbBox, at: x.sourceImageIndex, on: true }; });
+  const out = a.filter(x => x && str(x.name)).map(x => { const { name, option, bundleCount, unitPerBundle, totalOrdered } = norm({ ...x, totalOrdered: int(x.totalOrdered) || null }); return { name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), shippingFee: dec(x.shippingFee), ask: new Set([...(Array.isArray(x.unsure) ? x.unsure : []).filter(f => ASKF.includes(f)), ...(dec(x.price) ? [] : ['price'])]), thumbUrl: '', box: x.thumbBox, at: x.sourceImageIndex, on: true }; });
   out.order = j.order && typeof j.order === 'object' ? j.order : {}; return out;
 }
 async function vision(imgs, signal) {
@@ -1197,7 +1304,9 @@ function itemRow(x, { price, cur, change, del, drop }) { // 사진 미리보기�
   const upd = () => { els.totalOrdered.classList.toggle('mis', x.totalOrdered !== x.bundleCount * x.unitPerBundle); if (price) { sum.textContent = money(payOf(x), cur()); brk.hidden = !x.shippingFee; brk.textContent = split(goodsOf(x), x.shippingFee, cur()); } change?.(); };
   const mk = (f, l, n) => {
     const i = els[f] = h('input', { className: 'in' + (n ? ' n' : ''), value: x[f], inputMode: n === 2 ? 'decimal' : n ? 'numeric' : 'text', autocomplete: 'off' });
+    const ask = x.ask || doubt.get(x); i.classList.toggle('ask', !!ask?.has(f));
     i.oninput = () => {
+      ask?.delete(f); i.classList.remove('ask');
       if (n === 2) { i.value = i.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'); x[f] = dec(i.value); }
       else if (n) { i.value = i.value.replace(/\D/g, '').slice(0, 7); x[f] = +i.value || 0; if (f !== 'totalOrdered') { x.totalOrdered = x.bundleCount * x.unitPerBundle; els.totalOrdered.value = x.totalOrdered; } }
       else x[f] = i.value;
@@ -1237,12 +1346,13 @@ $('#pRun').onclick = async () => {
       errs.push(e.message); if (!/사진 형식|읽지 못했/.test(e.message)) break;
     } finally { clearTimeout(t); my.signal.removeEventListener('abort', stop); p.ctl = null; }
   }
+  { const seenK = new Map(); let n = 0; for (const x of pv) { const k = itemKey(x), a = seenK.get(k); if (a && a !== x.pic) { x.ask?.add('name'); n++; } else seenK.set(k, x.pic); } if (n) errs.push(`서로 다른 사진에 똑같은 품목이 ${n}개 있어요. 겹쳐 찍힌 화면이면 체크를 빼 주세요.`); }
   if (ctl === my) ctl = null; showErr([...new Set(errs)].join(' ')); paintPhoto();
 };
 $('#dPhoto').addEventListener('close', () => { ctl?.abort('closed'); ctl = null; });
 function clearPhoto() { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; pics = []; pv = []; zoomed = null; $('#file').value = ''; showErr(''); showUndo(); paintPhoto(); }
 /* 주문 정보(발주처·주문번호 등)는 남아 있는 사진에서 읽은 것만 사용 */
-function pvHead() { const o = {}; for (const p of pics) for (const k in p.head) if (str(p.head[k]) && !o[k]) o[k] = str(p.head[k]); return o; }
+function pvHead() { const o = {}; for (const p of pics) for (const k in p.head) if (k !== 'unsure' && k !== 'total' && str(p.head[k]) && !o[k]) o[k] = str(p.head[k]); return o; }
 /* 사진·품목 삭제. 사진을 지우면 그 사진에서 읽은 품목도 함께 빠지고, 바로 되돌릴 수 있음 */
 function showUndo(msg, fn) { const u = $('#pUndo'); u.hidden = !msg; u.firstElementChild.textContent = msg || ''; u.lastElementChild.onclick = () => { showUndo(); fn(); paintPhoto(); }; }
 function takeOut(list, bad) { const out = []; list.forEach((x, at) => { if (bad(x)) out.push([at, x]); }); return out; }
@@ -1257,8 +1367,8 @@ function dropPics(gone) {
 }
 function dropRow(x) { const R = takeOut(pv, y => y === x); pv = pv.filter(y => y !== x); showUndo(`${x.name || '품목'} 삭제`, () => putBack(pv, R)); paintPhoto(); }
 $('#pClear').onclick = () => dropPics([...pics]);
-$('#pAdd').onclick = () => { const a = pv.filter(x => x.on); const head = pvHead(); $('#dPhoto').close(); clearPhoto();
-  if (cfg.view === 'orders') return editOrder({ ...head, items: a }); addItems(a, `${a.length}개 품목을 추가했어요`); };
+$('#pAdd').onclick = () => { const a = pv.filter(x => x.on); const head = pvHead(), ai = { ask: new Set(pics.flatMap(p => Array.isArray(p.head.unsure) ? p.head.unsure : [])), totals: pics.map(p => dec(p.head.total)).filter(Boolean), head }; $('#dPhoto').close(); clearPhoto();
+  if (cfg.view === 'orders') return editOrder({ ...head, items: a, ai }); addItems(a, `${a.length}개 품목을 추가했어요`); };
 /* ── 끌어다 놓기 ── 받은 파일은 버튼으로 골랐을 때와 같은 함수(addPics, setThumb)로 넘김 */
 const ONLY_IMG = '이미지 파일만 올릴 수 있어요.', hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
 function dropZone(el) {
@@ -1295,7 +1405,7 @@ document.addEventListener('paste', e => {
   if (!open && table && !e.target.closest?.('input,textarea')) { e.preventDefault(); openPaste(text); }
 });
 /* 다른 탭에서 바뀐 내용 반영 */
-addEventListener('storage', e => { if (!sess) return; if (e.key === K_SYNC) S = readS(); if (e.key === K_ITEMS) { items = readItems(); render(); } if (e.key === K_ORD) { orders = readOrders(); renderO(); refresh(); } if (e.key === K_SET) { const { view, scope } = cfg; cfg = { ...cfg, ...load(K_SET, {}), view, scope }; } });
+addEventListener('storage', e => { if (!sess) return; if (e.key === K_SYNC) S = readS(); if (e.key === K_STK) { stock = normStock(load(K_STK, {})); repaintInv(); } if (e.key === K_ITEMS) { items = readItems(); seen = snap(); render(); } if (e.key === K_ORD) { orders = readOrders(); renderO(); refresh(); } if (e.key === K_SET) { const { view, scope } = cfg; cfg = { ...cfg, ...load(K_SET, {}), view, scope }; } });
 new ResizeObserver(() => document.documentElement.style.setProperty('--sh', $('#sticky').offsetHeight + 'px')).observe($('#sticky'));
 
 /* share=true: 폰·태블릿에서는 카톡·에어드롭 공유 시트를 먼저 띄우고, 안 되면 다운로드. 홈 화면 앱(iOS)은 다운로드가 불안정해 항상 공유 시트 */
@@ -1308,9 +1418,11 @@ async function saveFile(f, share) {
 /* ── 주문 내역 ── */
 const ST = ['결제완료','배대지입고','배송중','도착·검수중','검수완료'];
 const AWAY = ST.slice(0, 3);
+function setSt(o, s) { const was = AWAY.includes(o.status); o.status = s; if (AWAY.includes(s)) delete o.arrivedAt; else if (was && !o.arrivedAt) o.arrivedAt = today(); } // 도착으로 바뀌는 날을 도착일로 기록
 function normO(o = {}) {
   const d = str(o.date).replace(/[./년월]/g, '-').match(/(\d{4})-\s*(\d{1,2})-\s*(\d{1,2})/);
-  return { id: str(o.id) || uid(), date: d ? `${d[1]}-${p2(d[2])}-${p2(d[3])}` : '', supplier: str(o.supplier), orderNo: str(o.orderNo), trackingNo: str(o.trackingNo),
+  const ar = /^\d{4}-\d\d-\d\d$/.test(o.arrivedAt) ? { arrivedAt: o.arrivedAt } : {}, ex = dec(o.extraCost), fx = dec(o.fxRate); // 선택 필드: 도착일, 부대비용(원), 환율. 없으면 필드 자체를 만들지 않음
+  return { ...ar, ...(ex ? { extraCost: ex } : {}), ...(fx ? { fxRate: fx } : {}), id: str(o.id) || uid(), date: d ? `${d[1]}-${p2(d[2])}-${p2(d[3])}` : '', supplier: str(o.supplier), orderNo: str(o.orderNo), trackingNo: str(o.trackingNo),
     currency: /KRW|원|₩/i.test(o.currency) ? 'KRW' : 'CNY', status: ST.includes(o.status) ? o.status : ST[0],
     items: (Array.isArray(o.items) ? o.items : []).map(x => { const { id, name, option, bundleCount, unitPerBundle, totalOrdered, thumbUrl, thumbPath } = norm(x); return { id, name, option, bundleCount, unitPerBundle, totalOrdered, price: dec(x.price), shippingFee: dec(x.shippingFee), thumbUrl, thumbPath }; }) };
 }
@@ -1352,15 +1464,16 @@ function card(o) {
     h('span', { className: 'meta num', style: 'grid-column:1/-1' }, [o.date, o.orderNo && `주문 ${o.orderNo}`, o.trackingNo && `송장 ${o.trackingNo}`].filter(Boolean).join(' · ')));
   head.setAttribute('aria-expanded', open);
   const sel = h('select', { className: 'in', ariaLabel: '배송 상태' }, ...ST.map(s => h('option', { value: s, selected: s === o.status }, s)));
-  sel.onchange = () => { o.status = sel.value; saveO(); renderO(); };
+  sel.onchange = () => { setSt(o, sel.value); saveO(); renderO(); };
   const act = h('div', { className: 'oa' }, sel, h('span', { className: 'prog num' }, L.length ? `검수 ${cnt}/${L.length}` + (iss ? ` · 이슈 ${iss}` : '') + (L.some(pending) ? ` · 미해결 ${L.filter(pending).length}` : '') : ''),
     h('button', { className: 'btn ' + (o.status === ST[4] ? '' : 'dark'), onclick: () => startInsp(o) }, o.status === ST[4] && L.length ? '검수 결과 보기' : '입고 검수하기'),
     h('button', { className: 'btn', onclick: async () => { const m = SAVED[await exportData('single', o)]; if (m) toast(m); } }, '이 주문 공유(.json)'));
   const el = h('article', { className: 'order' }, head, act); el.dataset.oid = o.id;
   if (open) el.append(h('div', { className: 'od' }, ...o.items.map(x => h('div', { className: 'oi t num' }, thumbBtn(x, saveThumb), h('span', {}, x.name || '(품명 없음)'), h('b', { className: 'rt' }, money(payOf(x), o.currency)),
-    h('span', { className: 'sub' }, x.option || '옵션 없음'), h('span', { className: 'sub rt' }, `${money(x.price, o.currency)} × ${fmt(x.bundleCount)}묶음 · 묶음당 ${fmt(x.unitPerBundle)} · 총 ${fmt(x.totalOrdered)}개` + (x.shippingFee ? ` · 배송비 ${money(x.shippingFee, o.currency)}` : '')), issueLine(L.find(i => i.src === x.id)))),
+    h('span', { className: 'sub' }, x.option || '옵션 없음'), h('span', { className: 'sub rt' }, `${money(x.price, o.currency)} × ${fmt(x.bundleCount)}묶음 · 묶음당 ${fmt(x.unitPerBundle)} · 총 ${fmt(x.totalOrdered)}개` + (x.shippingFee ? ` · 배송비 ${money(x.shippingFee, o.currency)}` : '')), issueLine(L.find(i => i.src === x.id)), o.extraCost ? h('div', { className: 'isl sub' }, `개당 실제 원가 ${(u => u === null ? '-' : won(u))(costOf(o, x).unit)}`) : null)),
     ...L.filter(i => !o.items.some(x => x.id === i.src)).map(i => issueLine(i, i.name)).filter(Boolean),
     h('p', { className: 'paysum num', style: 'padding:10px 0 0;border:0' }, split(goods(o), shipping(o), o.currency) + ' = ', h('b', {}, '총 ' + money(amount(o), o.currency))),
+    o.extraCost ? h('p', { className: 'sub num', style: 'text-align:right;font-size:14px' }, `부대비용 ${won(o.extraCost)}` + (o.currency === 'CNY' && !rateOf(o) ? ' · 환율을 입력하면 원가가 계산돼요' : '') + (c => c.length && c.every(x => x.sum !== null) && c.some(x => x.ok) ? ` · 주문 평균 개당 원가 ${won(c.reduce((a, x) => a + x.sum, 0) / c.reduce((a, x) => a + x.ok, 0))}` : '')(o.items.map(x => costOf(o, x)))) : null,
     h('div', { className: 'flex flex-wrap gap-2 mt-3' }, h('button', { className: 'btn', onclick: () => editOrder(o) }, '주문 수정'), h('button', { className: 'btn', style: 'color:var(--bad)', onclick: () => delOrder(o) }, '주문 삭제'))));
   return el;
 }
@@ -1379,20 +1492,27 @@ function editOrder(o) {
   ed = normO(o.id ? structuredClone(o) : { date: today(), ...o }); if (!ed.items.length) ed.items = normO({ items: [{}] }).items;
   if (!ed.date && !o.id) ed.date = today();
   $('#hOrder').textContent = byOrder(ed.id) ? '주문 수정' : '주문 등록'; $('#oErr').hidden = true;
-  $('#fDate').value = ed.date; $('#fSup').value = ed.supplier; $('#fNo').value = ed.orderNo; $('#fTrk').value = ed.trackingNo; $('#fCur').value = ed.currency; $('#fSt').value = ed.status;
+  $('#fDate').value = ed.date; $('#fSup').value = ed.supplier; $('#fNo').value = ed.orderNo; $('#fTrk').value = ed.trackingNo; $('#fCur').value = ed.currency; $('#fSt').value = ed.status; $('#fArr').value = ed.arrivedAt || ''; $('#fExtra').value = ed.extraCost || ''; $('#fFx').value = ed.fxRate || ''; $('#fFxL').hidden = ed.currency === 'KRW';
+  $('#oSave').textContent = byOrder(ed.id) ? '주문 저장' : '주문 등록'; askOrder(o);
   $('#sups').replaceChildren(...[...new Set(['1688', '타오바오', ...orders.map(x => x.supplier).filter(Boolean)])].map(v => h('option', { value: v })));
   paintEd(); if (!$('#dOrder').open) $('#dOrder').showModal(); $('#dOrder .db').scrollTop = 0;
+}
+function askOrder(o) { // 사진에서 읽은 주문: 비었거나 확실하지 않은 칸만 노랗게 표시하고, 사진 속 총액과 계산이 다르면 알려 줌
+  const ai = o.ai, A = $('#oAsk'); (o.items || []).forEach((x, n) => { if (x.ask?.size && ed.items[n]) doubt.set(ed.items[n], new Set(x.ask)); });
+  for (const [q, k, need] of [['#fDate', 'date', 1], ['#fSup', 'supplier', 1], ['#fNo', 'orderNo'], ['#fTrk', 'trackingNo'], ['#fCur', 'currency', 1]]) { const e = $(q), on = !!ai && ((need && !str(ai.head[k])) || ai.ask.has(k)); e.classList.toggle('ask', on); e.addEventListener('input', () => e.classList.remove('ask'), { once: true }); }
+  const n = ai ? $('#dOrder').querySelectorAll('.hf .ask').length + ed.items.reduce((a, x) => a + (doubt.get(x)?.size || 0), 0) : 0, sum = amount(ed), T = ai?.totals || [], near = t => Math.abs(t - sum) <= Math.max(1, sum * .005), off = T.length && !T.some(near) && !near(T.reduce((a, x) => a + x, 0));
+  A.hidden = !n && !off; A.textContent = [n && `노란 칸 ${n}곳은 사진에서 확실히 읽지 못했어요. 확인해 주세요.`, off && `사진 속 총액은 ${T.map(t => money(t, ed.currency)).join(' + ')}인데 아래 합계는 ${money(sum, ed.currency)}이에요. 할인·배송비나 빠진 품목이 있는지 봐 주세요.`].filter(Boolean).join(' ');
 }
 const edSum = () => paySum($('#oSum'), ed.items, ed.currency);
 function paintEd() { $('#oiList').replaceChildren(...ed.items.map(x => itemRow(x, { price: true, cur: () => ed.currency, change: edSum, del: () => { ed.items = ed.items.filter(y => y !== x); paintEd(); } }))); edSum(); }
 $('#oiAdd').onclick = () => { ed.items.push(normO({ items: [{}] }).items[0]); paintEd(); $('#oiList').lastElementChild.querySelector('.w input').focus(); };
-$('#fCur').onchange = e => { ed.currency = e.target.value; paintEd(); };
+$('#fCur').onchange = e => { ed.currency = e.target.value; $('#fFxL').hidden = ed.currency === 'KRW'; paintEd(); };
 $('#oNew').onclick = $('#oNew2').onclick = () => editOrder({});
 $('#oSave').onclick = () => {
   ed.items = ed.items.filter(x => x.name.trim() || x.option.trim() || x.price || x.shippingFee);
   if (!ed.items.length) { ed.items = normO({ items: [{}] }).items; paintEd(); $('#oErr').textContent = '품목을 하나 이상 입력해 주세요.'; $('#oErr').hidden = false; return; }
-  Object.assign(ed, { date: $('#fDate').value, supplier: $('#fSup').value.trim(), orderNo: $('#fNo').value.trim(), trackingNo: $('#fTrk').value.trim(), currency: $('#fCur').value, status: $('#fSt').value });
-  const old = byOrder(ed.id);
+  Object.assign(ed, { date: $('#fDate').value, supplier: $('#fSup').value.trim(), orderNo: $('#fNo').value.trim(), trackingNo: $('#fTrk').value.trim(), currency: $('#fCur').value }); const old = byOrder(ed.id), arr = $('#fArr').value, ex = dec($('#fExtra').value), fx = $('#fCur').value === 'KRW' ? 0 : dec($('#fFx').value);
+  if (arr) ed.arrivedAt = arr; else delete ed.arrivedAt; if (old) { ed.status = old.status; setSt(ed, $('#fSt').value); } else ed.status = $('#fSt').value; if (ex) ed.extraCost = ex; else delete ed.extraCost; if (fx) ed.fxRate = fx; else delete ed.fxRate;
   if (old) { orders[orders.indexOf(old)] = ed; if (linked(ed.id).length) pushEdit(old, ed); } else orders.push(ed);
   openO.add(ed.id); saveO(); oTab = 'all'; $('#oq').value = ''; $('#dOrder').close(); renderO(); summary();
   document.querySelector(`[data-oid="${CSS.escape(ed.id)}"]`)?.scrollIntoView({ block: 'center' }); toast(old ? '주문을 수정했어요' : '주문을 저장했어요');
@@ -1412,14 +1532,14 @@ function pushEdit(a, b) { // 이미 검수 중인 주문을 고치면, 바뀐 �
 function startInsp(o) {
   if (!linked(o.id).length) {
     if (!o.items.length) return toast('이 주문에는 품목이 없어요. 먼저 품목을 추가해 주세요.');
-    items.push(...o.items.map(x => toInsp(o, x))); save(); if (o.status !== ST[3]) { o.status = ST[3]; saveO(); }
+    items.push(...o.items.map(x => toInsp(o, x))); save(); if (o.status !== ST[3]) { setSt(o, ST[3]); saveO(); }
   }
   cfg.scope = o.id; resetF(); setView('insp'); render();
 }
 let doneT;
 function syncOrder(id) { // 모든 품목의 정상 수량이 입력되면 검수완료, 다시 비면 검수중으로
   const o = id && byOrder(id); if (!o) return; const L = linked(id), full = () => { const l = linked(id); return l.length > 0 && l.every(i => i.ok !== null); };
-  const was = o.status; if (full()) o.status = ST[4]; else if (was === ST[4] && L.length) o.status = ST[3];
+  const was = o.status; if (full()) setSt(o, ST[4]); else if (was === ST[4] && L.length) o.status = ST[3];
   if (o.status !== was) saveO(); renderO();
   if (was !== ST[4] && o.status === ST[4]) { clearTimeout(doneT); doneT = setTimeout(() => { if (full()) { const n = linked(id).filter(i => stat(i) === 'issue').length; toast('모든 품목을 셌어요. 주문을 검수완료로 바꿨어요' + (n ? ` (이슈 ${n}건)` : '')); } }, 900); }
 }
@@ -1508,6 +1628,276 @@ function demoOrders() {
   hold(list.map(o => o.id)); orders.push(...list); saveO(); renderO(); scrollTo(0, 0); const ids = list.map(o => o.id);
   toast('데모 주문을 추가했어요', () => { orders = orders.filter(o => !ids.includes(o.id)); items = items.filter(i => !ids.includes(i.orderId)); save(); saveO(); render(); renderO(); });
 }
+/* ════ 재고 (현재고 = 검수 정상 수량 합계 + 조정) ════
+   입고 수량은 저장하지 않고 검수 기록에서 매번 계산함. 저장하는 것은 품목별 선택값(조정·안전재고·위치·태그·판매가)과 변경 이력뿐이고,
+   같은 lotlog_orders 표에 id가 'stock'인 행 하나로 들어가 주문과 똑같이 동기화됨 */
+const DAY = 864e5, OPS = { in: '검수입고', csv: 'CSV출고', adj: '수동조정', cnt: '실사보정', mv: '품명변경', undo: '되돌림' }, TAG0 = ['비즈', '키링', '레진', '포장재'], NOTAG = '미분류';
+const nk = s => str(s).normalize('NFKC').replace(/\s+/g, ' ').toLowerCase();
+function hash(s) { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).toUpperCase().padStart(11, '0'); }
+const codeOf = x => nk(x.name) ? hash(nk(x.name) + '\n' + nk(x.option)) : ''; // 품명·옵션으로 정해지는 고유 코드. QR 라벨에도 이 값을 씀
+const okCode = c => /^[0-9A-Z]{11}$/.test(c), sint = v => Number.isFinite(+v) ? Math.round(+v) : 0;
+function normStock(d) {
+  const out = { kind: 'stock', list: {}, log: {}, csv: {}, map: {} }; if (!plain(d)) return out;
+  for (const [c, e] of Object.entries(plain(d.list) ? d.list : {})) if (okCode(c) && plain(e)) {
+    const r = out.list[c] = { name: str(e.name), option: str(e.option), adj: sint(e.adj) };
+    if (e.min != null && int(e.min) !== null) r.min = int(e.min); for (const k of ['loc', 'tag']) if (str(e[k])) r[k] = str(e[k]).slice(0, 30);
+    if (dec(e.sp)) r.sp = dec(e.sp); if (e.fee != null) r.fee = dec(e.fee);
+    if (plain(e.out)) { const o = Object.fromEntries(Object.entries(e.out).filter(([k, n]) => /^\d{4}-\d\d-\d\d$/.test(k) && sint(n) > 0).map(([k, n]) => [k, sint(n)])); if (Object.keys(o).length) r.out = o; }
+  }
+  const L = Object.entries(plain(d.log) ? d.log : {}).filter(([k, e]) => /^\w+$/.test(k) && plain(e) && OPS[e.k] && sint(e.q)).map(([k, e]) => [k, { t: sint(e.t), w: str(e.w).slice(0, 20), c: okCode(e.c) ? e.c : '', n: str(e.n), k: e.k, q: sint(e.q), m: str(e.m).slice(0, 100), ...(e.s ? { s: str(e.s) } : {}) }]).sort((a, b) => b[1].t - a[1].t || (a[0] < b[0] ? 1 : -1));
+  const edge = (L[0]?.[1].t || 0) - 2 * DAY; out.log = Object.fromEntries(L.filter(([, e], n) => n < 200 || (n < 1500 && e.t > edge))); // 최근 200건. 막 반영한 대량 출고는 다른 기기와 합칠 때 필요해 이틀은 유지
+  out.csv = Object.fromEntries(Object.entries(plain(d.csv) ? d.csv : {}).filter(([k, e]) => okCode(k) && plain(e)).map(([k, e]) => [k, { t: sint(e.t), w: str(e.w), f: str(e.f).slice(0, 60), n: sint(e.n) }]).sort((a, b) => b[1].t - a[1].t).slice(0, 60));
+  out.map = Object.fromEntries(Object.entries(plain(d.map) ? d.map : {}).filter(([k, v]) => okCode(k) && okCode(v)).slice(-1000)); if (dec(d.fx)) out.fx = dec(d.fx); return out;
+}
+let stock = normStock(load(K_STK, {})), seen = null, logT;
+const stockUsed = (s = stock) => !!(s.fx || [s.list, s.log, s.csv, s.map].some(o => Object.keys(o).length)), saveStk = () => put(K_STK, stock);
+const entry = x => { const c = okCode(x.code) ? x.code : codeOf(x); return stock.list[c] ||= { name: str(x.name), option: str(x.option), adj: 0 }; };
+function applyOp(e, op, s = 1) { // 이력 1건을 조정 수량과 일별 출고량에 반영
+  if (!e || op.k === 'in') return; e.adj += op.q * s; const n = (op.k === 'csv' || op.k === 'adj') && op.q < 0 ? -op.q : op.k === 'undo' ? -op.q : 0; if (!n) return;
+  const d = today(new Date(op.t)), o = { ...e.out }, old = today(new Date(Date.now() - 31 * DAY)); o[d] = Math.max(0, (o[d] || 0) + n * s); for (const k in o) if (!o[k] || k < old) delete o[k]; if (Object.keys(o).length) e.out = o; else delete e.out;
+}
+const whoAmI = () => str(sess?.user?.email).split('@')[0].slice(0, 20) || '이 기기';
+function addOp(x, k, q, m = '', s) { if (!q) return; const op = { t: Date.now(), w: whoAmI(), c: x.code ?? codeOf(x), n: str(x.name) + (str(x.option) ? ` (${str(x.option)})` : ''), k, q, m, ...(s ? { s } : {}) }, id = uid(); stock.log[id] = op; if (k !== 'in') applyOp(entry(x), op); return id; }
+/* 두 기기가 동시에 조정해도 수량이 사라지거나 두 번 빠지지 않게, 숫자끼리 비교하지 않고 서버 값에 '나만 가진 이력'을 더함 */
+function mergeStock(b, l, r) {
+  if (eq(l, r)) return l; const m = structuredClone(merge(b, l, r)); // 원본(b·l·r)을 함께 고치지 않도록 복사
+  for (const c in m.list) { const R = r.list[c]; m.list[c].adj = R ? R.adj : 0; if (R?.out) m.list[c].out = { ...R.out }; else delete m.list[c].out; }
+  for (const id in l.log) if (!r.log[id] && !b.log[id]) applyOp(m.list[l.log[id].c], l.log[id]); return normStock(m);
+}
+/* 검수 정상 수량이 바뀌면 이력을 남김. 숫자를 치는 도중의 값은 남기지 않도록 잠시 기다렸다가 비교 */
+const snap = () => new Map(items.filter(i => codeOf(i) && !S.held[isFree(i) ? 'item:' + i.id : i.orderId]).map(i => [i.id, { code: codeOf(i), name: i.name, option: i.option, ok: i.ok || 0, m: i.orderId && byOrder(i.orderId) ? oName(byOrder(i.orderId)) : '직접 추가' }]));
+function logSoon() { if (!sess) return; clearTimeout(logT); logT = setTimeout(() => document.activeElement?.matches?.('#rows [data-f=name],#rows [data-f=option]') ? logSoon() : flushLog(), 2500); }
+function flushLog() {
+  clearTimeout(logT); if (!sess || !seen) return; const now = snap(), D = [], mv = new Map();
+  for (const [id, x] of now) { const y = seen.get(id), q = x.ok - (y?.ok || 0); if (q) D.push([x, q, x.m, id]); if (y && y.code !== x.code) mv.set(y.code, x); }
+  for (const [id, y] of seen) if (!now.has(id) && y.ok) D.push([y, -y.ok, '기록 삭제 · ' + y.m, id]);
+  seen = now; let ch = D.length > 0;
+  for (const [c, x] of mv) { const e = stock.list[c]; if (!e || [...now.values()].some(y => y.code === c)) continue; const n = entry(x); for (const k of ['min', 'loc', 'tag', 'sp', 'fee']) if (e[k] != null) { n[k] ??= e[k]; delete e[k]; } if (e.adj) { const q = e.adj; addOp({ code: c, name: e.name, option: e.option }, 'mv', -q, '품명 변경'); addOp(x, 'mv', q, `${e.name}에서 옮김`); } ch = true; } // 품명을 고치면 조정·안전재고도 따라감
+  if (D.length > 40) stock.log[uid()] = { t: Date.now(), w: whoAmI(), c: '', n: `여러 품목 ${D.length}개`, k: 'in', q: D.reduce((a, x) => a + x[1], 0) || 1, m: '한꺼번에 변경' };
+  else for (const [x, q, m, s] of D) { const old = Object.entries(stock.log).find(([, e]) => e.k === 'in' && e.s === s && e.c === x.code && e.w === whoAmI() && Date.now() - e.t < 6e5); if (!old) addOp(x, 'in', q, m, s); else if (old[1].q + q) Object.assign(old[1], { q: old[1].q + q, t: Date.now() }); else delete stock.log[old[0]]; } // 10분 안에 같은 칸을 고치면 한 줄로 모음
+  if (ch) { stock = normStock(stock); saveStk(); if ($('#dStock').open) paintStock(); }
+}
+addEventListener('pagehide', flushLog);
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (d.contains($('#toast'))) toastHome(); }));
+
+/* 집계 */
+const vKey = o => o.supplier.trim() || '발주처 미입력';
+function vendors() {
+  const M = new Map();
+  for (const o of orders) { const k = nk(vKey(o)), v = M.get(k) || M.set(k, { name: vKey(o), list: [], ord: 0, bad: 0, days: [], pend: 0 }).get(k), L = linked(o.id); v.list.push(o); v.ord += pieces(o); v.bad += L.reduce((a, i) => a + i.bad, 0); v.pend += L.filter(pending).length; if (o.date && o.arrivedAt && o.arrivedAt >= o.date) v.days.push(Math.round((Date.parse(o.arrivedAt) - Date.parse(o.date)) / DAY)); }
+  return [...M.values()].map(v => ({ ...v, rate: v.ord ? v.bad / v.ord * 100 : null, lead: v.days.length ? v.days.reduce((a, x) => a + x, 0) / v.days.length : null })).sort((a, b) => b.list.length - a.list.length);
+}
+function inventory() { // 품명+옵션이 같은 품목끼리 묶음
+  const M = new Map(), at = x => { const c = codeOf(x); if (!c) return null; let g = M.get(c); if (!g) M.set(c, g = { code: c, name: x.name.trim(), option: x.option.trim(), ok: 0, cnt: 0, on: 0, tr: 0, pic: null, insp: [], ords: [] }); return g; };
+  const byDate = [...orders].sort((a, b) => b.date.localeCompare(a.date)), bySrc = new Map(items.filter(i => i.orderId).map(i => [i.orderId + '\n' + i.src, i])), V = new Map(vendors().map(v => [nk(v.name), v]));
+  for (const i of items) { const g = at(i); if (!g) continue; g.insp.push(i); if (i.ok !== null) { g.ok += i.ok; g.cnt++; } if (!g.pic && hasTh(owner(i))) g.pic = owner(i); }
+  for (const o of byDate) for (const x of o.items) { const g = at(x); if (!g) continue; g.ords.push([o, x]); if (!g.pic && hasTh(x)) g.pic = x; const i = bySrc.get(o.id + '\n' + x.id); if (o.status === ST[4] || (i && i.ok !== null)) continue; if (o.status === ST[0] || o.status === ST[1]) g.on += x.totalOrdered; else g.tr += x.totalOrdered; }
+  for (const [c, e] of Object.entries(stock.list)) if (!M.has(c) && e.adj) M.set(c, { code: c, name: e.name, option: e.option, ok: 0, cnt: 0, on: 0, tr: 0, pic: null, insp: [], ords: [] });
+  const outs = Object.values(stock.list).flatMap(e => Object.keys(e.out || {})), from = today(new Date(Date.now() - 29 * DAY)), first = outs.filter(d => d >= from).sort()[0], span = first ? Math.min(30, Math.round((Date.parse(today()) - Date.parse(outs.some(d => d < from) ? from : first)) / DAY) + 1) : 0;
+  for (const g of M.values()) {
+    const e = g.e = stock.list[g.code] || { adj: 0 }; g.adj = e.adj; g.now = g.ok + e.adj; g.min = e.min ?? null; g.tag = e.tag || ''; g.exp = g.now + g.on + g.tr; g.low = g.min !== null && g.now <= g.min; g.soon = g.low && g.exp >= g.min && g.exp > g.now;
+    const n = Object.entries(e.out || {}).reduce((a, [d, q]) => a + (d >= from ? q : 0), 0), v = g.ords[0] && V.get(nk(vKey(g.ords[0][0]))); g.lead = v?.lead ?? null;
+    if (n) { g.avg = n / span; g.span = span; g.rec = Math.ceil(g.avg * (g.lead ?? 7) * (cfg.buf ? 1.2 : 1) - 1e-9); g.need = Math.max(0, g.rec - g.exp); g.why = `최근 ${span}일 하루 평균 ${fmt(Math.round(g.avg * 10) / 10)}개 출고 × 배송 ${g.lead === null ? '7일(기본값)' : fmt(Math.round(g.lead * 10) / 10) + '일'}${cfg.buf ? ' × 여유 1.2배' : ''}`; }
+  }
+  return M;
+}
+const inStock = g => g.cnt > 0 || g.adj !== 0 || g.min !== null || g.on + g.tr > 0, sgn = n => n > 0 ? '+' + fmt(n) : fmt(n), gName = g => g.name + (g.option ? ` (${g.option})` : '');
+const nm = g => h('div', { className: 'gn' }, h('b', {}, g.name), g.option ? h('small', { className: 'sub' }, g.option) : null);
+
+/* 재고 현황 */
+let sTag = '', counting = null;
+const comingEl = g => [g.on && h('span', { className: 'mini' }, `발주 +${fmt(g.on)}`), g.tr && h('span', { className: 'mini tr' }, `배송 +${fmt(g.tr)}`)].filter(Boolean);
+const lowEl = g => !g.low ? [] : g.soon ? [h('span', { className: 'mini soft' }, '재발주'), h('small', { className: 'sub' }, '입고예정 포함 시 충족')] : [h('span', { className: 'mini low' }, '재발주')];
+const needEl = g => g.low && g.need ? h('small', { className: 'sub', title: g.why }, `추천 ${fmt(g.need)}개`) : null;
+const act = (t, f) => h('button', { className: 'isb', onclick: f }, t);
+const actions = g => [act('조정', () => openAdj(g.code)), act('라벨', () => openLabel(g.code)), act('원가/마진', () => openCost(g.code)), act('이력', () => openHist(g.code))];
+function countCell(g) {
+  const d = h('b', { className: 'num' }), paint = () => { const v = counting.get(g.code), n = v === undefined ? null : v - g.now; d.textContent = n === null ? '' : n ? `차이 ${sgn(n)}` : '일치'; d.style.color = n ? 'var(--bad)' : 'var(--ok)'; paintCount(); };
+  const i = h('input', { className: 'in n', inputMode: 'numeric', placeholder: '실제 수량', ariaLabel: `${gName(g)} 실제 수량`, value: counting.get(g.code) ?? '', autocomplete: 'off' });
+  i.oninput = () => { i.value = i.value.replace(/\D/g, '').slice(0, 7); if (i.value === '') counting.delete(g.code); else counting.set(g.code, +i.value); paint(); }; const el = h('div', { className: 'cntc' }, i, d); setTimeout(paint); return el;
+}
+function paintCount(M = inventory()) { if (!counting) return; const n = [...counting].filter(([c, v]) => M.has(c) && v !== M.get(c).now).length; $('#stApply').disabled = !n; $('#stApply').textContent = `실사 차이 반영${n ? ` (${n})` : ''}`; }
+function paintStock() {
+  const M = inventory(), all = [...M.values()].filter(inStock).sort((a, b) => (b.low && !b.soon) - (a.low && !a.soon) || a.name.localeCompare(b.name, 'ko') || a.option.localeCompare(b.option, 'ko')), tags = [...new Set(all.map(g => g.tag).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+  if (sTag && !(sTag === NOTAG ? all.some(g => !g.tag) : tags.includes(sTag))) sTag = '';
+  $('#stTags').hidden = !tags.length; $('#stTags').replaceChildren(...['', ...tags, ...(all.some(g => !g.tag) ? [NOTAG] : [])].map(t => { const b = h('button', { className: 'chip', onclick: () => { sTag = t; paintStock(); } }, t || '전체'); b.setAttribute('aria-pressed', sTag === t); return b; }));
+  const q = nk($('#stQ').value).split(' ').filter(Boolean), list = all.filter(g => (!sTag || (sTag === NOTAG ? !g.tag : g.tag === sTag)) && q.every(w => nk(g.name + ' ' + g.option + ' ' + (g.e.loc || '')).includes(w))), gal = cfg.stGal && !counting;
+  document.querySelectorAll('#stView button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'gal') === !!gal)); $('#stView').hidden = !!counting; $('#stBuf').checked = !!cfg.buf; $('#stTools').hidden = $('#stBufL').hidden = !!counting; $('#stFoot').hidden = !counting;
+  const L = $('#stList'); L.className = gal ? 'gal' : 'stl num' + (counting ? ' cnting' : '');
+  if (!list.length) return L.replaceChildren(h('p', { className: 'sub', style: 'padding:24px 0;text-align:center;grid-column:1/-1' }, all.length ? '조건에 맞는 품목이 없어요.' : '검수에서 정상 수량을 입력하면 여기에 재고가 쌓여요.'));
+  if (gal) L.replaceChildren(...list.map(g => h('button', { className: 'gc', onclick: () => openItem(g.code) }, h('span', { className: 'gp' }, g.pic ? thImg(g.pic, '', { loading: 'lazy' }) : h('span', { className: 'sub' }, '사진 없음'), g.low ? h('span', { className: 'mini ' + (g.soon ? 'soft' : 'low') }, '재발주') : null), h('span', { className: 'gt' }, gName(g)), h('span', { className: 'gb num' }, h('b', { style: g.now < 0 ? 'color:var(--bad)' : '' }, fmt(g.now)), ...comingEl(g)))));
+  else {
+    const cell = (l, ...k) => h('div', {}, h('span', { className: 'lab' }, l), ...k);
+    L.replaceChildren(h('div', { className: 'sr1 hd', ariaHidden: 'true' }, ...['품목명', '정상입고', '출고·조정', '현재고', '안전재고', counting ? '실제 수량' : ''].map(t => h('span', {}, t))), ...list.map(g => h('div', { className: 'sr1' }, h('button', { className: 'gl', onclick: () => openItem(g.code) }, nm(g)), cell('정상입고', fmt(g.ok)), cell('출고·조정', g.adj ? sgn(g.adj) : '0'),
+      cell('현재고', h('b', { style: g.now < 0 ? 'color:var(--bad)' : '' }, fmt(g.now)), ...comingEl(g)), cell('안전재고', g.min === null ? '–' : fmt(g.min), g.rec && g.rec !== g.min ? h('small', { className: 'sub rc', title: g.why }, `추천 ${fmt(g.rec)}`) : null),
+      counting ? countCell(g) : h('div', { className: 'sa' }, ...lowEl(g), needEl(g), ...actions(g)))));
+  }
+  paintCount(M);
+}
+const openStock = () => { flushLog(); counting = null; $('#stQ').value = ''; sTag = ''; paintStock(); $('#dStock').showModal(); signThumbs().then(fillThumbs); };
+$('#bStock').onclick = openStock; $('#stQ').oninput = paintStock; $('#stView').onclick = e => { if (e.target.dataset.v) { cfg.stGal = e.target.dataset.v === 'gal'; saveCfg(); paintStock(); } };
+$('#stBuf').onchange = e => { cfg.buf = e.target.checked; saveCfg(); paintStock(); };
+$('#stHist').onclick = () => openHist(''); $('#stCount').onclick = () => { counting = new Map(); paintStock(); };
+$('#stStop').onclick = () => { if (counting.size && !confirm('입력한 실제 수량을 버리고 나갈까요?')) return; counting = null; paintStock(); };
+$('#dStock').addEventListener('cancel', e => { if (counting?.size) { e.preventDefault(); $('#stStop').click(); } });
+$('#stApply').onclick = () => {
+  flushLog(); const M = inventory(), D = [...counting].map(([c, v]) => [M.get(c), v]).filter(([g, v]) => g && v !== g.now); if (!D.length) return;
+  if (!confirm(`차이가 있는 ${D.length}개 품목의 재고를 실제 수량으로 맞출까요?\n\n${D.slice(0, 10).map(([g, v]) => `· ${gName(g)}: ${fmt(g.now)} → ${fmt(v)} (${sgn(v - g.now)})`).join('\n')}${D.length > 10 ? `\n· 외 ${D.length - 10}개` : ''}`)) return;
+  D.forEach(([g, v]) => addOp(g, 'cnt', v - g.now, '실사 체크 보정')); saveStk(); counting = null; paintStock(); toast(`${D.length}개 품목의 재고를 맞췄어요`);
+};
+$('#stRec').onclick = () => {
+  const L = [...inventory().values()].filter(g => inStock(g) && g.rec && g.rec !== g.min); if (!L.length) return say($('#stMsg'), '적용할 추천값이 없어요. 출고 기록이 쌓이면 계산돼요.');
+  if (!confirm(`${L.length}개 품목의 안전재고를 추천값으로 바꿀까요?\n직접 입력해 둔 값도 덮어써요.\n\n${L.slice(0, 10).map(g => `· ${gName(g)}: ${g.min === null ? '없음' : fmt(g.min)} → ${fmt(g.rec)}`).join('\n')}${L.length > 10 ? `\n· 외 ${L.length - 10}개` : ''}`)) return;
+  L.forEach(g => { entry(g).min = g.rec; }); saveStk(); paintStock(); say($('#stMsg'), `${L.length}개 품목의 안전재고를 바꿨어요.`);
+};
+let sayT; const say = (el, t) => { el.textContent = t; clearTimeout(sayT); sayT = setTimeout(() => { el.textContent = ''; }, 5000); };
+
+/* 조정 · 안전재고 · 위치 · 태그 */
+let adC = '', adS = -1; const got1 = c => { const g = inventory().get(c); if (!g) toast('이 품목은 목록에 없어요'); return g; };
+const paintAdj = () => { document.querySelectorAll('#adDir button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === adS)); const n = int($('#adQ').value) || 0, g = inventory().get(adC); $('#adNow').textContent = g ? `현재고 ${fmt(g.now)}` + (n ? ` → ${fmt(g.now + n * adS)}` : '') : ''; };
+function openAdj(c) { const g = got1(c); if (!g) return; adC = c; adS = -1; $('#adName').textContent = gName(g); $('#adQ').value = $('#adMemo').value = ''; $('#adMin').value = g.min ?? ''; $('#adLoc').value = g.e.loc || ''; $('#adTag').value = g.tag; $('#tagList').replaceChildren(...[...new Set([...TAG0, ...Object.values(stock.list).map(e => e.tag).filter(Boolean)])].map(t => h('option', { value: t }))); paintAdj(); $('#dAdj').showModal(); }
+$('#adDir').onclick = e => { if (e.target.dataset.v) { adS = +e.target.dataset.v; paintAdj(); } }; for (const q of ['#adQ', '#adMin']) $(q).addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 7); paintAdj(); });
+$('#adSave').onclick = () => {
+  flushLog(); const g = got1(adC); if (!g) return $('#dAdj').close(); const n = int($('#adQ').value) || 0, e = entry(g), put1 = (k, v) => { if (v === '' || v == null) delete e[k]; else e[k] = v; };
+  put1('min', int($('#adMin').value)); put1('loc', $('#adLoc').value.trim()); const t = $('#adTag').value.trim(); put1('tag', t === NOTAG ? '' : t); addOp(g, 'adj', n * adS, $('#adMemo').value.trim()); saveStk(); $('#dAdj').close(); repaintInv(); toast('저장했어요');
+};
+function repaintInv() { if ($('#dStock').open && !(counting && $('#stList').contains(document.activeElement))) paintStock(); if ($('#dItem').open) paintItem(); if ($('#dVend').open) paintVend(); }
+
+/* 이력 */
+function openHist(c) {
+  flushLog(); const L = Object.values(stock.log).filter(e => !c || e.c === c).sort((a, b) => b.t - a.t); $('#hiName').textContent = c ? gName(inventory().get(c) || stock.list[c] || { name: '' }) : `전체 품목 · 최근 ${fmt(L.length)}건`;
+  $('#hiList').replaceChildren(...(L.length ? L.slice(0, 300).map(e => { const d = new Date(e.t); return h('div', { className: 'hi num' }, h('span', { className: 'sub' }, `${d.getMonth() + 1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}`), h('div', {}, h('b', {}, OPS[e.k]), ` ${e.w}`, c ? null : h('div', {}, e.n), e.m ? h('div', { className: 'sub' }, e.m) : null), h('b', { style: `color:var(--${e.q < 0 ? 'bad' : 'ok'})` }, sgn(e.q))); }) : [h('p', { className: 'sub' }, '아직 이력이 없어요. 지금부터 바뀌는 수량이 기록돼요.')])); $('#dHist').showModal();
+}
+
+/* 원가 · 마진: 원화 기준. 위안 주문은 주문에 적은 환율, 없으면 공통 환율 사용 */
+const won = n => '₩' + (Math.abs(n) < 100 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString('ko-KR');
+const rateOf = o => o.currency === 'KRW' ? 1 : o.fxRate || stock.fx || 0;
+function costOf(o, x) { // 품목 결제금액 + 부대비용(결제금액 비율로 나눔). 결제금액이 0이면 수량 비율
+  const T = amount(o), P = pieces(o), r = rateOf(o), ok = items.filter(i => i.orderId === o.id && i.src === x.id).reduce((a, i) => a + (i.ok || 0), 0), ex = (o.extraCost || 0) * (T ? payOf(x) / T : P ? x.totalOrdered / P : 0); return { ok, sum: r ? payOf(x) * r + ex : null, unit: r && ok ? (payOf(x) * r + ex) / ok : null, r };
+}
+let coC = '', coU = null;
+function paintCost() {
+  const g = inventory().get(coC); if (!g) return; const L = g.ords.map(([o, x]) => [o, costOf(o, x)]), G = L.filter(([, c]) => c.unit !== null), q = G.reduce((a, [, c]) => a + c.ok, 0); coU = q ? G.reduce((a, [, c]) => a + c.sum, 0) / q : null;
+  $('#coName').textContent = gName(g); $('#coUnit').textContent = coU === null ? '-' : won(coU); $('#coFxL').hidden = !g.ords.some(([o]) => o.currency === 'CNY' && !o.fxRate);
+  $('#coWhy').textContent = coU !== null ? `정상 입고 ${fmt(q)}개의 평균이에요.` : L.some(([, c]) => !c.r) ? '위안 주문이에요. 환율을 입력하면 계산돼요.' : L.length ? '아직 정상 수량이 없어 계산할 수 없어요.' : '연결된 주문이 없어 계산할 수 없어요.';
+  $('#coList').replaceChildren(...L.slice(0, 5).map(([o, c]) => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, o.date || '-'), h('div', {}, vKey(o), o.extraCost ? h('div', { className: 'sub' }, `부대비용 ${won(o.extraCost)} 포함`) : null), h('b', {}, c.unit === null ? '-' : won(c.unit))))); calcCost();
+}
+function calcCost() { const p = dec($('#coPrice').value), f = dec($('#coFee').value), v = coU === null || !p ? null : p * (1 - f / 100) - coU; $('#coNet').textContent = v === null ? '-' : won(v); $('#coRate').textContent = v === null ? '-' : (v / p * 100).toFixed(1) + '%'; $('#coNet').style.color = $('#coRate').style.color = v < 0 ? 'var(--bad)' : ''; }
+function openCost(c) { flushLog(); const g = got1(c); if (!g) return; coC = c; $('#coPrice').value = g.e.sp || ''; $('#coFee').value = g.e.fee ?? 5.5; $('#coFx').value = stock.fx || ''; paintCost(); $('#dCost').showModal(); }
+for (const q of ['#coPrice', '#coFee', '#coFx', '#fExtra', '#fFx']) $(q).addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'); if (q === '#coFx') { const old = stock.fx, v = dec(e.target.value); if (v) stock.fx = v; else delete stock.fx; paintCost(); if (old !== stock.fx) saveStk(); } else calcCost(); });
+$('#coSave').onclick = () => { const g = got1(coC); if (g) { const e = entry(g), p = dec($('#coPrice').value); if (p) e.sp = p; else delete e.sp; e.fee = dec($('#coFee').value); saveStk(); toast('판매가와 수수료율을 저장했어요'); } $('#dCost').close(); };
+
+/* 공급처 통계 */
+const paintVend = () => $('#veList').replaceChildren(h('thead', {}, h('tr', {}, ...['발주처', '건수', '불량률', '평균 배송일', '미해결 이슈'].map(t => h('th', {}, t)))), h('tbody', {}, ...vendors().map(v => h('tr', {}, h('td', {}, h('b', {}, v.name), h('small', { className: 'sub' }, amounts(v.list))), h('td', {}, fmt(v.list.length)), h('td', { className: v.rate >= 5 ? 'hot' : '' }, v.rate === null ? '-' : v.rate.toFixed(1) + '%'), h('td', {}, v.lead === null ? '-' : fmt(Math.round(v.lead * 10) / 10) + '일'), h('td', { className: v.pend ? 'hot' : '' }, fmt(v.pend))))));
+$('#bVend').onclick = () => { paintVend(); $('#dVend').showModal(); };
+
+/* 품목 상세: 갤러리 카드와 QR 스캔이 함께 씀 */
+let itC = '';
+function paintItem() {
+  const g = inventory().get(itC); if (!g) return $('#dItem').close(); $('#itName').textContent = g.name; const st = (l, v) => h('div', {}, h('span', { className: 'lab' }, l), h('b', {}, v));
+  $('#itBody').replaceChildren(h('div', { className: 'ith' }, h('div', { className: 'itp' }, g.pic ? thImg(g.pic, g.name) : h('span', { className: 'sub' }, '사진 없음')), h('div', {}, h('p', {}, g.option || h('span', { className: 'sub' }, '옵션 없음')), h('p', { className: 'sub' }, [g.tag || NOTAG, g.e.loc && `위치 ${g.e.loc}`].filter(Boolean).join(' · ')), h('div', { className: 'itb' }, ...comingEl(g), ...lowEl(g), needEl(g)))),
+    h('div', { className: 'it4 num' }, st('정상입고', fmt(g.ok)), st('출고·조정', g.adj ? sgn(g.adj) : '0'), st('현재고', fmt(g.now)), st('안전재고', g.min === null ? '–' : fmt(g.min))), h('div', { className: 'itb' }, ...actions(g)),
+    h('h3', {}, '최근 발주'), ...(g.ords.length ? g.ords.slice(0, 5).map(([o, x]) => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, o.date || '-'), h('div', {}, vKey(o), h('span', { className: 'sub' }, ` · ${o.status}`)), h('b', {}, `${fmt(x.totalOrdered)}개`))) : [h('p', { className: 'sub' }, '발주 기록이 없어요.')]),
+    h('h3', {}, '입고 검수'), ...(g.insp.length ? [...g.insp].sort((a, b) => str(byOrder(b.orderId)?.date).localeCompare(str(byOrder(a.orderId)?.date))).slice(0, 5).map(i => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, byOrder(i.orderId)?.date || '직접 추가'), h('div', {}, badge(i), i.issueStatus ? h('span', { className: 'sub' }, ` · ${i.issueType || '이슈'} ${pending(i) ? '대기' : '완료'}`) : null), h('span', {}, i.ok === null ? '확인 전' : `정상 ${fmt(i.ok)}` + (i.bad ? ` / 불량 ${fmt(i.bad)}` : '')))) : [h('p', { className: 'sub' }, '검수 기록이 없어요.')]));
+}
+function openItem(c) { const g = got1(c); if (!g) return; itC = c; paintItem(); $('#dItem').showModal(); signThumbs().then(fillThumbs); }
+
+/* QR 만들기: 'LOTLOG:코드'(18자)만 담으므로 버전 2(25×25칸), 오류 복원 M 하나만 구현 */
+function qrSvg(text) {
+  const N = 25, B = new TextEncoder().encode(text); if (B.length > 26) throw Error('qr'); let bits = '0100' + B.length.toString(2).padStart(8, '0') + [...B].map(b => b.toString(2).padStart(8, '0')).join('') + '0000'; bits = bits.padEnd(Math.ceil(bits.length / 8) * 8, '0');
+  const D = bits.match(/.{8}/g).map(x => parseInt(x, 2)); for (let k = 0; D.length < 28; k++) D.push(k % 2 ? 17 : 236);
+  const E = [], G = []; for (let i = 0, x = 1; i < 255; i++) { E[i] = x; G[x] = i; x <<= 1; if (x > 255) x ^= 285; } const mul = (a, b) => a && b ? E[(G[a] + G[b]) % 255] : 0;
+  let g = [1]; for (let i = 0; i < 16; i++) { const n = [...g, 0]; g.forEach((c, j) => { n[j + 1] ^= mul(c, E[i]); }); g = n; } const R = [...D, ...Array(16).fill(0)]; for (let i = 0; i < 28; i++) { const f = R[i]; if (f) g.forEach((c, j) => { R[i + j] ^= mul(c, f); }); }
+  const all = [...D, ...R.slice(28)].map(b => b.toString(2).padStart(8, '0')).join(''), M = Array.from({ length: N }, () => Array(N).fill(null)), set = (y, x, v) => { if (y >= 0 && x >= 0 && y < N && x < N) M[y][x] = v ? 1 : 0; };
+  for (const [a, b] of [[0, 0], [0, N - 7], [N - 7, 0]]) for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) { const e = Math.max(Math.abs(y - 3), Math.abs(x - 3)); set(a + y, b + x, e !== 2 && e < 4); }
+  for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(18 + y, 18 + x, Math.max(Math.abs(y), Math.abs(x)) !== 1); for (let i = 8; i < N - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  let f = 0; for (let i = 0, r = f << 10; i < 1; i++) f = r; const F = (f ^ 0x5412).toString(2).padStart(15, '0'); // 복원 M(00) + 마스크 0(000)
+  for (let i = 0; i < 15; i++) { const v = F[i] === '1'; if (i < 6) set(8, i, v); else if (i < 8) set(i === 6 ? 8 : 8, i === 6 ? 7 : 8, v); else if (i === 8) set(7, 8, v); else set(14 - i, 8, v); if (i < 7) set(N - 1 - i, 8, v); else set(8, N - 15 + i, v); } set(N - 8, 8, 1);
+  let k = 0; for (let x = N - 1, up = true; x > 0; x -= 2, up = !up) { if (x === 6) x--; for (let n = 0; n < N; n++) { const y = up ? N - 1 - n : n; for (const c of [x, x - 1]) if (M[y][c] === null) { const v = all[k++] === '1'; M[y][c] = v !== ((y + c) % 2 === 0) ? 1 : 0; } } }
+  return `<svg viewBox="-3 -3 ${N + 6} ${N + 6}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR 코드"><path fill="#fff" d="M-3-3h${N + 6}v${N + 6}H-3z"/><path fill="#000" d="${M.flatMap((r, y) => r.map((v, x) => v ? `M${x} ${y}h1v1H${x}z` : '')).join('')}"/></svg>`;
+}
+/* 라벨 인쇄: 창이 열려 있는 동안에만 용지 규칙을 끼워 넣어, A4 인쇄 규칙과 섞이지 않음 */
+let laC = ''; const laCss = h('style');
+function paintLabel() {
+  const g = inventory().get(laC); if (!g) return; const [w, H] = $('#laSize').value.split('x'), loc = $('#laLoc').value.trim(), n = Math.min(100, Math.max(1, int($('#laN').value) || 1));
+  const one = () => { const q = h('div', { className: 'lq' }); q.innerHTML = qrSvg('LOTLOG:' + laC); return h('div', { className: 'lone', style: `width:${w}mm;height:${H}mm;--q:${Math.min(H - 4, w * .46)}mm` }, q, h('div', { className: 'lt' }, h('b', {}, g.name), g.option ? h('span', {}, g.option) : null, loc ? h('i', {}, loc) : null)); };
+  $('#laPrev').replaceChildren(one()); $('#label').replaceChildren(...Array.from({ length: n }, one)); laCss.textContent = `@media print{@page{size:${w}mm ${H}mm;margin:0}}`;
+}
+function openLabel(c) { const g = got1(c); if (!g) return; laC = c; $('#laLoc').value = g.e.loc || ''; $('#laN').value = 1; paintLabel(); document.head.append(laCss); document.body.classList.add('lbl'); $('#dLabel').showModal(); }
+$('#laSize').onchange = $('#laLoc').oninput = $('#laN').oninput = paintLabel;
+$('#dLabel').addEventListener('close', () => { document.body.classList.remove('lbl'); laCss.remove(); $('#label').replaceChildren(); });
+$('#laPrint').onclick = () => { const g = inventory().get(laC), l = $('#laLoc').value.trim(); if (g && l !== (g.e.loc || '')) { const e = entry(g); if (l) e.loc = l; else delete e.loc; saveStk(); repaintInv(); } window.print(); };
+
+/* QR 스캔: 브라우저 내장 인식기 우선, 없으면(아이폰 등) jsQR을 그때만 내려받음 */
+const JSQR = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', JSQR_SRI = 'sha256-vEDIoVGWI2sjFNsIVvcsoLSZgM1UE7jIUqc0n1/uCFk='; let cam = null;
+const camOff = () => { cam?.getTracks().forEach(t => t.stop()); cam = null; $('#scV').srcObject = null; };
+async function scanner() {
+  try { if (window.BarcodeDetector && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) { const d = new BarcodeDetector({ formats: ['qr_code'] }); return async v => (await d.detect(v)).map(x => x.rawValue); } } catch {}
+  if (!window.jsQR) await new Promise((ok, no) => { const t = h('script', { src: JSQR, integrity: JSQR_SRI, crossOrigin: 'anonymous', onload: ok, onerror: () => { t.remove(); no(Error('lib')); } }); document.head.append(t); });
+  const c = h('canvas'), x = c.getContext('2d', { willReadFrequently: true }); return async v => { const k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)); c.width = v.videoWidth * k; c.height = v.videoHeight * k; x.drawImage(v, 0, 0, c.width, c.height); const im = x.getImageData(0, 0, c.width, c.height), r = window.jsQR(im.data, im.width, im.height, { inversionAttempts: 'dontInvert' }); return r ? [r.data] : []; };
+}
+function found(t) { // 읽은 품목으로 두 화면을 검색해 두고 상세를 엶
+  const c = /^LOTLOG:([0-9A-Z]{11})$/.exec(t.trim())?.[1], g = c && inventory().get(c); if (!g) { $('#scMsg').textContent = c ? '이 라벨의 품목이 목록에 없어요. 품명이나 옵션을 바꿨다면 라벨을 다시 뽑아 주세요.' : 'LotLog 라벨이 아니에요.'; return false; }
+  navigator.vibrate?.(60); $('#dScan').close(); oTab = 'all'; cfg.scope = 'all'; saveCfg(); resetF(); $('#oq').value = $('#q').value = gName(g).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim(); if (!shownOrders().length) $('#oq').value = g.name; $('#q').dispatchEvent(new Event('input')); renderO(); openItem(c); return true;
+}
+async function openScan() {
+  $('#scMsg').textContent = '카메라를 준비하는 중이에요…'; $('#dScan').showModal(); let s;
+  try { if (!navigator.mediaDevices?.getUserMedia) throw Error('none'); s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false }); }
+  catch (e) { $('#scMsg').textContent = e.name === 'NotAllowedError' ? '카메라 사용이 막혀 있어요. 브라우저 설정에서 이 사이트의 카메라를 허용해 주세요.' : '이 기기에서 카메라를 열 수 없어요.'; return; }
+  if (!$('#dScan').open) return s.getTracks().forEach(t => t.stop()); camOff(); cam = s; const v = $('#scV'); v.srcObject = s; let read;
+  try { await v.play().catch(() => {}); read = await scanner(); } catch { if (cam === s) { camOff(); $('#scMsg').textContent = '스캐너를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; } return; }
+  if (cam === s) $('#scMsg').textContent = '라벨의 QR 코드를 네모 안에 맞춰 주세요.'; let bad = '';
+  while (cam === s) { try { if (v.videoWidth) for (const t of await read(v)) if (cam === s && t && t !== bad && !found(t)) bad = t; } catch {} await new Promise(f => setTimeout(f, 180)); }
+}
+$('#dScan').addEventListener('close', camOff); document.addEventListener('visibilitychange', () => { if (document.hidden && cam) $('#dScan').close(); }); document.querySelectorAll('[data-scan]').forEach(b => b.onclick = openScan);
+
+/* 출고 CSV 차감 */
+let cv = null;
+function csvText(buf) { const b = new Uint8Array(buf); if (b[0] === 0x50 && b[1] === 0x4B) throw Error('엑셀(.xlsx) 파일이에요. 엑셀에서 열어 [다른 이름으로 저장] → CSV로 바꾼 뒤 올려 주세요.'); if (b[0] === 0xD0 && b[1] === 0xCF) throw Error('엑셀(.xls)이거나 암호가 걸린 파일이에요. 엑셀에서 열어 CSV로 저장한 뒤 올려 주세요.'); if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(b); try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return new TextDecoder('euc-kr').decode(b); } }
+function csvRows(s) {
+  s = s.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); const head = s.slice(0, 3000), sep = [',', '\t', ';'].sort((a, b) => head.split(b).length - head.split(a).length)[0], out = []; let row = [], c = '', q = false;
+  for (let i = 0; i < s.length; i++) { const k = s[i]; if (q) { if (k === '"') { if (s[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += k; } else if (k === '"' && !c.trim()) { q = true; c = ''; } else if (k === sep) { row.push(c); c = ''; } else if (k === '\n') { row.push(c); out.push(row); row = []; c = ''; } else c += k; }
+  row.push(c); out.push(row); return out.map(r => r.map(x => x.replace(/\s+/g, ' ').trim())).filter(r => r.some(Boolean));
+}
+const COL = { name: [/^(상품명|품목명|품명|제품명|노출상품명|등록상품명)$/, /상품명|품목명|품명|제품명|product/i], option: [/^(옵션정보|옵션명|옵션|선택옵션)$/, /옵션(?!.*(번호|코드|가격|금액))|option/i], qty: [/^(수량|주문수량|판매수량|출고수량|구매수량|결제수량)$/, /수량|qty|quantity/i], st: [/^(클레임상태|주문상태|상태)$/, /상태/] };
+const pickCol = (r, k) => { for (const re of COL[k]) { const n = r.findIndex(x => re.test(x)); if (n >= 0) return n; } return -1; }, squash = s => nk(s).replace(/[^\p{L}\p{N}]+/gu, '');
+async function readOut(f) {
+  $('#ouErr').hidden = true; $('#ouBox').hidden = $('#ouGo').hidden = true; cv = null;
+  try {
+    if (f.size > 2e7) throw Error('파일이 너무 커요.'); const R = csvRows(csvText(await f.arrayBuffer())); if (R.length < 2) throw Error('파일에 읽을 내용이 없어요.');
+    const score = r => (pickCol(r, 'name') >= 0) * 2 + (pickCol(r, 'qty') >= 0) * 2 + (pickCol(r, 'option') >= 0), at = R.slice(0, 10).reduce((b, r, n) => score(r) > score(R[b]) ? n : b, 0), H = R[at]; cv = { f: f.name, H, rows: R.slice(at + 1), col: { name: pickCol(H, 'name'), option: pickCol(H, 'option'), qty: pickCol(H, 'qty') }, st: pickCol(H, 'st') };
+    for (const [k, q] of [['name', '#ouN'], ['option', '#ouO'], ['qty', '#ouQ']]) { $(q).replaceChildren(h('option', { value: -1 }, k === 'option' ? '없음' : '골라 주세요'), ...H.map((t, n) => h('option', { value: n }, t || `${n + 1}번째 칸`))); $(q).value = cv.col[k]; $(q).onchange = () => { cv.col[k] = +$(q).value; mapOut(); }; }
+    $('#ouBox').hidden = false; mapOut();
+  } catch (e) { $('#ouErr').textContent = e.message; $('#ouErr').hidden = false; }
+}
+function mapOut() {
+  const { col, rows, st } = cv, G = new Map(); let cancel = 0, bad = 0; cv.L = [];
+  if (col.name >= 0 && col.qty >= 0) for (const r of rows) { const n = r[col.name] || '', o = col.option >= 0 ? r[col.option] || '' : '', q = /^-/.test(r[col.qty]) ? 0 : int(r[col.qty]); if (st >= 0 && /취소|반품|환불/.test(r[st] || '')) { cancel++; continue; } if (!n || !q) { bad++; continue; } const k = nk(n) + '\n' + nk(o); if (G.has(k)) G.get(k).q += q; else G.set(k, { n, o, q, h: hash(k) }); }
+  const M = cv.M = inventory(), S1 = [...M.values()].filter(inStock).sort((a, b) => gName(a).localeCompare(gName(b), 'ko')), by = new Map(); for (const g of S1) { const k = squash(g.name + g.option); by.set(k, by.has(k) ? null : g.code); } cv.opts = S1;
+  cv.L = [...G.values()].map(x => { const bare = x.o.replace(/(^|[\/,;|]\s*)[^:\/,;|]{1,15}[:：]\s*/g, '$1'), link = stock.map[x.h]; return { ...x, c: M.has(x.h) ? x.h : by.get(squash(x.n + x.o)) || by.get(squash(x.n + bare)) || (link && M.has(link) ? link : '') }; }).sort((a, b) => !!a.c - !!b.c);
+  cv.id = hash([...G.values()].map(x => x.h + x.q).sort().join()); cv.note = [cancel && `취소·반품 ${fmt(cancel)}줄 제외`, bad && `수량이나 품명이 없는 ${fmt(bad)}줄 제외`].filter(Boolean).join(' · '); paintOut();
+}
+function paintOut() {
+  const { L, M, opts, col } = cv, dup = L.length && stock.csv[cv.id], D = dup && new Date(dup.t), miss = L.filter(x => !x.c).length; $('#ouGo').hidden = !L.length;
+  $('#ouDup').hidden = !dup; if (dup) $('#ouDup').textContent = `같은 내용의 CSV를 ${D.getMonth() + 1}/${D.getDate()} ${p2(D.getHours())}:${p2(D.getMinutes())}에 ${dup.w}님이 이미 반영했어요. 다시 반영하면 재고가 두 번 빠져요.`;
+  $('#ouInfo').textContent = col.name < 0 || col.qty < 0 ? '품목명과 수량이 어느 칸인지 골라 주세요.' : !L.length ? '차감할 줄이 없어요. 칸을 다시 확인해 주세요.' : [`${fmt(L.length)}개 품목`, miss && `${miss}개는 연결이 필요해요`, cv.note].filter(Boolean).join(' · ');
+  const after = c => M.get(c).now - L.filter(x => x.c === c).reduce((a, x) => a + x.q, 0), rows = [], re = () => { rows.forEach(f => f()); const n = L.filter(x => x.c && x.q); $('#ouGo').disabled = !n.length; $('#ouGo').textContent = `출고 차감 반영 (${n.length})`; };
+  $('#ouList').replaceChildren(...L.map(x => {
+    const s = h('select', { className: 'in', ariaLabel: '연결할 재고 품목' }, h('option', { value: '' }, '건너뛰기'), ...opts.map(g => h('option', { value: g.code }, gName(g)))), q = h('input', { className: 'in n', inputMode: 'numeric', value: x.q, ariaLabel: '차감할 수량' }), r = h('span', { className: 'num' }), el = h('div', { className: 'ou' }, h('div', {}, h('b', {}, x.n), x.o ? h('small', { className: 'sub' }, ' ' + x.o) : null), s, q, r); s.value = x.c;
+    s.onchange = () => { x.c = s.value; x.hand = true; re(); }; q.oninput = () => { q.value = q.value.replace(/\D/g, '').slice(0, 6); x.q = +q.value; re(); };
+    rows.push(() => { el.classList.toggle('skip', !x.c); const n = x.c && after(x.c); r.replaceChildren(...(x.c ? [`${fmt(M.get(x.c).now)} → `, h('b', { style: n < 0 ? 'color:var(--bad)' : '' }, fmt(n))] : [h('span', { className: 'sub' }, '차감 안 함')])); }); return el;
+  })); re();
+}
+function undoOps(ids, id) { for (const k of ids) { const o = stock.log[k]; if (o) addOp({ code: o.c, name: stock.list[o.c]?.name || o.n, option: stock.list[o.c]?.option }, 'undo', -o.q, o.m); } if (id) delete stock.csv[id]; saveStk(); repaintInv(); }
+$('#ouGo').onclick = () => {
+  const L = cv.L.filter(x => x.c && x.q), id = cv.id, f = cv.f; if (!L.length) return; if (stock.csv[id] && !confirm('이미 반영한 CSV예요. 그래도 한 번 더 차감할까요?')) return;
+  flushLog(); const ids = L.map(x => { const g = cv.M.get(x.c); if (x.hand) stock.map[x.h] = x.c; return addOp(g, 'csv', -x.q, f); }); stock.csv[id] = { t: Date.now(), w: whoAmI(), f, n: L.length }; stock = normStock(stock); saveStk(); $('#dOut').close(); repaintInv(); toast(`${L.length}개 품목을 출고 차감했어요`, () => undoOps(ids, id));
+};
+$('#stOut').onclick = () => { flushLog(); cv = null; $('#ouErr').hidden = $('#ouBox').hidden = $('#ouGo').hidden = true; const L = Object.values(stock.csv).slice(0, 3); $('#ouRecent').textContent = L.length ? '최근 차감: ' + L.map(e => `${today(new Date(e.t)).slice(5).replace('-', '/')} ${e.w} · ${e.f} · ${e.n}개`).join(' / ') : ''; $('#dOut').showModal(); };
+$('#ouDrop').onclick = () => $('#ouF').click(); $('#ouF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readOut(f); };
+for (const t of ['dragenter', 'dragover', 'drop']) $('#dOut').addEventListener(t, e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); $('#ouDrop').classList.toggle('dz2', t !== 'drop'); if (t === 'drop') { const f = e.dataTransfer.files[0]; if (f) readOut(f); } }); // 사진 끌어다 놓기와 섞이지 않게 여기서 끝냄
+$('#dOut').addEventListener('dragleave', e => { if (!$('#dOut').contains(e.relatedTarget)) $('#ouDrop').classList.remove('dz2'); });
+
 /* ── 새 버전 알림 ──
    서비스 워커 없이, 지금 실행 중인 코드가 서버의 index.html에 그대로 있는지 비교. 버전 번호를 따로 올릴 필요 없음 */
 const running = [document.currentScript.textContent, document.querySelector('head style').textContent]; let verAt = 0;
@@ -1534,7 +1924,7 @@ let sb = null, run = null, again = false, sT, lastSync = 0, thumbPause = 0, thum
 function readS() { const v = load(K_SYNC, {}); return { init: !!v.init, base: plain(v.base) ? v.base : {}, held: plain(v.held) ? v.held : {} }; }
 let S = readS();
 // 데이터 저장이 실패했는데 기준만 앞서가면 옛 내용이 '내 수정'으로 보이므로, 그때는 기준도 저장하지 않음
-function saveS() { if (!putBad.has(K_ITEMS) && !putBad.has(K_ORD)) put(K_SYNC, S); }
+function saveS() { if (![K_ITEMS, K_ORD, K_STK].some(k => putBad.has(k))) put(K_SYNC, S); }
 function hold(ids) { ids.forEach(id => { S.held[id] = 1; }); saveS(); paintHeld(); }
 
 const isFree = i => !i.orderId || !byOrder(i.orderId);
@@ -1574,14 +1964,16 @@ async function upThumbs() { // 올린 장수를 돌려줌. 5장씩 올리고 그
 }
 
 /* 이 기기 내용 ↔ 서버 행 */
+const STK = 'stock', allIds = () => [...rowIds(), ...(stockUsed() ? [STK] : [])];
 const rowIds = () => [...orders.map(o => o.id), ...items.filter(isFree).map(i => 'item:' + i.id)];
 const wireX = x => x.thumbUrl && !thumbBad ? { ...x, thumbUrl: '' } : x;
 function wireOf(id) {
+  if (id === STK) return normStock(stock);
   const o = byOrder(id); if (o) { const w = normO(o); w.items = w.items.map(wireX); w.inspection = linked(id).map(i => wireX(norm(i))); w.round = cfg.rounds[id] || ''; return w; }
   const i = id.startsWith('item:') && byId(id.slice(5)); return i && isFree(i) ? { kind: 'item', ...wireX(norm(i)), orderId: '', src: '' } : null;
 }
 function canon(id, d) { // 서버에서 온 값은 그대로 믿지 않고 형식을 맞춤
-  if (!plain(d)) d = {}; const list = v => (Array.isArray(v) ? v : []).filter(plain);
+  if (id === STK) return plain(d) && d.kind === 'stock' ? normStock(d) : null; if (!plain(d)) d = {}; const list = v => (Array.isArray(v) ? v : []).filter(plain);
   if (id.startsWith('item:')) return { kind: 'item', ...norm({ ...d, id: id.slice(5), orderId: '', src: '' }) };
   const w = normO({ ...d, id, items: list(d.items) }); w.inspection = list(d.inspection).map(i => norm({ ...i, orderId: id })); w.round = str(d.round); return w;
 }
@@ -1640,7 +2032,7 @@ function absorbHeld(isServer) { // 아직 안 올린 내역 중 서버에 이미
 function softRender() { // 입력 중인 칸의 커서를 지키려고 바뀐 부분만 다시 그림
   const ids = new Set(items.map(i => i.id)); [...rows.children].forEach(tr => { if (!ids.has(tr.dataset.id)) tr.remove(); });
   items.forEach((i, n) => { let tr = rowOf(i.id); if (!tr) tr = makeRow(i); else { paint(i, tr); const t = tr.querySelector('.th'), n2 = thumbBtn(owner(i), saveThumb); if (t.dataset.k === n2.dataset.k && t.firstElementChild?.src) n2.replaceChildren(t.firstElementChild); t.replaceWith(n2); } if (rows.children[n] !== tr) rows.insertBefore(tr, rows.children[n] || null); });
-  refresh(); renderO();
+  refresh(); renderO(); repaintInv();
 }
 
 /* 동기화 1회 */
@@ -1662,10 +2054,11 @@ async function syncOnce(manual) {
   for (const c of chunk(want, 30)) must(await sb.from(TBL).select('id,data,updated_at').in('id', c)).forEach(x => got.set(x.id, { v: x.updated_at, d: canon(x.id, x.data) }));
   // 3) 합치기: 여기부터는 중간에 기다리지 않으므로 사용자의 입력과 엇갈리지 않음
   if (!sess || leaving) return; if (editing()) return { later: true };
+  if (!seen) seen = snap(); else flushLog();
   const ins = [], upd = [], del = []; let changed = false, retry = false;
   const local = new Set(rowIds()); for (const id of Object.keys(S.held)) if (!local.has(id)) delete S.held[id];
   for (const id of new Set([...Object.keys(S.base), ...remote.keys(), ...local])) {
-    const B = S.base[id], has = local.has(id), R = got.get(id), L = has ? wireOf(id) : null;
+    if (id === STK) continue; const B = S.base[id], has = local.has(id), R = got.get(id), L = has ? wireOf(id) : null;
     if (R) {
       const take = w => { writeRow(id, w); S.base[id] = R; changed = true; };
       if (!has) take(R.d);
@@ -1678,9 +2071,16 @@ async function syncOnce(manual) {
     } else if (B) { delete S.base[id]; if (has && eq(L, B.d)) { dropRowLocal(id); changed = true; } else if (has) ins.push([id, L]); }
     else if (!S.held[id]) ins.push([id, L]);
   }
+  { // 재고 행: 지우는 일이 없고, 옛 버전 앱이 지우거나 망가뜨려도 이 기기 내용으로 되살림
+    const B = S.base[STK], R = got.get(STK), L = wireOf(STK);
+    if (R?.d) { const m = mergeStock(B?.d || normStock(), L, R.d); if (!eq(m, L)) { stock = m; changed = true; } S.base[STK] = { v: R.v, d: R.d }; if (!eq(m, R.d)) upd.push([STK, normStock(m), R.v]); }
+    else if (R) { if (stockUsed()) upd.push([STK, L, R.v]); }
+    else if (remote.has(STK)) { if (!B) retry = true; else if (!eq(L, B.d)) upd.push([STK, L, B.v]); }
+    else { delete S.base[STK]; if (stockUsed()) ins.push([STK, L]); }
+  }
   if (absorbHeld(id => remote.has(id) && S.base[id])) changed = retry = true;
   if (changed) {
-    applying = true; save(); saveO(); saveCfg();
+    applying = true; save(); saveO(); saveStk(); saveCfg(); seen = snap();
     applying = false; if (!$('#toast button').hidden) $('#toast').hidden = true; softRender(); // 옛 상태로 되돌리는 실행취소가 남의 변경을 지우지 않게 닫음
   }
   saveS();
@@ -1708,7 +2108,7 @@ async function loop(manual) {
   } catch (e) { again = false; console.warn('sync', e?.code || '', e?.message); paintSync(false, syncErr(e)); return false; }
 }
 function queueSync(ms = 1500) { if (!sess || leaving) return; clearTimeout(sT); sT = setTimeout(() => editing() ? queueSync(1500) : sync(), ms); }
-function unsent() { const ids = rowIds(), has = new Set(ids); return ids.filter(id => !S.held[id] && (!S.base[id] || !eq(wireOf(id), S.base[id].d))).length + Object.keys(S.base).filter(id => !has.has(id)).length; }
+function unsent() { const ids = allIds(), has = new Set(ids); return ids.filter(id => !S.held[id] && (!S.base[id] || !eq(wireOf(id), S.base[id].d))).length + Object.keys(S.base).filter(id => !has.has(id)).length; }
 const unsentPics = () => [...orders.flatMap(o => o.items.map(x => [x, o.id])), ...items.map(x => [x, isFree(x) ? 'item:' + x.id : x.orderId])].filter(([x, row]) => x.thumbUrl && !S.held[row]).length;
 function paintSync(busy, err) {
   const d = new Date(lastSync); $('#sSync').textContent = busy ? '동기화하는 중…' : err || (lastSync ? `마지막 동기화 ${p2(d.getHours())}:${p2(d.getMinutes())}` + (thumbBad ? ' · 사진 저장소를 쓸 수 없어 썸네일은 주문 데이터에 함께 저장했어요' : '') : '아직 동기화하지 않았어요');
@@ -1731,7 +2131,7 @@ const names = ids => { const a = ids.map(id => byOrder(id) ? `· ${oName(byOrder
 $('#heldDel').onclick = () => {
   const local = new Set(rowIds()), ids = Object.keys(S.held).filter(id => !S.base[id] && local.has(id));
   if (ids.length && !confirm(`이 기기에만 있는 로컬 내역 ${ids.length}건을 서버에 올리지 않고 삭제할까요? (복구할 수 없어요)\n\n${names(ids)}\n\n삭제한 뒤 남는 내역: ${local.size - ids.length}건`)) return;
-  $('#toast').hidden = true; applying = true; ids.forEach(dropRowLocal); S.held = {}; save(); saveO(); saveCfg(); applying = false; saveS();
+  $('#toast').hidden = true; applying = true; flushLog(); ids.forEach(dropRowLocal); S.held = {}; seen = snap(); save(); saveO(); saveCfg(); applying = false; saveS();
   pinned = null; render(); renderO(); paintHeld(); if (ids.length) toast(`이 기기에만 있던 내역 ${ids.length}건을 삭제했어요`);
 };
 $('#bSync').onclick = () => sync(true); $('#syncBar button').onclick = () => sync(true); $('#bUp').onclick = $('#heldBar button').onclick = pushLocal;
@@ -1745,7 +2145,7 @@ function askLogin(msg) { $('#lMsg').textContent = msg || note() || '로그인하
 function enter(session) {
   sess = session; if (!S.init) { rowIds().forEach(id => { if (!S.base[id]) S.held[id] = 1; }); S.init = true; saveS(); } // 로그인 기능이 생기기 전 기록은 확인 없이 공용 목록에 올리지 않음
   $('#sMail').textContent = session.user?.email || ''; $('#lPw').value = ''; document.body.classList.remove('locked');
-  render(); renderO(); setView(cfg.view === 'orders' ? 'orders' : 'insp'); sync();
+  if (lastSync || Object.keys(S.base).length) seen = snap(); render(); renderO(); setView(cfg.view === 'orders' ? 'orders' : 'insp'); sync();
 }
 async function boot() {
   $('#lRetry').hidden = true; $('#lForm').hidden = true; $('#lMsg').textContent = '불러오는 중…';
@@ -1766,9 +2166,9 @@ $('#lForm').onsubmit = async e => {
 $('#bOut').onclick = async () => {
   const b = $('#bOut'); b.disabled = true; b.textContent = '로그아웃하는 중…'; clearTimeout(sT);
   $('#dSet').close(); await Promise.race([(async () => { await run; await sync(); })().catch(() => {}), new Promise(f => setTimeout(f, 8000))]);
-  leaving = true; const keep = new Set(rowIds().filter(id => S.held[id] || !S.base[id] || !eq(wireOf(id), S.base[id].d))); // 서버에 없는 내용만 이 기기에 남김
+  leaving = true; flushLog(); const keep = new Set(allIds().filter(id => S.held[id] || !S.base[id] || !eq(wireOf(id), S.base[id].d))); // 서버에 없는 내용만 이 기기에 남김
   try { await sb.auth.signOut({ scope: 'local' }); } catch {}
-  applying = true; rowIds().forEach(id => { if (!keep.has(id)) dropRowLocal(id); });
+  applying = true; rowIds().forEach(id => { if (!keep.has(id)) dropRowLocal(id); }); if (!keep.has(STK)) { stock = normStock(); saveStk(); } sess = null;
   for (const k of Object.keys(cfg.rounds)) if (!keep.has(k) && k !== 'all' && k !== 'free') delete cfg.rounds[k];
   S.base = Object.fromEntries(Object.entries(S.base).filter(([id]) => keep.has(id))); cfg.scope = 'all'; save(); saveO(); saveCfg(); saveS();
   note(keep.size ? `로그아웃했어요. 서버에 올리지 않은 ${keep.size}건은 이 기기에 남겨 뒀고, 다시 로그인하면 보여요.` : '로그아웃했어요.'); location.reload();

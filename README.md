@@ -40,3 +40,10 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`
 | `manifest.webmanifest` | 홈 화면 추가용 이름·색상 |
 | `icons/` | 앱 아이콘 (원본 `icon.svg`와 PNG) |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 배포 |
+
+## 재고 관리
+- 현재고 = 검수 정상 수량 합계 + 조정. 품명과 옵션이 같은 품목끼리 묶습니다. 주문이나 검수 기록을 삭제하면 그만큼 재고도 줄어듭니다.
+- 조정·안전재고·위치·태그·판매가·변경 이력은 같은 `lotlog_orders` 표의 `id = 'stock'` 행 하나에 저장합니다. 이 행은 지우지 마세요.
+- 두 기기가 동시에 조정하면 이력 단위로 합쳐, 수량이 사라지거나 두 번 빠지지 않습니다.
+- QR 라벨에는 `LOTLOG:품목코드`만 들어갑니다. 코드는 품명·옵션으로 정해지므로 이름을 바꾸면 라벨을 다시 뽑아야 합니다.
+- QR 스캔은 브라우저 내장 `BarcodeDetector`를 먼저 쓰고, 없으면 jsQR 1.4.0을 그때만 내려받습니다.
