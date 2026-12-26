@@ -274,28 +274,30 @@ body:not(.locked)>#login{display:none}
 #toast button{border:0;background:none;color:var(--tag);font-weight:700;min-height:40px;padding:0 10px;white-space:nowrap}
 /* ── A4 인쇄: 화면 UI 대신 #print 전용 문서만 출력 ── */
 #print{display:none}
-@page{size:A4 landscape;margin:10mm}
+@page{size:A4 portrait;margin:10mm} /* 인쇄 폭 190mm. 숫자 칸은 최소로, 남는 폭은 품명·비고로 */
 @media print{
   html,body{background:#fff!important;color:#000;padding:0!important;margin:0}
   body>*:not(#print){display:none!important}
-  #print{display:block;font-size:9.5pt;line-height:1.35;color:#000}
-  #print header{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;border-bottom:1.5pt solid #000;padding-bottom:2.5mm;margin-bottom:3mm}
+  #print{display:block;font-size:9pt;line-height:1.3;color:#000}
+  #print header{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:1.5pt solid #000;padding-bottom:2.5mm;margin-bottom:3mm}
   #print h1{font-size:15pt;font-weight:800;line-height:1.25}
   #print header p{font-size:9pt}
-  #print .tot{text-align:right;white-space:nowrap;font-size:10.5pt;font-weight:700}
-  #print table{width:100%;border-collapse:collapse;table-layout:fixed}
+  #print .tot{text-align:right;max-width:58%;font-size:10pt;font-weight:700}
+  #print table{width:calc(100% - .5mm);border-collapse:collapse;table-layout:fixed}
   #print thead{display:table-header-group}
   #print tr{break-inside:avoid;page-break-inside:avoid}
-  #print th,#print td{border:.6pt solid #333;padding:1.3mm 1.8mm;text-align:left;vertical-align:middle;background:none}
-  #print th{font-size:8.5pt;font-weight:700;border-bottom:1.2pt solid #000}
+  #print th,#print td{border:.6pt solid #333;padding:1mm 1.1mm;text-align:left;vertical-align:middle;background:none}
+  #print th{font-size:8pt;line-height:1.2;word-break:keep-all;overflow-wrap:normal;font-weight:700;border-bottom:1.2pt solid #000}
   #print td.r,#print th.r{text-align:right;font-variant-numeric:tabular-nums}
+  #print td.r{white-space:nowrap;font-size:8.5pt}
   #print td.c,#print th.c{text-align:center}
   #print .insp td{height:10.5mm}
   #print .g td{font-weight:700;border-top:1.2pt solid #000}
   #print .g{break-after:avoid;page-break-after:avoid}
-  #print .pn{display:flex;align-items:center;gap:2.5mm}
+  #print .pn{display:flex;align-items:center;gap:1.8mm}
+  #print .pn>div{min-width:0}
   #print .pn img{flex:none;width:10mm;height:10mm;object-fit:contain;border:.4pt solid #999;border-radius:1mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  #print small{font-size:8.5pt;font-weight:400}
+  #print small{font-size:8pt;font-weight:400}
   #print .box{display:inline-block;width:4.2mm;height:4.2mm;border:.9pt solid #000;vertical-align:middle}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:2.4s}}
@@ -1399,7 +1401,7 @@ function printHead(title, subs, tot, more) { const d = new Date(); return h('hea
 function buildPrint() {
   const P = $('#print');
   if (cfg.view === 'orders') {
-    const list = shownOrders(), t = h('table', {}, cols([0, 25, 15, 17, 20, 29, 25, 31]), th([['품명 / 옵션'], ['단가', 'r'], ['묶음', 'r'], ['묶음당', 'r'], ['총 수량', 'r'], ['상품금액', 'r'], ['배송비', 'r'], ['결제금액', 'r']]));
+    const list = shownOrders(), t = h('table', {}, cols([0, 18, 9.5, 11.5, 14, 22.5, 16, 22.5]), th([['품명 / 옵션'], ['단가', 'r'], ['묶음', 'r'], ['묶음당', 'r'], ['총 수량', 'r'], ['상품금액', 'r'], ['배송비', 'r'], ['결제금액', 'r']]));
     for (const o of list) {
       const g = h('td', { colSpan: 5 }, [o.date, o.supplier || '발주처 미입력', o.status].filter(Boolean).join(' · '), ' ', h('small', {}, [o.orderNo && `주문번호 ${o.orderNo}`, o.trackingNo && `송장번호 ${o.trackingNo}`].filter(Boolean).join(' / ')));
       t.append(h('tbody', {}, h('tr', { className: 'g' }, g, cell(money(goods(o), o.currency), 'r'), cell(money(shipping(o), o.currency), 'r'), cell(money(amount(o), o.currency), 'r')), ...o.items.map(x => h('tr', {}, nameCell(x), cell(money(x.price, o.currency), 'r'), cell(fmt(x.bundleCount), 'r'), cell(fmt(x.unitPerBundle), 'r'), cell(fmt(x.totalOrdered), 'r'), cell(money(goodsOf(x), o.currency), 'r'), cell(money(x.shippingFee, o.currency), 'r'), cell(money(payOf(x), o.currency), 'r')))));
@@ -1414,7 +1416,7 @@ function buildPrint() {
   }));
   const f = { all: '', wait: '대기', done: '완료', issue: '이슈' }[tab];
   P.replaceChildren(printHead((cfg.rounds[cfg.scope] || '').trim() || defRound(), [f && `필터: ${f}`, $('#q').value.trim() && `검색: ${$('#q').value.trim()}`], `총 ${fmt(list.length)}품목 · 발주 ${fmt(list.reduce((a, i) => a + i.totalOrdered, 0))}개`),
-    h('table', { className: 'insp' }, cols([9, 13, 0, 14, 16, 20, 25, 25, 25, 60]), th([['No', 'c'], ['확인', 'c'], ['품명 / 옵션'], ['묶음', 'r'], ['묶음당', 'r'], ['총 발주', 'r'], ['정상 수량', 'r'], ['불량 수량', 'r'], ['차이', 'c'], ['사유 / 비고']]), body));
+    h('table', { className: 'insp' }, cols([7, 9, 0, 9.5, 11.5, 14, 14, 14, 16, 38]), th([['No', 'c'], ['확인', 'c'], ['품명 / 옵션'], ['묶음', 'r'], ['묶음당', 'r'], ['총 발주', 'r'], ['정상 수량', 'r'], ['불량 수량', 'r'], ['차이', 'c'], ['사유 / 비고']]), body));
 }
 let ready = false;
 addEventListener('beforeprint', () => { if (sess && !ready) buildPrint(); }); // Ctrl+P로 뽑아도 같은 양식
