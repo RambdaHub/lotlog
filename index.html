@@ -847,7 +847,7 @@ function paint(i, tr = rowOf(i.id)) {
   const full = i.ok !== null && i.bad === 0 && d === 0;
   tr.querySelector('[data-a=ok]').setAttribute('aria-pressed', full);
   const rest = tr.querySelector('[data-a=rest]'), left = i.totalOrdered - i.bad;
-  rest.hidden = !(i.bad > 0 && left >= 0 && i.ok !== left);
+  rest.hidden = !(i.bad > 0 && left >= 0 && i.ok === null); // 정상 수량을 아직 안 적었을 때만. 이미 적었으면 초과·부족이어도 발주 기준 숫자를 권하지 않음
   rest.textContent = `나머지 ${fmt(left)}개 정상`;
   tr.querySelector('[data-a=minus]').disabled = !i.bad;
   const r = tr.querySelector('[data-a=reset]');
