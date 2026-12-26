@@ -23,5 +23,6 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 앱 전체 |
-| `manifest.webmanifest`, `icon-*.png` | 홈 화면 추가용 이름·아이콘 |
+| `manifest.webmanifest` | 홈 화면 추가용 이름·색상 |
+| `icons/` | 앱 아이콘 (원본 `icon.svg`와 PNG) |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 배포 |

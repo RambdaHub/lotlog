@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="LotLog 랏로그">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8F2"/><stop offset="1" stop-color="#FFE8DA"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 160V346H212" stroke="#FF6B81" stroke-width="64"/>
+    <path d="M296 160V346H372" stroke="#2D3748" stroke-width="64"/>
+    <path d="M345 184l18 18 34-38" stroke="#FF6B81" stroke-width="20"/>
+  </g>
+  <circle cx="217" cy="265" r="32" fill="#5FD3B8"/><circle cx="217" cy="265" r="10" fill="#FFF8F2"/>
+  <circle cx="213" cy="186" r="23" fill="#B9A2F0"/><circle cx="213" cy="186" r="7.5" fill="#FFF8F2"/>
+  <circle cx="371" cy="265" r="32" fill="#FFC83D"/><circle cx="371" cy="265" r="10" fill="#FFF8F2"/>
+</svg>
