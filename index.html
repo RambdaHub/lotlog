@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background-color:var(--bg)}
 html:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -45,6 +45,8 @@ h1,h2,p{margin:0}
 .btn .cnt{background:var(--bad);color:#fff;border-radius:99px;font-size:12px;line-height:20px;min-width:20px;padding:0 6px}
 
 /* 상단 */
+/* iOS 26은 맨 위에 높이 10px이 넘는 불투명 고정 요소가 있어야 상태바를 단색으로 칠함(없으면 블러). 12px 아래로 줄이지 말 것 */
+@media screen{body::before{content:"";position:fixed;z-index:19;top:0;left:0;right:0;height:calc(12px + env(safe-area-inset-top));background-color:var(--bg);pointer-events:none}}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
 .brand{flex:1 1 auto;font-size:19px;font-weight:800;letter-spacing:-.02em}
 .brand span{font-weight:500;color:var(--sub);font-size:15px;margin-left:4px;letter-spacing:0}
@@ -61,7 +63,7 @@ h1,h2,p{margin:0}
 @media(min-width:720px){.maintabs{flex:0 0 400px;order:0;margin-right:auto;margin-left:16px}.brand{flex:0 0 auto}.round .in,.round select.in{flex:0 1 260px}}
 
 /* 고정 대시보드 */
-.sticky{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top);padding-bottom:8px}
+.sticky{position:sticky;top:0;z-index:20;background-color:var(--bg);margin-top:-10px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:8px}
 .dash{background:var(--ink);color:#fff;border-radius:12px;overflow:hidden}
 .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 12px;padding:10px 14px 9px;margin:0}
 .stats dt{white-space:nowrap;font-size:12px;color:#B9C3C6}
