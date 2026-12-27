@@ -335,6 +335,10 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 /* 판매자 상품코드 */
 .scd{display:inline-block!important;font-size:12px;color:var(--sub);background:#E8ECEC;border-radius:5px;padding:0 6px;line-height:19px;overflow-wrap:anywhere}.pv .w.sc .th{grid-row:1/4}.pv .w .sci{grid-column:2/-1;min-height:36px;font-size:14px}@media(min-width:720px){.pv .w.sc .th{grid-row:1/3;align-self:start;margin-top:20px}}
 @media(max-width:719px){.stt:has(>#stQ) .search{flex:1 1 calc(100% - 52px)}.stt:has(>#stQ) .scan{order:1}.stt:has(>#stQ) .tabs{order:2;flex:1 1 100%}}
+/* 검수 카드: 차이 배지는 단독으로, 위치 지정은 사유·메모 줄의 오른쪽 끝 */
+.whyrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.whyrow .lcb{margin:0 0 0 auto;padding:0 10px;max-width:65%}
+@media(max-width:1279px){.row .c-diff{padding-left:4px}.c-diff .isb{margin-top:8px}.c-why.open .lcb:not([hidden]){margin-top:8px}}
+@media(min-width:1280px){.whyw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}.whyw .whybody,.c-why:not(.open) .whybody{display:contents}.whyw .chips{grid-column:1/-1}.whyrow .lcb{max-width:150px}}
 /* 보관 위치 */
 #stSub{margin-bottom:10px}#stSub button{padding:0 6px}@media(min-width:720px){#stSub{max-width:520px}}
 .lpic{display:block;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--sunk);overflow:hidden;padding:0}.lpic img{display:block;width:100%;height:100%;object-fit:cover}
@@ -523,8 +527,8 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
   <td class="c-t"><span class="lab">총 발주(낱개)</span><input class="in n" data-f="totalOrdered" inputmode="numeric" aria-label="총 발주 낱개" autocomplete="off"><button class="reset num" data-a="reset" hidden></button></td>
   <td class="c-ok"><span class="lab">정상 수량</span><div class="pair"><input class="in n" data-f="ok" inputmode="numeric" placeholder="–" aria-label="정상 수량" autocomplete="off"><button class="okbtn" data-a="ok">전량 OK</button></div><button class="restbtn num" data-a="rest" hidden></button></td>
   <td class="c-bad"><span class="lab">불량 수량</span><div class="pair"><button class="step" data-a="minus" aria-label="불량 1 감소">−1</button><input class="in n" data-f="bad" inputmode="numeric" placeholder="0" aria-label="불량 수량" autocomplete="off"><button class="step plus" data-a="plus" aria-label="불량 1 증가">+1</button></div></td>
-  <td class="c-diff"><span class="lab">차이</span><span class="diff"></span><button class="isb" data-a="issue" hidden></button><button class="isb pt" data-a="part" hidden>부분 입고 처리</button><span class="iph"></span><button class="lcb" data-a="loc" hidden></button></td>
-  <td class="c-why"><button class="whyopen" data-a="why">사유·메모 추가</button><div class="whybody"><div class="chips"></div><input class="in" data-f="memo" placeholder="메모" aria-label="사유 메모" autocomplete="off"></div></td>
+  <td class="c-diff"><span class="lab">차이</span><span class="diff"></span><button class="isb" data-a="issue" hidden></button><button class="isb pt" data-a="part" hidden>부분 입고 처리</button><span class="iph"></span></td>
+  <td class="c-why"><div class="whyw"><div class="whybody"><div class="chips"></div><input class="in" data-f="memo" placeholder="메모" aria-label="사유 메모" autocomplete="off"></div><div class="whyrow"><button class="whyopen" data-a="why">사유·메모 추가</button><button class="lcb" data-a="loc" hidden></button></div></div></td>
   <td class="c-del"><button class="del" data-a="del" aria-label="행 삭제">×</button></td>
 </tr></template>
 
