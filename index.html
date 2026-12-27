@@ -45,8 +45,9 @@ h1,h2,p{margin:0}
 .btn .cnt{background:var(--bad);color:#fff;border-radius:99px;font-size:12px;line-height:20px;min-width:20px;padding:0 6px}
 
 /* 상단 */
-/* iOS 26은 맨 위에 높이 10px이 넘는 불투명 고정 요소가 있어야 상태바를 단색으로 칠함(없으면 블러). 12px 아래로 줄이지 말 것 */
-@media screen{body::before{content:"";position:fixed;z-index:19;top:0;left:0;right:0;height:calc(12px + env(safe-area-inset-top));background-color:var(--bg);pointer-events:none}}
+/* iOS 26은 맨 위의 불투명 고정 요소(높이 10px 초과)를 찾아 상태바를 단색으로 칠함. 없으면 블러.
+   ::before 같은 가상 요소는 인식되지 않으므로 실제 div로 두고, 12px 아래로 줄이지 말 것 */
+#tint{position:fixed;z-index:19;top:0;left:0;right:0;height:calc(12px + env(safe-area-inset-top));background-color:var(--bg);pointer-events:none}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}
 .brand{flex:1 1 auto;font-size:19px;font-weight:800;letter-spacing:-.02em}
 .brand span{font-weight:500;color:var(--sub);font-size:15px;margin-left:4px;letter-spacing:0}
@@ -244,7 +245,7 @@ dialog::backdrop{background:#12181BA6}
 .pv.hx .rm{grid-column:1;grid-row:2;align-self:end}
 @media(min-width:720px){.pv.hx{grid-template-columns:36px minmax(0,3.6fr) repeat(3,84px) 44px}.pv.pr.hx{grid-template-columns:36px minmax(0,3fr) repeat(3,60px) 74px 74px 86px 40px}.pv.hx .rm{grid-column:-2;grid-row:1}}
 /* 로그인 전에는 로그인 화면 말고 아무것도 그리지 않음 (인쇄 포함) */
-.locked>*:not(#login){display:none!important}
+.locked>*:not(#login,#tint){display:none!important}
 body:not(.locked)>#login{display:none}
 #login{min-height:100dvh;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
 .lcard{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 22px 24px}
@@ -388,6 +389,7 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 </style>
 </head>
 <body class="locked">
+<div id="tint" aria-hidden="true"></div>
 <div id="login"><div class="lcard">
   <img src="./icons/icon-192.png" alt="" width="64" height="64">
   <h1>LotLog · 랏로그</h1>
