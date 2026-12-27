@@ -82,6 +82,7 @@ h1,h2,p{margin:0}
 .badge{display:inline-block;border-radius:6px;padding:3px 8px;font-size:13px;font-weight:700;white-space:nowrap;background:#E2E7E7;color:#48535A}
 .done .badge{background:var(--ok-bg);color:var(--ok)}
 .issue .badge{background:var(--bad-bg);color:var(--bad)}
+.badge.b-ok{background:var(--ok-bg);color:var(--ok)}.badge.b-bad{background:var(--bad-bg);color:var(--bad)}.badge.b-no{background:#E2E7E7;color:#48535A}.bdg{display:flex;flex-wrap:wrap;gap:4px}@media(min-width:960px){.c-st .badge{white-space:normal;font-size:12px;padding:3px 6px;line-height:1.3}}
 .diff{display:inline-block;border-radius:6px;padding:3px 8px;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--sub)}
 .diff.z{color:var(--ok);background:var(--ok-bg)}.diff.m{color:var(--bad);background:var(--bad-bg)}.diff.p{color:var(--over);background:var(--over-bg)}
 .okbtn{border:1px solid var(--ok);background:#fff;color:var(--ok);border-radius:8px;min-height:44px;padding:0 12px;font-weight:700;white-space:nowrap}
@@ -515,7 +516,7 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 </main></div>
 
 <template id="tpl"><tr class="row">
-  <td class="c-st"><span class="badge"></span></td>
+  <td class="c-st"><span class="bdg"></span></td>
   <td class="c-name"><div class="nm"><div><input class="in" data-f="name" placeholder="품명" aria-label="품명" autocomplete="off"><input class="in" data-f="option" placeholder="옵션 (색상·사이즈)" aria-label="옵션" autocomplete="off"></div></div></td>
   <td class="c-b"><span class="lab">시킨 묶음</span><input class="in n" data-f="bundleCount" inputmode="numeric" aria-label="시킨 묶음 수" autocomplete="off"></td>
   <td class="c-u"><span class="lab">묶음당 개수</span><input class="in n" data-f="unitPerBundle" inputmode="numeric" aria-label="묶음당 개수" autocomplete="off"></td>
@@ -880,11 +881,15 @@ function stat(i) {
   return diffOf(i) === 0 ? 'done' : 'issue';
 }
 const LABEL = { wait: '대기', done: '완료', issue: '이슈' };
-function badge(i) {
-  const s = stat(i); if (s !== 'issue') return LABEL[s];
-  const d = diffOf(i), a = [];
-  if (i.bad > 0) a.push('불량'); if (d < 0) a.push('누락'); if (d > 0) a.push('초과');
-  return '이슈 · ' + a.join('·');
+/* 검수 완료와 이슈는 따로 봄: 수량을 다 셌고 발주만큼(또는 더) 왔으면 불량이 있어도 검수는 완료. 덜 온 품목만 미완료 */
+const isDone = i => i.ok !== null && diffOf(i) >= 0;
+const inTab = (i, t) => t === 'all' || (t === 'wait' ? i.ok === null : t === 'done' ? isDone(i) : stat(i) === 'issue'); // 불량이 있는 완료 품목은 '완료'와 '이슈만 보기' 양쪽에 보임
+function badges(i) {
+  const d = diffOf(i), b = (t, c) => h('span', { className: 'badge ' + c }, t);
+  if (i.ok === null) return [b('대기', 'b-no'), i.bad ? b(`불량 ${fmt(i.bad)}`, 'b-bad') : null].filter(Boolean);
+  if (d < 0) return [b('이슈 · ' + (i.bad ? '불량·누락' : '누락'), 'b-bad')];
+  if (!i.bad) return d ? [b(`입고 완료 (정상 ${fmt(i.ok)})`, 'b-ok'), b('이슈 · 초과', 'b-bad')] : [b('완료', 'b-ok')];
+  return [b(`입고 완료 (정상 ${fmt(i.ok)})`, 'b-ok'), i.issueStatus === 'resolved' ? b(`이슈 완료 (불량 ${fmt(i.bad)})`, 'b-ok') : b(`이슈 대기 (불량 ${fmt(i.bad)})`, 'b-bad')];
 }
 
 /* ── 표 ── */
@@ -901,8 +906,8 @@ function makeRow(i) {
 function paint(i, tr = rowOf(i.id)) {
   if (!tr) return;
   const s = stat(i), d = diffOf(i), calc = i.bundleCount * i.unitPerBundle;
-  tr.className = 'row ' + s;
-  tr.querySelector('.badge').textContent = badge(i);
+  tr.className = 'row ' + (isDone(i) && i.bad && i.issueStatus === 'resolved' ? 'done' : s);
+  { const B = tr.querySelector('.bdg'), k = JSON.stringify([i.ok, i.bad, d, i.issueStatus]); if (B.dataset.k !== k) { B.dataset.k = k; B.replaceChildren(...badges(i)); } }
   tr.querySelectorAll('[data-f]').forEach(el => {
     const f = el.dataset.f, v = f === 'ok' ? (i.ok ?? '') : f === 'bad' ? (i.bad || '') : i[f];
     // 입력 중인 칸은 커서가 튀지 않도록 값이 다를 때만 갱신
@@ -929,7 +934,7 @@ function refresh() { summary(); filter(); }
 function summary() {
   const list = scoped(); paintScope();
   const c = { wait: 0, done: 0, issue: 0 }; let ord = 0, ok = 0;
-  for (const i of list) { c[stat(i)]++; ord += i.totalOrdered; ok += i.ok ?? 0; }
+  for (const i of list) { for (const k in c) if (inTab(i, k)) c[k]++; ord += i.totalOrdered; ok += i.ok ?? 0; }
   const pct = list.length ? Math.floor(c.done / list.length * 100) : 0;
   $('#sAll').textContent = fmt(list.length); $('#sDone').textContent = fmt(c.done); $('#sPct').textContent = pct + '%';
   $('#sIssue').textContent = fmt(c.issue); $('#sOrd').textContent = fmt(ord); $('#sOk').textContent = fmt(ok);
@@ -945,7 +950,7 @@ function filter() {
   for (const i of items) {
     const tr = rowOf(i.id); if (!tr) continue;
     const t = (i.name + ' ' + i.option).toLowerCase();
-    const hit = inScope(i) && (tab === 'all' || stat(i) === tab) && q.every(w => t.includes(w));
+    const hit = inScope(i) && inTab(i, tab) && q.every(w => t.includes(w));
     // 지금 만지고 있는 행은 상태가 바뀌어도 바로 사라지지 않게 유지
     tr.hidden = !(hit || (i.id === pinned && inScope(i))); if (!tr.hidden) shown++;
   }
@@ -1072,7 +1077,7 @@ async function copy(text) {
 /* ── 이슈 관리: 미송·교환·환불 추적 ── */
 const mismatch = i => i.bad > 0 || (i.ok !== null && i.ok + i.bad < i.totalOrdered); // 불량이 있거나 부족한 품목
 const shortOf = i => i.ok !== null ? Math.max(0, i.totalOrdered - i.ok - i.bad) : 0; // 아직 안 온 수량
-const pending = i => i.issueStatus === 'pending';
+const pending = i => i.issueStatus === 'pending' || (!i.issueStatus && i.bad > 0 && i.ok !== null); // 불량이 있으면 따로 지정하지 않아도 '이슈 완료' 전까지 미해결
 function paintIssue(b, i) { // 지정해 둔 이슈는 수량을 고친 뒤에도 정리할 수 있게 계속 보임
   b.hidden = !mismatch(i) && !i.issueStatus; b.className = 'isb ' + (i.issueStatus || '');
   b.textContent = i.issueStatus ? `${i.issueType || '이슈'} ${pending(i) ? '대기' : '완료'}` : '이슈 관리'; b.title = i.issueMemo || '';
@@ -1285,7 +1290,7 @@ $('#deduct').onchange = e => { cfg.deduct = e.target.checked; saveCfg(); };
 $('#dSet').addEventListener('close', () => { if ($('#dPhoto').open) paintPhoto(); });
 $('#tsv').onclick = async () => {
   const c = v => String(v).replace(/[\t\n]/g, ' ');
-  const t = [['상태','품명','옵션','묶음수','묶음당개수','총발주','정상','불량','차이','사유'], ...scoped().map(i => [LABEL[stat(i)], i.name, i.option, i.bundleCount, i.unitPerBundle, i.totalOrdered, i.ok ?? '', i.bad, diffOf(i) ?? '', [...i.tags, i.memo].filter(Boolean).join(', ')])].map(r => r.map(c).join('\t')).join('\n');
+  const t = [['상태','품명','옵션','묶음수','묶음당개수','총발주','정상','불량','차이','사유'], ...scoped().map(i => [isDone(i) && stat(i) === 'issue' ? '완료(이슈)' : LABEL[stat(i)], i.name, i.option, i.bundleCount, i.unitPerBundle, i.totalOrdered, i.ok ?? '', i.bad, diffOf(i) ?? '', [...i.tags, i.memo].filter(Boolean).join(', ')])].map(r => r.map(c).join('\t')).join('\n');
   $('#setMsg').textContent = await copy(t) ? '복사했어요. 엑셀에 붙여넣으세요.' : '이 브라우저에서 복사가 막혀 있어요.';
 };
 /* ── 데이터 내보내기 / 가져오기 ──
@@ -1768,7 +1773,7 @@ function buildPrint(kind = cfg.view === 'insp' ? 'insp' : 'orders') {
   const list = items.filter(i => !rowOf(i.id)?.hidden), B = cfg.blank;
   const body = h('tbody', {}, ...list.map((i, n) => {
     const s = stat(i), d = diffOf(i), b = B || s === 'wait', why = [...i.tags, i.memo.trim()];
-    return h('tr', {}, cell(String(n + 1), 'c'), b ? cell(h('span', { className: 'box' }), 'c') : cell(LABEL[s], 'c'), nameCell(i), cell(fmt(i.bundleCount), 'r'), cell(fmt(i.unitPerBundle), 'r'), cell(h('b', {}, fmt(i.totalOrdered)), 'r'),
+    return h('tr', {}, cell(String(n + 1), 'c'), b ? cell(h('span', { className: 'box' }), 'c') : cell(isDone(i) ? LABEL.done : LABEL[s], 'c'), nameCell(i), cell(fmt(i.bundleCount), 'r'), cell(fmt(i.unitPerBundle), 'r'), cell(h('b', {}, fmt(i.totalOrdered)), 'r'),
       cell(b || i.ok === null ? '' : fmt(i.ok), 'r'), cell(b ? '' : i.bad ? fmt(i.bad) : i.ok === null ? '' : '0', 'r'), cell(b || d === null ? '' : d < 0 ? `누락 ${fmt(d)}` : d > 0 ? `초과 +${fmt(d)}` : '일치', 'c'), memoCell(B ? [] : why));
   }));
   const f = { all: '', wait: '대기', done: '완료', issue: '이슈' }[tab];
@@ -2106,7 +2111,7 @@ function paintItem() {
   $('#itBody').replaceChildren(h('div', { className: 'ith' }, h('div', { className: 'itp' }, g.pic ? thImg(g.pic, g.name) : h('span', { className: 'sub' }, '사진 없음')), h('div', {}, h('p', {}, g.option || h('span', { className: 'sub' }, '옵션 없음')), g.e.sellerCode ? h('p', {}, h('span', { className: 'scd', title: '판매자 상품코드' }, g.e.sellerCode)) : null, h('p', { className: 'sub' }, [g.tag || NOTAG, g.e.loc && `위치 메모 ${g.e.loc}`].filter(Boolean).join(' · ')), h('div', { className: 'itb' }, ...markEl(g), ...comingEl(g), ...lowEl(g), needEl(g)), g.abc || g.old || g.xyz ? h('p', { className: 'sub', style: 'font-size:12px;margin-top:6px' }, [g.abc && `${g.abc}등급: ${abcBy}`, g.xyz && `${g.xyz}: ${XYZ[g.xyz]}`, g.old].filter(Boolean).join(' · ')) : null)),
     h('div', { className: 'it4 num' }, st('정상입고', fmt(g.ok)), st('출고·조정', g.adj ? sgn(g.adj) : '0'), st('현재고', fmt(g.now)), st('안전재고', g.min === null ? '–' : fmt(g.min))), h('div', { className: 'itb' }, ...actions(g).filter(b => b.textContent !== '위치')), ...itemLocs(g),
     h('h3', {}, '최근 발주'), ...(g.ords.length ? g.ords.slice(0, 5).map(([o, x]) => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, o.date || '-'), h('div', {}, vKey(o), h('span', { className: 'sub' }, ` · ${o.status}`)), h('b', {}, `${fmt(x.totalOrdered)}개`))) : [h('p', { className: 'sub' }, '발주 기록이 없어요.')]),
-    h('h3', {}, '입고 검수'), ...(g.insp.length ? [...g.insp].sort((a, b) => str(byOrder(b.orderId)?.date).localeCompare(str(byOrder(a.orderId)?.date))).slice(0, 5).map(i => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, byOrder(i.orderId)?.date || '직접 추가'), h('div', {}, badge(i), i.issueStatus ? h('span', { className: 'sub' }, ` · ${i.issueType || '이슈'} ${pending(i) ? '대기' : '완료'}`) : null), h('span', {}, i.ok === null ? '확인 전' : `정상 ${fmt(i.ok)}` + (i.bad ? ` / 불량 ${fmt(i.bad)}` : '')))) : [h('p', { className: 'sub' }, '검수 기록이 없어요.')]));
+    h('h3', {}, '입고 검수'), ...(g.insp.length ? [...g.insp].sort((a, b) => str(byOrder(b.orderId)?.date).localeCompare(str(byOrder(a.orderId)?.date))).slice(0, 5).map(i => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, byOrder(i.orderId)?.date || '직접 추가'), h('div', {}, h('span', { className: 'bdg', style: 'display:inline-flex' }, ...badges(i)), i.issueStatus ? h('span', { className: 'sub' }, ` · ${i.issueType || '이슈'} ${pending(i) ? '대기' : '완료'}`) : null), h('span', {}, i.ok === null ? '확인 전' : `정상 ${fmt(i.ok)}` + (i.bad ? ` / 불량 ${fmt(i.bad)}` : '')))) : [h('p', { className: 'sub' }, '검수 기록이 없어요.')]));
 }
 function openItem(c) { const g = got1(c); if (!g) return; itC = c; paintItem(); $('#dItem').showModal(); signThumbs().then(fillThumbs); }
 
