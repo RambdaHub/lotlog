@@ -331,6 +331,19 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 #label{display:none}#laPrev{display:grid;place-items:center;background:var(--sunk);border-radius:10px;padding:16px;margin-bottom:12px}#laPrev .lone{box-shadow:0 1px 6px #0003}
 .lone{display:flex;align-items:center;gap:1.5mm;padding:2mm;background:#fff;color:#000;overflow:hidden;box-sizing:border-box}.lone .lq{flex:none;width:var(--q);height:var(--q)}.lone svg{display:block;width:100%;height:100%}.lone .lt{min-width:0;font-size:8.5pt;line-height:1.25;display:grid;gap:.8mm}.lone b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lone span{font-size:7.5pt;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.lone i{font-style:normal;font-weight:700;font-size:8pt;border:.5pt solid #000;border-radius:1mm;padding:0 1mm;justify-self:start;max-width:100%}
 @media print{body.lbl>#print{display:none!important}body.lbl>#label.lsheet{display:block!important}body.lbl .lone{break-after:page;page-break-after:always;break-inside:avoid}body.lbl .lone:last-child{break-after:auto;page-break-after:auto}html:has(body.lbl){overflow:visible!important}}
+/* 보관 위치 */
+#stSub{margin-bottom:10px}#stSub button{padding:0 6px}@media(min-width:720px){#stSub{max-width:520px}}
+.lpic{display:block;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--sunk);overflow:hidden;padding:0}.lpic img{display:block;width:100%;height:100%;object-fit:cover}
+.lpl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px}.lch{border:1px solid #B9CBEF;background:var(--over-bg);color:var(--over);border-radius:7px;min-height:30px;padding:0 8px;font-size:13px;text-align:left}@media(pointer:coarse){.lch{min-height:38px}}
+.lcb{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:12px;font-weight:600;min-height:30px;padding:0 6px;margin-top:4px;color:#48535A;max-width:100%}.lcb.on{background:var(--over-bg);border-color:#B9CBEF;color:var(--over)}@media(pointer:coarse){.lcb{min-height:38px}}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.lrow .isb{margin:0}.lrow .sub{font-size:13px}.lrow.sel{grid-template-columns:24px 44px minmax(0,1fr) auto}.lrow.img{grid-template-columns:44px minmax(0,1fr) auto}.lrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}.lrow .gl{border:0;background:none;padding:0;text-align:left;min-width:0}
+.bss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}@media(min-width:900px){.bss{grid-template-columns:repeat(8,minmax(0,1fr))}}.bs{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;text-align:left}.bs span{display:block;font-size:12px;color:var(--sub);white-space:nowrap}.bs b{font-size:18px}.bs.bad{background:var(--bad-bg);border-color:#E9A8A2}.bs.bad b{color:var(--bad)}
+.bxh{font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 6px}#bxList{display:grid;gap:8px}@media(min-width:900px){#bxList{grid-template-columns:repeat(2,minmax(0,1fr))}.bxh{grid-column:1/-1}}.bxc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px 10px 16px;box-shadow:inset 6px 0 0 var(--c)}.bxc small{display:block;font-size:13px}
+.bhd{display:flex;gap:10px;align-items:center;margin-bottom:8px}.bhd h2{font-size:18px;font-weight:700}.mapw{overflow-x:auto;padding:4px;margin:0 -4px}
+#bxMap{display:grid;grid-template-columns:repeat(var(--n),minmax(74px,1fr));grid-auto-rows:92px;gap:5px;background:var(--c);padding:7px;border-radius:12px;min-width:min-content;max-width:calc(var(--n) * 150px + 20px)}@media(min-width:720px){#bxMap{grid-auto-rows:108px}}
+.cel{position:relative;border:0;border-radius:7px;background:#fff;overflow:hidden;padding:0;min-width:0;text-align:left}.cel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cel.emp{background:#F5F7F7}.cel.off{background:repeating-linear-gradient(45deg,#C9D0D0 0 6px,#DDE2E2 6px 12px)}.cel .cn{position:absolute;top:4px;left:4px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:5px;padding:0 5px;line-height:18px;max-width:calc(100% - 8px);overflow:hidden;white-space:nowrap}.cel .ck{position:absolute;top:4px;right:4px;background:#fff;border-radius:5px;font-size:11px;font-weight:700;padding:0 4px;line-height:18px}.cel .ct{position:absolute;left:0;right:0;bottom:0;background:#fffffff0;font-size:11px;line-height:1.3;padding:2px 5px 3px;display:block}.cel .ct b{display:block;font-size:14px}.cel .ct span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cel .ct em{font-style:normal;font-weight:700;color:#8A4B00}.cel.emp .ct,.cel.off .ct{background:none;color:var(--sub)}.cel.full{box-shadow:inset 0 0 0 3px #E3B800}
+.cel.on{outline:4px solid var(--tag);outline-offset:1px;z-index:1;box-shadow:0 0 0 7px var(--ink)}@media(prefers-reduced-motion:no-preference){.cel.on{animation:celon .5s 3 alternate}}@keyframes celon{to{transform:scale(1.05)}}
+#llPrev{display:grid;place-items:center;background:var(--sunk);border-radius:10px;padding:16px}#llPrev canvas{box-shadow:0 1px 6px #0003}#llChips{max-height:150px;overflow:auto}.lone img{display:block}
 /* ── A4 인쇄: 화면 UI 대신 #print 전용 문서만 출력 ── */
 #print{display:none}
 @page{size:A4 portrait;margin:10mm} /* 인쇄 폭 190mm. 숫자 칸은 최소로, 남는 폭은 품명·비고로 */
@@ -469,16 +482,28 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 </div>
 
 <div id="vStock" hidden><main class="wrap" aria-label="재고">
+  <div class="tabs" id="stSub" role="group" aria-label="재고 메뉴"><button data-v="all">전체 재고</button><button data-v="box">보관함</button><button data-v="no">위치 미지정</button><button data-v="log">이동 이력</button></div>
+  <div id="svAll">
   <div class="stt" id="stTools"><button class="btn" id="stOut">출고 CSV 차감</button><button class="btn" id="stCount">실사 체크</button><button class="btn" id="stKit">세트 관리</button><button class="btn" id="stExp">CSV 내보내기</button><button class="btn" id="stHist">이력</button><span class="kpi num" id="stKpi" hidden></span></div>
   <div class="stt" id="stCt" hidden><div class="tabs num" id="stRecT" role="group" aria-label="실사 대상" style="flex:1 1 200px"><button data-v="0">전체</button><button data-v="1"></button></div><label class="chk"><input type="checkbox" id="stBlind">현재고 숨기기(블라인드)</label></div>
   <p class="sum1 num" id="stSum"></p>
-  <div class="stt"><input class="search" id="stQ" type="search" placeholder="품명·옵션·위치 검색" aria-label="재고 검색" autocomplete="off" enterkeyhint="search"><div class="tabs" id="stView" role="group" aria-label="보기 방식"><button data-v="list">리스트</button><button data-v="gal">갤러리</button><button data-v="mx">매트릭스</button></div></div>
+  <div class="stt"><input class="search" id="stQ" type="search" placeholder="상품·위치·주문번호 검색" aria-label="재고 검색" autocomplete="off" enterkeyhint="search"><div class="tabs" id="stView" role="group" aria-label="보기 방식"><button data-v="list">리스트</button><button data-v="gal">갤러리</button><button data-v="mx">매트릭스</button></div><button class="btn scan" data-scan aria-label="QR 스캔" title="QR 스캔"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></button></div>
   <div class="chips" id="stTags" role="group" aria-label="태그 필터"></div>
   <div class="stt" id="stBufL" style="align-items:center"><button class="btn" id="stRec" style="flex:none">추천 안전재고 일괄 적용</button><label class="chk" style="font-size:13px"><input type="checkbox" id="stBuf">여유 1.2배</label></div>
   <p id="stMsg" role="status" style="color:var(--ok)"></p>
   <div class="panel"><div id="stList"></div></div>
   <div class="sbar" id="stFoot" hidden><button class="btn" id="stStop">그만하기</button><span class="grow"></span><button class="btn dark" id="stShow">차이 확인</button><button class="btn primary" id="stApply" disabled>실사 차이 반영</button></div>
   <div class="sbar" id="stPick" hidden><button class="btn" id="stUnpick">선택 해제</button><span class="grow"></span><button class="btn primary num" id="stRe"></button></div>
+  </div>
+  <div id="svBox" hidden>
+    <div id="bxHome"><div class="bss" id="bxSum"></div><p class="sub" id="bxNote" style="font-size:12px;margin-bottom:8px">칸 점유율은 상품이 든 칸 수의 비율이에요. 칸이 얼마나 찼는지는 뜻하지 않아요.</p><div class="stt"><button class="btn primary" id="bxNew">+ 보관함 등록</button><button class="btn" id="bxLab">보관함 라벨 모아 뽑기</button><button class="btn scan" data-scan aria-label="QR 스캔" title="QR 스캔"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></button></div><div id="bxList"></div></div>
+    <div id="bxOne" hidden><div class="bhd"><button class="btn icon" id="bxBack" aria-label="보관함 목록으로">‹</button><div id="bxPhoto"></div><div style="min-width:0"><h2 id="bxTitle"></h2><p class="sub num" id="bxPath" style="font-size:13px"></p></div></div><p id="bxMemo" class="sub" style="margin-bottom:8px"></p>
+      <div class="stt"><button class="btn primary" id="bxPut">상품 넣기</button><button class="btn" id="bxEdit">보관함 수정</button><button class="btn" id="bxQr">QR 라벨</button><button class="btn" id="bxMoveAll">보관함 전체 이동</button></div>
+      <div class="mapw"><div id="bxMap" role="group" aria-label="보관함 지도"></div></div><p class="sub" id="bxLeg" style="font-size:12px;margin:4px 0 10px">칸을 누르면 넣어 둔 상품을 모두 볼 수 있어요. 노란 테두리는 직접 '가득 참'으로 표시한 칸이에요.</p>
+      <div class="panel"><div class="bhd" style="margin:8px 0 4px;justify-content:space-between"><h2 style="margin:0">이 보관함의 상품</h2><button class="isb" id="bxAll" style="margin:0">전체 선택</button></div><div id="bxItems"></div></div><div class="sbar" id="bxBar" hidden><span class="grow"></span><button class="btn primary num" id="bxMv"></button></div></div>
+  </div>
+  <div id="svNo" hidden><div class="note err mb-2" id="noMis" hidden></div><div class="stt"><input class="search" id="noQ" type="search" placeholder="상품명·매입처·주문번호 검색" aria-label="위치 미지정 검색" autocomplete="off" enterkeyhint="search"></div><div class="chips" id="noSt" role="group" aria-label="재고 상태" style="margin-bottom:8px"></div><div class="panel"><div id="noList"></div></div><div class="sbar" id="noBar" hidden><span class="grow"></span><button class="btn primary num" id="noGo"></button></div></div>
+  <div id="svLog" hidden><div class="stt"><input class="search" id="loQ" type="search" placeholder="상품명·위치·메모 검색" aria-label="이동 이력 검색" autocomplete="off" enterkeyhint="search"></div><div class="panel"><div id="loList"></div></div><p class="sub mt-2" style="font-size:12px">최근 300건 정도를 보관해요.</p></div>
 </main></div>
 
 <div id="vStats" hidden><main class="wrap" aria-label="통계">
@@ -494,7 +519,7 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
   <td class="c-t"><span class="lab">총 발주(낱개)</span><input class="in n" data-f="totalOrdered" inputmode="numeric" aria-label="총 발주 낱개" autocomplete="off"><button class="reset num" data-a="reset" hidden></button></td>
   <td class="c-ok"><span class="lab">정상 수량</span><div class="pair"><input class="in n" data-f="ok" inputmode="numeric" placeholder="–" aria-label="정상 수량" autocomplete="off"><button class="okbtn" data-a="ok">전량 OK</button></div><button class="restbtn num" data-a="rest" hidden></button></td>
   <td class="c-bad"><span class="lab">불량 수량</span><div class="pair"><button class="step" data-a="minus" aria-label="불량 1 감소">−1</button><input class="in n" data-f="bad" inputmode="numeric" placeholder="0" aria-label="불량 수량" autocomplete="off"><button class="step plus" data-a="plus" aria-label="불량 1 증가">+1</button></div></td>
-  <td class="c-diff"><span class="lab">차이</span><span class="diff"></span><button class="isb" data-a="issue" hidden></button><button class="isb pt" data-a="part" hidden>부분 입고 처리</button><span class="iph"></span></td>
+  <td class="c-diff"><span class="lab">차이</span><span class="diff"></span><button class="isb" data-a="issue" hidden></button><button class="isb pt" data-a="part" hidden>부분 입고 처리</button><span class="iph"></span><button class="lcb" data-a="loc" hidden></button></td>
   <td class="c-why"><button class="whyopen" data-a="why">사유·메모 추가</button><div class="whybody"><div class="chips"></div><input class="in" data-f="memo" placeholder="메모" aria-label="사유 메모" autocomplete="off"></div></td>
   <td class="c-del"><button class="del" data-a="del" aria-label="행 삭제">×</button></td>
 </tr></template>
@@ -583,9 +608,9 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 <dialog id="dAdj" aria-labelledby="hAdj">
   <div class="dh"><h2 id="hAdj">재고 조정</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db"><p style="margin-bottom:10px"><b id="adName"></b> <span class="sub num" id="adNow"></span></p>
-    <div class="tabs" id="adDir" role="group" aria-label="조정 방향" style="flex:none;margin-bottom:8px"><button data-v="-1">빼기 (판매·출고)</button><button data-v="1">더하기</button></div>
+    <div class="tabs" id="adDir" role="group" aria-label="조정 방향" style="flex:none;margin-bottom:8px"><button data-v="-1">빼기 (판매·출고)</button><button data-v="1">더하기</button></div><label style="display:block;margin:10px 0"><span class="lab">어디에서 뺄까요</span><select class="in" id="adFrom"></select></label>
     <div class="hf"><label><span class="lab">수량</span><input class="in n" id="adQ" inputmode="numeric" placeholder="0" autocomplete="off"></label><label><span class="lab">메모</span><input class="in" id="adMemo" maxlength="60" autocomplete="off"></label>
-      <label><span class="lab">안전재고 기준</span><input class="in n" id="adMin" inputmode="numeric" placeholder="없음" autocomplete="off"></label><label><span class="lab">최대 재고 (넘으면 과잉)</span><input class="in n" id="adMax" inputmode="numeric" placeholder="없음" autocomplete="off"></label><label><span class="lab">보관 위치</span><input class="in" id="adLoc" maxlength="30" autocomplete="off"></label>
+      <label><span class="lab">안전재고 기준</span><input class="in n" id="adMin" inputmode="numeric" placeholder="없음" autocomplete="off"></label><label><span class="lab">최대 재고 (넘으면 과잉)</span><input class="in n" id="adMax" inputmode="numeric" placeholder="없음" autocomplete="off"></label><label><span class="lab">위치 메모</span><input class="in" id="adLoc" maxlength="30" autocomplete="off"></label>
       <label><span class="lab">태그</span><input class="in" id="adTag" list="tagList" maxlength="12" placeholder="미분류" autocomplete="off"><datalist id="tagList"></datalist></label></div></div>
   <div class="df"><button class="btn primary" id="adSave">저장</button></div>
 </dialog>
@@ -622,7 +647,7 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 
 <dialog id="dSub" aria-labelledby="hSub">
   <div class="dh"><h2 id="hSub">빠른 차감</h2><button class="del" data-close aria-label="닫기">×</button></div>
-  <div class="db"><p><b id="suName"></b> <span class="sub num" id="suNow"></span></p><div class="chips" id="suWhy" role="group" aria-label="사유" style="margin-top:12px"></div><div class="stp"><button class="step" id="suM" aria-label="1 줄이기">−</button><input class="in n" id="suQ" inputmode="numeric" aria-label="차감 수량" autocomplete="off" style="text-align:center"><button class="step" id="suP" aria-label="1 늘리기">+</button></div></div>
+  <div class="db"><p><b id="suName"></b> <span class="sub num" id="suNow"></span></p><div class="chips" id="suWhy" role="group" aria-label="사유" style="margin-top:12px"></div><div class="stp"><button class="step" id="suM" aria-label="1 줄이기">−</button><input class="in n" id="suQ" inputmode="numeric" aria-label="차감 수량" autocomplete="off" style="text-align:center"><button class="step" id="suP" aria-label="1 늘리기">+</button></div><label style="display:block;margin:10px 0"><span class="lab">어디에서 뺄까요</span><select class="in" id="suLoc"></select></label></div>
   <div class="df"><button class="btn primary num" id="suGo">차감</button></div>
 </dialog>
 <dialog id="dExp" aria-labelledby="hExp">
@@ -650,6 +675,45 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
   <div class="dh"><h2 id="hRe">재발주 초안</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db"><p class="sub" style="font-size:14px">가장 최근에 주문한 공급처별로 묶었어요. 묶음 수를 0으로 두면 빠져요. 단가는 1묶음 가격이에요.</p><div id="reList"></div></div>
   <div class="paysum num" id="reSum"></div><div class="df"><button class="btn primary" id="reGo">초안 주문 등록</button></div>
+</dialog>
+
+<!-- 보관 위치 -->
+<dialog id="dBox" aria-labelledby="hBox">
+  <div class="dh"><h2 id="hBox">보관함 등록</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><div class="hf"><label style="grid-column:1/-1"><span class="lab">보관함 이름</span><input class="in" id="bfName" maxlength="40" placeholder="예: A 보관함" autocomplete="off"></label><label><span class="lab">유형</span><select class="in" id="bfT"></select></label><label><span class="lab">색상</span><input class="in" type="color" id="bfCol" style="padding:4px"></label>
+      <label><span class="lab">보관 장소 (선택)</span><input class="in" id="bfPlace" list="plList" maxlength="40" placeholder="예: 작업 공간" autocomplete="off"><datalist id="plList"></datalist></label><label><span class="lab">선반·수납 구역 (선택)</span><input class="in" id="bfZone" list="znList" maxlength="40" autocomplete="off"><datalist id="znList"></datalist></label></div>
+    <span class="lab">칸 구성</span><div class="chips" id="bfG" role="group" aria-label="칸 구성"></div>
+    <div class="hf" style="padding-bottom:4px;margin-top:6px"><label><span class="lab">행 (세로)</span><input class="in n" id="bfR" inputmode="numeric" autocomplete="off"></label><label><span class="lab">열 (가로)</span><input class="in n" id="bfC" inputmode="numeric" autocomplete="off"></label></div><p class="sub" id="bfN" style="font-size:13px"></p>
+    <div class="itb" id="bfPh" style="margin:12px 0"></div><label><span class="lab">메모</span><input class="in" id="bfMemo" maxlength="200" autocomplete="off"></label><p class="sub num mt-2" id="bfId" style="font-size:13px"></p><div class="note err mt-2" id="bfErr" role="alert" hidden></div></div>
+  <div class="df"><button class="btn" id="bfDel" style="color:var(--bad)">삭제</button><span class="grow"></span><button class="btn primary" id="bfSave">저장</button></div>
+</dialog>
+<dialog id="dCell" aria-labelledby="ceName">
+  <div class="dh"><h2 id="ceName"></h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><p class="sub num" id="cePath" style="font-size:13px;margin-bottom:8px"></p><div class="tabs" id="ceSt" role="group" aria-label="칸 상태"></div><div id="ceList" style="margin:8px 0"></div>
+    <div class="itb"><button class="btn primary" id="cePut">상품 넣기</button><button class="btn" id="ceQr">QR 라벨</button><button class="btn" id="ceMap">지도에서 보기</button></div>
+    <details class="cmp"><summary>칸 번호·크기·메모</summary><div class="hf"><label><span class="lab">칸 번호나 이름</span><input class="in" id="ceNo" maxlength="12" autocomplete="off"></label><label><span class="lab">메모</span><input class="in" id="ceMemo" maxlength="100" autocomplete="off"></label><label><span class="lab">가로로 합칠 칸 수</span><input class="in n" id="ceW" inputmode="numeric" autocomplete="off"></label><label><span class="lab">세로로 합칠 칸 수</span><input class="in n" id="ceH" inputmode="numeric" autocomplete="off"></label></div><div class="note err mb-2" id="ceErr" role="alert" hidden></div><button class="btn" id="ceSave">칸 저장</button></details></div>
+</dialog>
+<dialog id="dPut" aria-labelledby="hPut">
+  <div class="dh"><h2 id="hPut">위치 지정</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><label id="puPick"><span class="lab">상품</span><select class="in" id="puC"></select></label><p><b id="puName"></b></p><p class="sub" id="puAt" style="font-size:13px"></p>
+    <span class="lab" style="margin-top:10px">상태</span><div class="tabs" id="puSt" role="group" aria-label="재고 상태"></div>
+    <div class="hf" id="puWhere" style="margin-top:10px;padding-bottom:0"><label><span class="lab">보관함</span><select class="in" id="puB"></select></label><label><span class="lab">칸</span><select class="in" id="puCell"></select></label></div>
+    <div class="hf" style="margin-top:10px"><label><span class="lab">수량</span><input class="in n" id="puQ" inputmode="numeric" autocomplete="off"></label><label><span class="lab">단위</span><input class="in" id="puU" maxlength="8" autocomplete="off"></label><p class="sub num" id="puMax" style="grid-column:1/-1;font-size:13px"></p><label><span class="lab">보관 시작일</span><input class="in" type="date" id="puT"></label><label><span class="lab">입고 건</span><select class="in" id="puSrc"></select></label><label style="grid-column:1/-1"><span class="lab">메모</span><input class="in" id="puMemo" maxlength="100" autocomplete="off"></label></div><div class="note err mb-2" id="puErr" role="alert" hidden></div></div>
+  <div class="df"><button class="btn primary" id="puGo">저장</button></div>
+</dialog>
+<dialog id="dMove" aria-labelledby="hMove">
+  <div class="dh"><h2 id="hMove">위치 이동</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><p id="mvInfo"></p><p class="sub" id="mvAll" style="font-size:13px">여러 건은 각각 전체 수량을 옮겨요.</p>
+    <div class="hf" style="margin-top:10px"><label id="mvQL" style="grid-column:1/-1"><span class="lab num" id="mvMaxT"></span><input class="in n" id="mvQ" inputmode="numeric" autocomplete="off"></label><label><span class="lab">옮길 보관함</span><select class="in" id="mvB"></select></label><label><span class="lab">칸</span><select class="in" id="mvCell"></select></label><label style="grid-column:1/-1"><span class="lab">메모</span><input class="in" id="mvMemo" maxlength="100" autocomplete="off"></label></div><p class="sub" style="font-size:13px">위치를 옮겨도 전체 재고 수량은 바뀌지 않아요.</p><div class="note err mt-2" id="mvErr" role="alert" hidden></div></div>
+  <div class="df"><button class="btn primary" id="mvGo">이동</button></div>
+</dialog>
+<dialog id="dLoc" aria-labelledby="hLoc">
+  <div class="dh"><h2 id="hLoc">위치 라벨</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><div id="llPrev"></div><p class="sub num" id="llInfo" role="status" style="text-align:center;margin:6px 0 10px"></p><button class="isb" id="llAllB" style="margin:0 0 6px"></button><div class="chips" id="llChips" role="group" aria-label="라벨을 뽑을 위치"></div>
+    <div class="chips" id="llP" role="group" aria-label="자주 쓰는 크기" style="margin-top:10px"><button class="chip" data-s="40x30">40×30</button><button class="chip" data-s="50x30">50×30</button><button class="chip" data-s="60x40">60×40</button><button class="chip" data-s="100x150">100×150</button></div>
+    <div class="hf" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px"><label><span class="lab">너비 (mm)</span><input class="in n" id="llW" inputmode="decimal" autocomplete="off"></label><label><span class="lab">높이 (mm)</span><input class="in n" id="llH" inputmode="decimal" autocomplete="off"></label><label><span class="lab">위치마다 장수</span><input class="in n" id="llN" inputmode="numeric" autocomplete="off"></label></div>
+    <p class="sub" style="font-size:13px">XP-D461B 같은 감열 프린터는 넣은 용지와 같은 크기를 적어 주세요. 폰에서 바로 인쇄되지 않으면 PDF로 저장해 쓰던 인쇄 앱에서 '실제 크기(100%)'로 뽑으면 돼요.</p></div>
+  <div class="df"><button class="btn" id="llPng">이미지 저장</button><button class="btn" id="llPdf">PDF 저장</button><button class="btn primary" id="llPrint">인쇄</button></div>
 </dialog>
 
 <!-- 이슈 관리 -->
@@ -744,7 +808,7 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
-const K_ITEMS = 'lotlog:items', K_SET = 'lotlog:settings', K_ORD = 'lotlog:orders', K_SYNC = 'lotlog:sync', K_STK = 'lotlog:stock';
+const K_ITEMS = 'lotlog:items', K_SET = 'lotlog:settings', K_ORD = 'lotlog:orders', K_SYNC = 'lotlog:sync', K_STK = 'lotlog:stock', K_LOC = 'lotlog:loc';
 const TAGS = ['파손','색상오류','수량부족','이염','오배송'];
 /* 앞의 모델이 종료되었거나 키에 권한이 없으면(404) 다음 모델로 자동 전환 */
 const MODELS = {
@@ -795,7 +859,7 @@ const byId = id => items.find(i => i.id === id);
 const putBad = new Set();
 function put(k, v) {
   let full = false; const was = putBad.size;
-  if (k === K_ITEMS || k === K_ORD || k === K_STK) todaySoon(); if ((k === K_ITEMS || k === K_ORD || k === K_STK) && !applying) { if (offline) offSoon(); queueSync(); if (k !== K_STK) logSoon(); }
+  const isD = [K_ITEMS, K_ORD, K_STK, K_LOC].includes(k); if (isD) todaySoon(); if (isD && !applying) { if (offline) offSoon(); queueSync(); if (k === K_ITEMS || k === K_ORD) logSoon(); }
   try { localStorage.setItem(k, JSON.stringify(v)); putBad.delete(k); }
   catch (e) { putBad.add(k); full = e?.name === 'QuotaExceededError' || e?.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e?.code === 22; }
   if (putBad.size && (full || !was)) $('#saveErr').firstElementChild.textContent = full ? '저장 공간이 가득 차서 방금 바꾼 내용이 저장되지 않았어요. 설정에서 데이터를 내보낸 뒤 "썸네일만 모두 비우기"를 누르면 공간이 생겨요.' : '이 브라우저에 저장하지 못하고 있어요. 창을 닫기 전에 설정에서 데이터를 내보내 두세요.';
@@ -852,6 +916,7 @@ function paint(i, tr = rowOf(i.id)) {
   tr.querySelector('[data-a=minus]').disabled = !i.bad;
   const r = tr.querySelector('[data-a=reset]');
   r.hidden = calc === i.totalOrdered; r.textContent = `${fmt(calc)}로 되돌리기`;
+  { const b = tr.querySelector('.lcb'), L = i.ok > 0 ? Object.values(loc.stockLocations).filter(p => p.src === i.id) : []; b.hidden = !(i.ok > 0); b.classList.toggle('on', !!L.length); b.textContent = L.length ? shortOfLoc(L[0]) + (L.length > 1 ? ` 외 ${L.length - 1}곳` : '') : '위치 지정'; }
   paintIssue(tr.querySelector('.isb'), i); tr.querySelector('.pt').hidden = !shortOf(i); { const b = tr.querySelector('.iph'), k = (i.issuePhotos || []).join(); if (b.dataset.k !== k) { b.dataset.k = k; b.replaceChildren(...shotBtns(i)); } }
   tr.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', i.tags.includes(c.dataset.tag)));
   if (s === 'issue') tr.querySelector('.c-why').classList.add('open');
@@ -958,7 +1023,7 @@ rows.addEventListener('click', e => {
     case 'plus': return step(i, 1);
     case 'minus': return step(i, -1);
     case 'reset': i.totalOrdered = i.bundleCount * i.unitPerBundle; return commit(i);
-    case 'issue': return openIssue(i); case 'part': return openPart(i);
+    case 'issue': return openIssue(i); case 'part': return openPart(i); case 'loc': { flushLog(); const g = spread().get(codeOf(i)); if (!g) return toast('품명을 먼저 적어 주세요'); return canPut(g, 'ok') ? openPut({ c: g.code, src: i.id }) : openItem(g.code); }
     case 'why': tr.querySelector('.c-why').classList.add('open'); return tr.querySelector('[data-f=memo]').focus();
     case 'del': {
       const at = items.indexOf(i); items.splice(at, 1); tr.remove(); pinned = null; save(); refresh(); syncOrder(i.orderId);
@@ -1225,7 +1290,7 @@ $('#tsv').onclick = async () => {
 async function exportData(type, o) {
   await signThumbs(); const O = o ? [o] : orders, I = o ? linked(o.id) : items, pics = await embedThumbs([...O.flatMap(x => x.items), ...I]), E = x => pics.has(x.thumbPath) ? { ...x, thumbUrl: pics.get(x.thumbPath), thumbPath: '' } : x;
   const pack = { app: 'lotlog', version: 1, type, exportedAt: new Date().toISOString(), orders: O.map(x => ({ ...x, items: x.items.map(E) })), items: I.map(E),
-    rounds: o ? (cfg.rounds[o.id] ? { [o.id]: cfg.rounds[o.id] } : {}) : cfg.rounds, ...(!o && stockUsed() ? { stock } : {}) };
+    rounds: o ? (cfg.rounds[o.id] ? { [o.id]: cfg.rounds[o.id] } : {}) : cfg.rounds, ...(!o && stockUsed() ? { stock } : {}), ...(!o && locUsed() ? { loc } : {}) };
   const who = o ? (o.supplier || '주문').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 20) || '주문' : '';
   const f = new File([JSON.stringify(pack)], o ? `lotlog-order-${who}-${o.date || today()}.json` : `lotlog-backup-${today()}.json`, { type: 'application/json' });
   return saveFile(f, true);
@@ -1244,7 +1309,7 @@ function readPack(text) { // 형식 검사 + 정리. 예전 백업 파일(v:2)�
   const I = rawI.filter(plain).map(norm).map(i => { if (seenI.has(i.id)) i.id = uid(); seenI.add(i.id); if (i.orderId && !seenO.has(i.orderId)) { i.orderId = ''; i.src = ''; } return i; });
   if (!O.length && !I.length) throw Error(rawO.length ? '파일 속 주문의 형식이 맞지 않아 읽을 수 없어요.' : '파일에 담긴 주문이 없어요.');
   const R = {}; if (plain(j.rounds)) for (const k of ['all', 'free', ...seenO]) if (Object.hasOwn(j.rounds, k) && typeof j.rounds[k] === 'string') R[k] = j.rounds[k];
-  return { type: j.type === 'single' ? 'single' : 'full', at: str(j.exportedAt), O, I, R, K: plain(j.stock) ? normStock(j.stock) : null, bad: rawO.length - okO.length };
+  return { type: j.type === 'single' ? 'single' : 'full', at: str(j.exportedAt), O, I, R, K: plain(j.stock) ? normStock(j.stock) : null, P: plain(j.loc) ? normLoc(j.loc) : null, bad: rawO.length - okO.length };
 }
 let pack = null;
 document.querySelectorAll('[data-imp]').forEach(b => b.onclick = () => $('#impF').click());
@@ -1265,9 +1330,9 @@ $('#impF').onchange = async e => {
 };
 const bare = x => ({ ...x, thumbUrl: '', thumbPath: '' }), sig = (o, list) => { const w = normO(o); w.items = w.items.map(bare); return JSON.stringify([w, list.filter(i => i.orderId === o.id).map(i => bare(norm(i))).sort((a, b) => a.id < b.id ? -1 : 1)]); }; // 사진은 보관 방식이 달라질 수 있어 비교에서 제외
 const changed = o => sig(o, pack.I) !== sig(byOrder(o.id), items);
-function applyData(nextO, nextI, nextR, msg, nextK = stock) { // 저장에 실패하면 원래대로 돌려 데이터가 섞이거나 사라지지 않게 함
-  flushLog(); const old = [orders, items, cfg.rounds, cfg.scope, stock], had = putBad.size, set = (o, i, r, sc, k) => { orders = o; items = i; cfg.rounds = r; cfg.scope = sc; if (k !== stock) { stock = k; saveStk(); } save(); saveO(); saveCfg(); };
-  set(nextO, nextI, nextR, 'all', nextK);
+function applyData(nextO, nextI, nextR, msg, nextK = stock, doLoc) { // 저장에 실패하면 원래대로 돌려 데이터가 섞이거나 사라지지 않게 함
+  flushLog(); const old = [orders, items, cfg.rounds, cfg.scope, stock, structuredClone(loc)], had = putBad.size, set = (o, i, r, sc, k, L) => { if (L && L !== loc) { loc = L; saveLoc(); } orders = o; items = i; cfg.rounds = r; cfg.scope = sc; if (k !== stock) { stock = k; saveStk(); } save(); saveO(); saveCfg(); };
+  set(nextO, nextI, nextR, 'all', nextK); doLoc?.();
   if (putBad.size && !had) { set(...old); $('#impErr').textContent = '저장 공간이 부족해서 가져오지 못했어요. 기존 내역은 그대로예요. 설정에서 썸네일을 비운 뒤 다시 시도해 주세요.'; $('#impErr').hidden = false; return false; }
   const draw = () => { resetF(); render(); oTab = 'all'; $('#oq').value = ''; renderO(); };
   $('#dImp').close(); draw(); toast(msg, () => { set(...old); draw(); }); return true;
@@ -1282,13 +1347,13 @@ $('#impMerge').onclick = () => {
   }
   const rounds = { ...cfg.rounds }; for (const id of take) if (R[id] && (repIds.has(id) || !rounds[id])) rounds[id] = R[id];
   const skip = O.length - take.size, parts = [add.length && `주문 ${add.length}건 추가`, rep.length && `${rep.length}건 바꿈`, free && `검수 품목 ${free}개 추가`, skip && `${skip}건 건너뜀`].filter(Boolean);
-  if (!take.size && !free) { $('#dImp').close(); return toast('모두 이미 있는 내역이라 추가한 것이 없어요'); }
-  if (applyData(nextO, [...keep, ...more], rounds, parts.join(', '), pack.K && !stockUsed() ? pack.K : stock) && take.size) { take.size === 1 && openO.add([...take][0]); setView('orders'); document.querySelector(`[data-oid="${CSS.escape([...take][0])}"]`)?.scrollIntoView({ block: 'center' }); }
+  if (!take.size && !free) { flushLog(); const n = addLoc(pack.P); $('#dImp').close(); repaintInv(); return toast(n ? `보관 위치 정보 ${n}건을 추가했어요. 주문은 모두 이미 있는 내역이에요` : '모두 이미 있는 내역이라 추가한 것이 없어요'); }
+  if (applyData(nextO, [...keep, ...more], rounds, parts.join(', '), pack.K && !stockUsed() ? pack.K : stock, () => addLoc(pack.P)) && take.size) { take.size === 1 && openO.add([...take][0]); setView('orders'); document.querySelector(`[data-oid="${CSS.escape([...take][0])}"]`)?.scrollIntoView({ block: 'center' }); }
 };
 let over = false; const overArm = v => { over = v; $('#impOver').textContent = v ? `한 번 더 누르면 지금 내역을 지우고 바꿔요` : '전체 덮어쓰기'; };
 $('#impOver').onclick = () => {
   if (!over) { overArm(true); $('#impDup').hidden = false; $('#impDup').textContent = `지금 있는 주문 ${orders.length}건과 검수 품목 ${items.length}개가 모두 지워지고 파일 내용으로 바뀌어요. 로그인한 모두의 목록에서 바뀌어요.`; $('#impRepL').hidden = true; return; }
-  if (applyData(pack.O, pack.I, pack.R, `파일 내용으로 바꿨어요 (주문 ${pack.O.length}건, 검수 품목 ${pack.I.length}개)`, pack.K || stock)) setView(pack.O.length ? 'orders' : 'insp');
+  if (applyData(pack.O, pack.I, pack.R, `파일 내용으로 바꿨어요 (주문 ${pack.O.length}건, 검수 품목 ${pack.I.length}개)`, pack.K || stock, () => { if (pack.P) { loc = pack.P; saveLoc(); } })) setView(pack.O.length ? 'orders' : 'insp');
 };
 let arm = false; const armed = v => { arm = v; $('#clear').textContent = v ? '한 번 더 누르면 모두의 목록에서 비워요' : '검수 목록 비우기'; };
 $('#clear').onclick = () => {
@@ -1505,7 +1570,7 @@ document.addEventListener('paste', e => {
   if (!open && table && !e.target.closest?.('input,textarea')) { e.preventDefault(); openPaste(text); }
 });
 /* 다른 탭에서 바뀐 내용 반영 */
-addEventListener('storage', e => { if (!sess) return; if (e.key === K_SYNC) S = readS(); if (e.key === K_STK) { stock = normStock(load(K_STK, {})); repaintInv(); } if (e.key === K_ITEMS) { items = readItems(); seen = snap(); render(); } if (e.key === K_ORD) { orders = readOrders(); renderO(); refresh(); } if (e.key === K_SET) { const { view, scope } = cfg; cfg = { ...cfg, ...load(K_SET, {}), view, scope }; } });
+addEventListener('storage', e => { if (!sess) return; if (e.key === K_SYNC) S = readS(); if (e.key === K_STK) { stock = normStock(load(K_STK, {})); repaintInv(); } if (e.key === K_LOC) { loc = normLoc(load(K_LOC, {})); repaintInv(); } if (e.key === K_ITEMS) { items = readItems(); seen = snap(); render(); } if (e.key === K_ORD) { orders = readOrders(); renderO(); refresh(); } if (e.key === K_SET) { const { view, scope } = cfg; cfg = { ...cfg, ...load(K_SET, {}), view, scope }; } });
 new ResizeObserver(() => document.documentElement.style.setProperty('--sh', $('#sticky').offsetHeight + 'px')).observe($('#sticky'));
 
 /* share=true: 폰·태블릿에서는 카톡·에어드롭 공유 시트를 먼저 띄우고, 안 되면 다운로드. 홈 화면 앱(iOS)은 다운로드가 불안정해 항상 공유 시트 */
@@ -1761,13 +1826,65 @@ function applyOp(e, op, s = 1) { // 이력 1건을 조정 수량과 일별 출�
   if (Object.keys(o).length) e.out = o; else delete e.out;
 }
 const whoAmI = () => str(sess?.user?.email).split('@')[0].slice(0, 20) || '이 기기';
-function addOp(x, k, q, m = '', s, p) { if (!q) return; const op = { t: Date.now(), w: whoAmI(), c: x.code ?? codeOf(x), n: str(x.name) + (str(x.option) ? ` (${str(x.option)})` : ''), k, q, m, ...(s ? { s } : {}), ...(p ? { p } : {}) }, id = uid(); stock.log[id] = op; if (k !== 'in') applyOp(entry(x), op); return id; }
+function addOp(x, k, q, m = '', s, p) { if (!q) return; const op = { t: Date.now(), w: whoAmI(), c: x.code ?? codeOf(x), n: str(x.name) + (str(x.option) ? ` (${str(x.option)})` : ''), k, q, m, ...(s ? { s } : {}), ...(p ? { p } : {}) }, id = uid(); stock.log[id] = op; if (k !== 'in') applyOp(entry(x), op);
+  if (q < 0 && ['csv', 'adj', 'cnt', 'undo'].includes(k)) locOut(op.c, -q, id, OPS[k] + (m ? ` ${m}` : ''), k === 'undo' ? 'none' : locPref); if (k === 'undo' && q > 0 && s) locBack(s); return id; } // 출고한 만큼 보관 위치에서도 함께 뺌
 /* 두 기기가 동시에 조정해도 수량이 사라지거나 두 번 빠지지 않게, 숫자끼리 비교하지 않고 서버 값에 '나만 가진 이력'을 더함 */
 function mergeStock(b, l, r) {
   if (eq(l, r)) return l; const m = structuredClone(merge(b, l, r)); // 원본(b·l·r)을 함께 고치지 않도록 복사
   for (const c in m.list) { const R = r.list[c]; m.list[c].adj = R ? R.adj : 0; if (R?.out) m.list[c].out = { ...R.out }; else delete m.list[c].out; }
   for (const id in l.log) if (!r.log[id] && !b.log[id]) applyOp(m.list[l.log[id].c], l.log[id]); const kp = [l.kpi, r.kpi].filter(Boolean).sort((a, b) => b.t - a.t)[0]; if (kp) m.kpi = { ...kp }; return normStock(m);
 }
+/* ════ 보관 위치 ════
+   lotlog_orders 표의 id 'loc' 행 하나. locations(보관함·칸), stockLocations(배정), locationMoves(이력).
+   전체 재고는 여기에 저장하지 않음: 위치 미지정 = 현재고 − 위치별 합계. 정상·판매 보류는 현재고 몫, 불량·미검수는 검수 기록의 수량이 한도 */
+const LTYPE = { bead: '다칸 비즈 보관함', drawer: '서랍형 보관함', shelf: '선반형 보관함', box: '일반 수납 박스', bag: '지퍼백 및 개별 봉투', custom: '사용자 정의 보관함' }, LST = { ok: '정상', hold: '판매 보류', raw: '미검수', bad: '불량' }, LK = { put: '위치 지정', move: '위치 이동', clear: '지정 해제', out: '출고 차감', back: '차감 취소', st: '상태 변경', mv: '품명 변경' }, CST = { full: '가득 참', off: '사용 불가' };
+const okBox = s => /^[0-9A-Z]{8}$/.test(s), NOLOC = '위치 미지정', pool = st => st === 'hold' ? 'ok' : st;
+const newBox = () => { let s = ''; do s = Array.from({ length: 8 }, () => '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 34)]).join(''); while (loc.locations[s]); return s; };
+function cellsOf(b) { // 화면에 보이는 칸. 병합한 칸은 왼쪽 위 칸 하나로 대표하고, 칸 id(행.열)는 번호를 바꿔도 그대로라 QR이 유지됨
+  const out = [], hide = new Set(); for (let r = 1; r <= b.rows; r++) for (let c = 1; c <= b.cols; c++) {
+    const id = `${r}.${c}`; if (hide.has(id)) continue; const x = b.cells?.[id] || {}; let cs = Math.min(x.cs || 1, b.cols - c + 1), rs = Math.min(x.rs || 1, b.rows - r + 1); while (cs > 1 && hide.has(`${r}.${c + cs - 1}`)) cs--;
+    for (let i = r; i < r + rs; i++) for (let j = c; j < c + cs; j++) hide.add(`${i}.${j}`); out.push({ id, r, c, rs, cs, no: x.no || p2((r - 1) * b.cols + c), st: x.st || '', memo: x.memo || '' });
+  } return out;
+}
+function normLoc(d) {
+  const out = { kind: 'loc', locations: {}, stockLocations: {}, locationMoves: {} }; if (!plain(d)) return out; const O = v => Object.entries(plain(v) ? v : {}).filter(([, x]) => plain(x)), cut = (s, n) => str(s).slice(0, n), vis = {};
+  for (const [id, b] of O(d.locations)) if (okBox(id) && (str(b.name) || str(b.place) || str(b.zone))) {
+    const rows = Math.min(20, int(b.rows) ?? 0), cols = Math.min(20, int(b.cols) ?? 0), r = out.locations[id] = { name: cut(b.name, 40), type: LTYPE[b.type] ? b.type : 'custom', place: cut(b.place, 40), zone: cut(b.zone, 40), color: /^#[0-9a-f]{6}$/i.test(b.color) ? b.color : '#59646A', rows: cols ? rows : 0, cols: rows ? cols : 0, memo: cut(b.memo, 200), ...(okPath(b.photo) ? { photo: b.photo } : {}) };
+    const C = {}; for (const [k, x] of O(b.cells)) { const [, i, j] = /^(\d+)\.(\d+)$/.exec(k) || []; if (!i || +i > r.rows || +j > r.cols || !+i || !+j) continue; const y = {}; if (cut(x.no, 12)) y.no = cut(x.no, 12); if (CST[x.st]) y.st = x.st; if (cut(x.memo, 100)) y.memo = cut(x.memo, 100); for (const s of ['rs', 'cs']) if (int(x[s]) > 1) y[s] = Math.min(20, int(x[s])); if (Object.keys(y).length) C[k] = y; } if (Object.keys(C).length) r.cells = C; vis[id] = new Set(cellsOf(r).map(c => c.id));
+  }
+  for (const [id, p] of O(d.stockLocations)) if (okCode(id) && okCode(p.c) && sint(p.q) > 0 && LST[p.st] && vis[p.box] && (!p.cell || vis[p.box].has(p.cell))) out.stockLocations[id] = { c: p.c, n: cut(p.n, 200), box: p.box, cell: str(p.cell), st: p.st, src: cut(p.src, 60), q: sint(p.q), unit: cut(p.unit, 8) || '개', t: /^\d{4}-\d\d-\d\d$/.test(p.t) ? p.t : '', memo: cut(p.memo, 100) }; // 보관함이나 칸이 없어진 배정은 버림 → 그 수량은 자동으로 '위치 미지정'이 됨
+  const L = O(d.locationMoves).filter(([k, e]) => /^\w+$/.test(k) && LK[e.k] && sint(e.q) > 0).map(([k, e]) => [k, { t: sint(e.t), w: cut(e.w, 20), k: e.k, c: okCode(e.c) ? e.c : '', n: cut(e.n, 200), q: sint(e.q), f: okCode(e.f) ? e.f : '', o: okCode(e.o) ? e.o : '', a: cut(e.a, 160), b: cut(e.b, 160), m: cut(e.m, 160) }]).sort((a, b) => b[1].t - a[1].t || (a[0] < b[0] ? 1 : -1)), edge = (L[0]?.[1].t || 0) - 2 * DAY;
+  out.locationMoves = Object.fromEntries(L.filter(([, e], n) => n < 300 || (n < 1500 && e.t > edge))); return out;
+}
+let loc = normLoc(load(K_LOC, {})), locPref = ''; const outMem = new Map();
+const locUsed = (l = loc) => [l.locations, l.stockLocations, l.locationMoves].some(o => Object.keys(o).length), saveLoc = () => { loc = normLoc(loc); put(K_LOC, loc); };
+const boxName = b => b.name || b.zone || b.place, cellNo = (b, id) => { const c = id && cellsOf(b).find(c => c.id === id); return c ? (/^\d+$/.test(c.no) ? c.no + '번 칸' : c.no) : ''; };
+const pathOf = (box, cell) => { const b = loc.locations[box]; return b ? [b.place, b.zone, b.name, cellNo(b, cell)].filter(Boolean).join(' → ') : '없어진 보관함'; }, shortOfLoc = p => { const b = loc.locations[p.box]; return [boxName(b), cellNo(b, p.cell)].filter(Boolean).join(' '); };
+const locId = (box, cell) => cell ? `${box}-${cell}` : box, pidOf = d => hash([d.c, d.box, d.cell, d.st, d.src].join('|'));
+function locOp(k, q, f, d, m = '', id = uid()) { // f: 빼는 배정, d: 넣을 곳(없으면 미지정이나 출고). 배정의 수량은 이 함수로만 바뀜
+  const P = loc.stockLocations, p = P[f], say = x => pathOf(x.box, x.cell) + (x.st === 'ok' ? '' : ` (${LST[x.st]})`), none = k === 'out' ? '출고' : k === 'back' ? '출고 취소' : NOLOC; if (q <= 0 || (f && (!p || p.q < q)) || loc.locationMoves[id]) return '';
+  let o = ''; if (d) { o = pidOf(d); if (o === f) return ''; P[o] ||= { c: d.c, n: d.n, box: d.box, cell: d.cell, st: d.st, src: d.src || '', unit: d.unit || '개', t: d.t || today(), memo: d.memo || '', q: 0 }; }
+  const x = p || d; loc.locationMoves[id] = { t: Date.now(), w: whoAmI(), k, c: x.c, n: d?.n || x.n, q, f: f || '', o, a: p ? say(p) : none, b: d ? say(d) : none, m }; if (o) P[o].q += q; if (p) { p.q -= q; if (!p.q) delete P[f]; } return o || 'ok';
+}
+function mergeLoc(b, l, r) { // 배정 수량은 서버 값에 '나만 가진 이력'을 더해 구함. 두 기기가 동시에 옮겨도 사라지거나 두 번 옮겨지지 않음
+  if (eq(l, r)) return l; const m = structuredClone(merge(b, l, r)), R = r.stockLocations, L = l.stockLocations, Q = {}; for (const id in R) Q[id] = R[id].q;
+  for (const id in l.locationMoves) if (!r.locationMoves[id] && !b.locationMoves[id]) { const e = l.locationMoves[id]; if (e.f) Q[e.f] = (Q[e.f] || 0) - e.q; if (e.o) Q[e.o] = (Q[e.o] || 0) + e.q; }
+  const P = {}; for (const id in Q) { const x = m.stockLocations[id] || R[id] || L[id]; if (x && Q[id] > 0) P[id] = { ...x, q: Q[id] }; } m.stockLocations = P; return normLoc(m);
+}
+function spread(M = inventory()) { // 품목마다 위치별 배정과 미지정 수량을 붙임
+  for (const g of M.values()) { const has = new Set(g.insp.map(i => i.orderId + '\n' + i.src)); g.at = []; g.badT = g.insp.reduce((a, i) => a + i.bad, 0); g.rawT = g.insp.reduce((a, i) => a + (i.ok === null && (isFree(i) || byOrder(i.orderId).status === ST[3]) ? Math.max(0, i.totalOrdered - i.bad) : 0), 0) + g.ords.reduce((a, [o, x]) => a + (o.status === ST[3] && !has.has(o.id + '\n' + x.id) ? x.totalOrdered : 0), 0); }
+  for (const [pid, p] of Object.entries(loc.stockLocations)) { let g = M.get(p.c); if (!g) { const e = { adj: 0 }; M.set(p.c, g = { code: p.c, name: p.n || '(지워진 품목)', option: '', ok: 0, cnt: 0, on: 0, tr: 0, draft: 0, pic: null, insp: [], ords: [], e, adj: 0, now: 0, min: null, tag: '', exp: 0, max: 0, at: [], badT: 0, rawT: 0, gone: true }); } g.at.push({ pid, ...p }); }
+  for (const g of M.values()) { const s = k => g.at.reduce((a, p) => a + (pool(p.st) === k ? p.q : 0), 0); g.at.sort((a, b) => shortOfLoc(a).localeCompare(shortOfLoc(b), 'ko', { numeric: true })); const S1 = s('ok'); g.un = { ok: g.now - S1, bad: g.badT - s('bad'), raw: g.rawT - s('raw') }; g.mis = (S1 > 0 && g.un.ok < 0) || g.un.bad < 0 || g.un.raw < 0; }
+  return M;
+}
+const canPut = (g, st) => Math.max(0, g.un[pool(st)]);
+/* 출고 연동: 재고 이력 1건(opId)마다 위치 이력의 id를 정해 두어 같은 출고가 두 번 빠지지 않음. 고른 위치 → 정상 → 판매 보류 순, 같은 순위면 보관 시작일이 오래된 곳부터 */
+function locOut(c, q, op, m, pref) {
+  const P = Object.entries(loc.stockLocations).filter(([, p]) => p.c === c && pool(p.st) === 'ok'); if (!P.length) return; let need = q; if (pref === 'none') need = Math.min(q, Math.max(0, P.reduce((a, [, p]) => a + p.q, 0) - Math.max(0, inventory().get(c)?.now || 0))); // '미지정에서 빼기'는 모자란 만큼만 위치에서 뺌
+  P.sort(([i, a], [j, b]) => (j === pref) - (i === pref) || (a.st === 'hold') - (b.st === 'hold') || a.t.localeCompare(b.t) || shortOfLoc(a).localeCompare(shortOfLoc(b), 'ko', { numeric: true }) || (i < j ? -1 : 1)); let n = 0; for (const [pid, p] of P) { const k = Math.min(need, p.q); if (k <= 0) break; const id = `x${op}_${n++}`; outMem.set(id, { ...p, k }); locOp('out', k, pid, null, m, id); need -= k; } if (n) saveLoc();
+}
+function locBack(op) { let n = 0; for (let k = 0; outMem.has(`x${op}_${k}`); k++) { const { k: q, ...p } = outMem.get(`x${op}_${k}`), b = loc.locations[p.box]; if (b && (!p.cell || cellsOf(b).some(c => c.id === p.cell)) && locOp('back', q, '', p, '', `u${op}_${k}`)) n++; } if (n) saveLoc(); }
+
 /* 검수 정상 수량이 바뀌면 이력을 남김. 숫자를 치는 도중의 값은 남기지 않도록 잠시 기다렸다가 비교 */
 const snap = () => new Map(items.filter(i => codeOf(i) && !S.held[isFree(i) ? 'item:' + i.id : i.orderId]).map(i => [i.id, { code: codeOf(i), name: i.name, option: i.option, ok: i.ok || 0, m: i.orderId && byOrder(i.orderId) ? oName(byOrder(i.orderId)) : '직접 추가' }]));
 function logSoon() { if (!sess) return; clearTimeout(logT); logT = setTimeout(() => document.activeElement?.matches?.('#rows [data-f=name],#rows [data-f=option]') ? logSoon() : flushLog(), 2500); }
@@ -1776,11 +1893,11 @@ function flushLog() {
   for (const [id, x] of now) { const y = seen.get(id), q = x.ok - (y?.ok || 0); if (q) D.push([x, q, x.m, id]); if (y && y.code !== x.code) mv.set(y.code, x); }
   for (const [id, y] of seen) if (!now.has(id) && y.ok) D.push([y, -y.ok, '기록 삭제 · ' + y.m, id]);
   seen = now; let ch = D.length > 0;
-  for (const [c, x] of mv) if (![...now.values()].some(y => y.code === c)) { for (const k of Object.values(stock.kits || {})) if (k.parts[c]) { k.parts[x.code] = (k.parts[x.code] || 0) + k.parts[c]; delete k.parts[c]; ch = true; } for (const k in stock.map) if (stock.map[k] === c) { stock.map[k] = x.code; ch = true; } } // 세트 구성품과 CSV 연결도 새 이름을 따라감
+  for (const [c, x] of mv) if (![...now.values()].some(y => y.code === c)) { for (const k of Object.values(stock.kits || {})) if (k.parts[c]) { k.parts[x.code] = (k.parts[x.code] || 0) + k.parts[c]; delete k.parts[c]; ch = true; } for (const k in stock.map) if (stock.map[k] === c) { stock.map[k] = x.code; ch = true; } let n = 0; for (const [pid, p] of Object.entries(loc.stockLocations)) if (p.c === c && locOp('mv', p.q, pid, { ...p, c: x.code, n: x.name + (x.option ? ` (${x.option})` : '') })) n++; if (n) saveLoc(); } // 세트 구성품과 CSV 연결도 새 이름을 따라감
   for (const [c, x] of mv) { const e = stock.list[c]; if (!e || [...now.values()].some(y => y.code === c)) continue; const n = entry(x); for (const k of ['min', 'max', 'loc', 'tag', 'sp', 'fee']) if (e[k] != null) { n[k] ??= e[k]; delete e[k]; } if (e.adj) { const q = e.adj; addOp({ code: c, name: e.name, option: e.option }, 'mv', -q, '품명 변경'); addOp(x, 'mv', q, `${e.name}에서 옮김`); } ch = true; } // 품명을 고치면 조정·안전재고도 따라감
   if (D.length > 40) stock.log[uid()] = { t: Date.now(), w: whoAmI(), c: '', n: `여러 품목 ${D.length}개`, k: 'in', q: D.reduce((a, x) => a + x[1], 0) || 1, m: '한꺼번에 변경' };
   else for (const [x, q, m, s] of D) { const old = Object.entries(stock.log).find(([, e]) => e.k === 'in' && e.s === s && e.c === x.code && e.w === whoAmI() && Date.now() - e.t < 6e5); if (!old) addOp(x, 'in', q, m, s); else if (old[1].q + q) Object.assign(old[1], { q: old[1].q + q, t: Date.now() }); else delete stock.log[old[0]]; } // 10분 안에 같은 칸을 고치면 한 줄로 모음
-  if (ch) { stock = normStock(stock); saveStk(); if (onStock()) paintStock(); }
+  if (ch) { stock = normStock(stock); saveStk(); repaintInv(); }
 }
 addEventListener('pagehide', flushLog);
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (d.contains($('#toast'))) toastHome(); }));
@@ -1846,7 +1963,7 @@ const comingEl = g => [g.on && h('span', { className: 'mini' }, `발주 +${fmt(g
 const lowEl = g => !g.low ? [] : g.soon ? [h('span', { className: 'mini soft' }, '재발주'), h('small', { className: 'sub' }, '입고예정 포함 시 충족')] : [h('span', { className: 'mini low' }, '재발주')];
 const needEl = g => g.low && g.need ? h('small', { className: 'sub', title: g.why }, `추천 ${fmt(g.need)}개`) : null;
 const act = (t, f) => h('button', { className: 'isb', onclick: f }, t);
-const actions = g => [act('− 차감', () => openSub(g.code)), act('조정', () => openAdj(g.code)), act('라벨', () => openLabel(g.code)), act('원가/마진', () => openCost(g.code)), act('이력', () => openHist(g.code))];
+const actions = g => [act('− 차감', () => openSub(g.code)), act('조정', () => openAdj(g.code)), act('위치', () => canPut(spread().get(g.code), 'ok') ? openPut({ c: g.code }) : openItem(g.code)), act('라벨', () => openLabel(g.code)), act('원가/마진', () => openCost(g.code)), act('이력', () => openHist(g.code))];
 function countCell(g) {
   const d = h('b', { className: 'num' }), W = h('div', { className: 'why6' });
   const why = n => { // 차이가 있는 품목에만 원인 칩. 파손이면 사진 1장
@@ -1872,11 +1989,11 @@ async function aiCount(c, f) {
 function paintCount(M) { if (!counting) return; if (M) cntM = M; if (!cntM) return; const n = [...counting].filter(([c, v]) => cntM.has(c) && v !== cntM.get(c).now).length, b = $('#stApply'); b.hidden = hiding(); $('#stShow').hidden = !hiding(); $('#stShow').disabled = b.disabled = !counting.size; b.textContent = n || !counting.size ? `실사 차이 반영${n ? ` (${n})` : ''}` : `모두 일치 · 실사 완료 (${counting.size})`; }
 const pickBox = g => { const b = h('input', { type: 'checkbox', checked: picked.has(g.code), ariaLabel: `${gName(g)} 재발주 선택` }); b.onchange = () => { if (b.checked) picked.add(g.code); else picked.delete(g.code); $('#stPick').hidden = !picked.size; $('#stRe').textContent = `선택 항목 재발주 초안 ${picked.size}건`; }; return b; };
 function paintStock() {
-  const M = grade(inventory()), all = [...M.values()].filter(inStock).sort((a, b) => (b.low && !b.soon) - (a.low && !a.soon) || a.name.localeCompare(b.name, 'ko') || a.option.localeCompare(b.option, 'ko')), tags = [...new Set(all.map(g => g.tag).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const M = spread(grade(inventory())), all = [...M.values()].filter(inStock).sort((a, b) => (b.low && !b.soon) - (a.low && !a.soon) || a.name.localeCompare(b.name, 'ko') || a.option.localeCompare(b.option, 'ko')), tags = [...new Set(all.map(g => g.tag).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
   if (sTag && !(sTag === NOTAG ? all.some(g => !g.tag) : tags.includes(sTag))) sTag = '';
   $('#stTags').replaceChildren(...['', ...tags, ...(all.some(g => !g.tag) ? [NOTAG] : [])].map(t => { const b = h('button', { className: 'chip', onclick: () => { sTag = t; if (!t) sKind = ''; paintStock(); } }, t || '전체'); b.setAttribute('aria-pressed', sTag === t && !!(t || !sKind)); return b; }),
     ...[['low', '재발주'], ['A', 'A등급'], ['old', '장기재고'], ['over', '과잉']].map(([k, t]) => { const b = h('button', { className: 'chip', onclick: () => { sKind = sKind === k ? '' : k; paintStock(); } }, t); b.setAttribute('aria-pressed', sKind === k); return b; }));
-  const q = nk($('#stQ').value).split(' ').filter(Boolean); let list = all.filter(g => (!sKind || isKind(g, sKind)) && (!sTag || (sTag === NOTAG ? !g.tag : g.tag === sTag)) && q.every(w => nk(g.name + ' ' + g.option + ' ' + (g.e.loc || '')).includes(w))); const gal = cfg.stGal === true && !counting, mx = cfg.stGal === 'mx' && !counting;
+  const q = nk($('#stQ').value).split(' ').filter(Boolean); let list = all.filter(g => (!sKind || isKind(g, sKind)) && (!sTag || (sTag === NOTAG ? !g.tag : g.tag === sTag)) && (!q.length || (t => q.every(w => t.includes(w)))(hay(g)))); const gal = cfg.stGal === true && !counting, mx = cfg.stGal === 'mx' && !counting;
   document.querySelectorAll('#stView button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === (gal ? 'gal' : mx ? 'mx' : 'list'))); $('#stView').hidden = !!counting; $('#stBuf').checked = !!cfg.buf; $('#stTools').hidden = $('#stBufL').hidden = $('#stSum').hidden = !!counting; $('#stCt').hidden = !counting; $('#stBlind').checked = !!cfg.blind;
   const RW = counting ? recWhy(M) : new Map(), H = hiding(), K = stock.kpi; $('#stKpi').hidden = !K; if (K) { $('#stKpi').textContent = `실사 정확도 ${Math.round(K.ok / K.n * 100)}%`; $('#stKpi').title = `${today(new Date(K.t))} 실사: ${K.n}개 중 ${K.ok}개 일치`; }
   document.querySelectorAll('#stRecT button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === '1') === cRec)); $('#stRecT').lastElementChild.textContent = `실사 추천 ${all.filter(g => RW.has(g.code)).length}`; if (counting && cRec) list = list.filter(g => RW.has(g.code));
@@ -1890,13 +2007,13 @@ function paintStock() {
     const cell = (l, ...k) => h('div', {}, h('span', { className: 'lab' }, l), ...k);
     L.replaceChildren(h('div', { className: 'sr1 hd', ariaHidden: 'true' }, ...['품목명', '정상입고', '출고·조정', '현재고', '안전재고', counting ? '실제 수량' : ''].map(t => h('span', {}, t))), ...list.map(g => h('div', { className: 'sr1' }, h('div', { className: 'glw' }, counting ? null : pickBox(g), h('button', { className: 'gl', onclick: () => { if (!hiding()) openItem(g.code); } }, hiding() ? h('div', { className: 'gn' }, h('b', {}, g.name), g.option ? h('small', { className: 'sub' }, g.option) : null) : nm(g), ...(cRec && RW.get(g.code) || []).map(t => h('span', { className: 'mini', style: 'margin:3px 4px 0 0' }, t)))), cell('정상입고', H ? '***' : fmt(g.ok)), cell('출고·조정', H ? '***' : g.adj ? sgn(g.adj) : '0'),
       cell('현재고', h('b', { style: g.now < 0 && !H ? 'color:var(--bad)' : '' }, H ? '***' : fmt(g.now)), ...comingEl(g)), cell('안전재고', g.min === null ? '–' : fmt(g.min), g.rec && g.rec !== g.min ? h('small', { className: 'sub rc', title: g.why }, `추천 ${fmt(g.rec)}`) : null),
-      counting ? countCell(g) : h('div', { className: 'sa' }, ...lowEl(g), needEl(g), ...actions(g)))));
+      counting ? countCell(g) : h('div', { className: 'sa' }, ...lowEl(g), needEl(g), ...actions(g)), locLine(g, q.length > 0, H))));
   }
   paintCount(M);
 }
 const onStock = () => cfg.view === 'stock', onStats = () => cfg.view === 'stats';
-function enterStock() { flushLog(); paintStock(); signThumbs().then(fillThumbs); } // 탭을 옮겨 다녀도 검색·필터·실사 입력은 그대로 둠
-const openStock = k => { if (!counting?.size) counting = null; $('#stQ').value = ''; sTag = ''; sKind = k; setView('stock'); }; // '오늘 챙길 것'에서 필터를 켠 채로 열기
+function enterStock() { flushLog(); paintSubs(); signThumbs().then(fillThumbs); } // 탭을 옮겨 다녀도 검색·필터·실사 입력은 그대로 둠
+const openStock = k => { if (!counting?.size) counting = null; $('#stQ').value = ''; sTag = ''; sKind = k; cfg.stSub = 'all'; setView('stock'); }; // '오늘 챙길 것'에서 필터를 켠 채로 열기
  $('#stQ').oninput = paintStock; $('#stView').onclick = e => { if (e.target.dataset.v) { cfg.stGal = e.target.dataset.v === 'mx' ? 'mx' : e.target.dataset.v === 'gal'; saveCfg(); paintStock(); } };
 $('#stBuf').onchange = e => { cfg.buf = e.target.checked; saveCfg(); paintStock(); };
 $('#stHist').onclick = () => openHist(''); $('#stCount').onclick = () => { counting = new Map(); cWhy.clear(); cPic.clear(); cAi.clear(); cRec = cShown = false; sTag = sKind = ''; paintStock(); };
@@ -1919,13 +2036,13 @@ let sayT; const say = (el, t) => { el.textContent = t; clearTimeout(sayT); sayT 
 /* 조정 · 안전재고 · 위치 · 태그 */
 let adC = '', adS = -1; const got1 = c => { const g = inventory().get(c); if (!g) toast('이 품목은 목록에 없어요'); return g; };
 const paintAdj = () => { document.querySelectorAll('#adDir button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === adS)); const n = int($('#adQ').value) || 0, g = inventory().get(adC); $('#adNow').textContent = g ? `현재고 ${fmt(g.now)}` + (n ? ` → ${fmt(g.now + n * adS)}` : '') : ''; };
-function openAdj(c) { const g = got1(c); if (!g) return; adC = c; adS = -1; $('#adName').textContent = gName(g); $('#adQ').value = $('#adMemo').value = ''; $('#adMin').value = g.min ?? ''; $('#adMax').value = g.max || ''; $('#adLoc').value = g.e.loc || ''; $('#adTag').value = g.tag; $('#tagList').replaceChildren(...[...new Set([...TAG0, ...Object.values(stock.list).map(e => e.tag).filter(Boolean)])].map(t => h('option', { value: t }))); paintAdj(); $('#dAdj').showModal(); }
+function openAdj(c) { const g = got1(c); if (!g) return; adC = c; adS = -1; locPick('#adFrom', c); $('#adName').textContent = gName(g); $('#adQ').value = $('#adMemo').value = ''; $('#adMin').value = g.min ?? ''; $('#adMax').value = g.max || ''; $('#adLoc').value = g.e.loc || ''; $('#adTag').value = g.tag; $('#tagList').replaceChildren(...[...new Set([...TAG0, ...Object.values(stock.list).map(e => e.tag).filter(Boolean)])].map(t => h('option', { value: t }))); paintAdj(); $('#dAdj').showModal(); }
 $('#adDir').onclick = e => { if (e.target.dataset.v) { adS = +e.target.dataset.v; paintAdj(); } }; for (const q of ['#adQ', '#adMin', '#adMax']) $(q).addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 7); paintAdj(); });
 $('#adSave').onclick = () => {
   flushLog(); const g = got1(adC); if (!g) return $('#dAdj').close(); const n = int($('#adQ').value) || 0, e = entry(g), put1 = (k, v) => { if (v === '' || v == null) delete e[k]; else e[k] = v; };
-  const lo = int($('#adMin').value), hi = int($('#adMax').value); if (hi && lo !== null && hi < lo) return toast('최대 재고는 안전재고 기준보다 커야 해요'); put1('min', lo); put1('max', hi || null); put1('loc', $('#adLoc').value.trim()); const t = $('#adTag').value.trim(); put1('tag', t === NOTAG ? '' : t); addOp(g, 'adj', n * adS, $('#adMemo').value.trim()); saveStk(); $('#dAdj').close(); repaintInv(); toast('저장했어요');
+  const lo = int($('#adMin').value), hi = int($('#adMax').value); if (hi && lo !== null && hi < lo) return toast('최대 재고는 안전재고 기준보다 커야 해요'); put1('min', lo); put1('max', hi || null); put1('loc', $('#adLoc').value.trim()); const t = $('#adTag').value.trim(); put1('tag', t === NOTAG ? '' : t); locPref = $('#adFrom').value; addOp(g, 'adj', n * adS, $('#adMemo').value.trim()); locPref = ''; saveStk(); $('#dAdj').close(); repaintInv(); toast('저장했어요');
 };
-function repaintInv() { if (onStock() && !(counting && $('#stList').contains(document.activeElement))) paintStock(); if ($('#dItem').open) paintItem(); if (onStats()) { paintVend(); paintTop(); } }
+function repaintInv() { if (onStock() && !(sub() === 'all' && counting && $('#stList').contains(document.activeElement))) paintSubs(); if ($('#dCell').open) paintCell(); if ($('#dItem').open) paintItem(); if (onStats()) { paintVend(); paintTop(); } }
 
 /* 이력 */
 let hiC = '', hiM = 0;
@@ -1972,9 +2089,9 @@ const paintVend = () => $('#veList').replaceChildren(h('thead', {}, h('tr', {}, 
 /* 품목 상세: 갤러리 카드와 QR 스캔이 함께 씀 */
 let itC = '';
 function paintItem() {
-  const g = grade(inventory()).get(itC); if (!g) return $('#dItem').close(); $('#itName').textContent = g.name; const st = (l, v) => h('div', {}, h('span', { className: 'lab' }, l), h('b', {}, v));
-  $('#itBody').replaceChildren(h('div', { className: 'ith' }, h('div', { className: 'itp' }, g.pic ? thImg(g.pic, g.name) : h('span', { className: 'sub' }, '사진 없음')), h('div', {}, h('p', {}, g.option || h('span', { className: 'sub' }, '옵션 없음')), h('p', { className: 'sub' }, [g.tag || NOTAG, g.e.loc && `위치 ${g.e.loc}`].filter(Boolean).join(' · ')), h('div', { className: 'itb' }, ...markEl(g), ...comingEl(g), ...lowEl(g), needEl(g)), g.abc || g.old || g.xyz ? h('p', { className: 'sub', style: 'font-size:12px;margin-top:6px' }, [g.abc && `${g.abc}등급: ${abcBy}`, g.xyz && `${g.xyz}: ${XYZ[g.xyz]}`, g.old].filter(Boolean).join(' · ')) : null)),
-    h('div', { className: 'it4 num' }, st('정상입고', fmt(g.ok)), st('출고·조정', g.adj ? sgn(g.adj) : '0'), st('현재고', fmt(g.now)), st('안전재고', g.min === null ? '–' : fmt(g.min))), h('div', { className: 'itb' }, ...actions(g)),
+  const g = spread(grade(inventory())).get(itC); if (!g) return $('#dItem').close(); $('#itName').textContent = g.name; const st = (l, v) => h('div', {}, h('span', { className: 'lab' }, l), h('b', {}, v));
+  $('#itBody').replaceChildren(h('div', { className: 'ith' }, h('div', { className: 'itp' }, g.pic ? thImg(g.pic, g.name) : h('span', { className: 'sub' }, '사진 없음')), h('div', {}, h('p', {}, g.option || h('span', { className: 'sub' }, '옵션 없음')), h('p', { className: 'sub' }, [g.tag || NOTAG, g.e.loc && `위치 메모 ${g.e.loc}`].filter(Boolean).join(' · ')), h('div', { className: 'itb' }, ...markEl(g), ...comingEl(g), ...lowEl(g), needEl(g)), g.abc || g.old || g.xyz ? h('p', { className: 'sub', style: 'font-size:12px;margin-top:6px' }, [g.abc && `${g.abc}등급: ${abcBy}`, g.xyz && `${g.xyz}: ${XYZ[g.xyz]}`, g.old].filter(Boolean).join(' · ')) : null)),
+    h('div', { className: 'it4 num' }, st('정상입고', fmt(g.ok)), st('출고·조정', g.adj ? sgn(g.adj) : '0'), st('현재고', fmt(g.now)), st('안전재고', g.min === null ? '–' : fmt(g.min))), h('div', { className: 'itb' }, ...actions(g).filter(b => b.textContent !== '위치')), ...itemLocs(g),
     h('h3', {}, '최근 발주'), ...(g.ords.length ? g.ords.slice(0, 5).map(([o, x]) => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, o.date || '-'), h('div', {}, vKey(o), h('span', { className: 'sub' }, ` · ${o.status}`)), h('b', {}, `${fmt(x.totalOrdered)}개`))) : [h('p', { className: 'sub' }, '발주 기록이 없어요.')]),
     h('h3', {}, '입고 검수'), ...(g.insp.length ? [...g.insp].sort((a, b) => str(byOrder(b.orderId)?.date).localeCompare(str(byOrder(a.orderId)?.date))).slice(0, 5).map(i => h('div', { className: 'hi num' }, h('span', { className: 'sub' }, byOrder(i.orderId)?.date || '직접 추가'), h('div', {}, badge(i), i.issueStatus ? h('span', { className: 'sub' }, ` · ${i.issueType || '이슈'} ${pending(i) ? '대기' : '완료'}`) : null), h('span', {}, i.ok === null ? '확인 전' : `정상 ${fmt(i.ok)}` + (i.bad ? ` / 불량 ${fmt(i.bad)}` : '')))) : [h('p', { className: 'sub' }, '검수 기록이 없어요.')]));
 }
@@ -2001,10 +2118,10 @@ function paintLabel() {
   const one = () => { const q = h('div', { className: 'lq' }); q.innerHTML = qrSvg('LOTLOG:' + laC); return h('div', { className: 'lone', style: `width:${w}mm;height:${H}mm;--q:${Math.min(H - 4, w * .46)}mm` }, q, h('div', { className: 'lt' }, h('b', {}, g.name), g.option ? h('span', {}, g.option) : null, loc ? h('i', {}, loc) : null)); };
   $('#laPrev').replaceChildren(one()); $('#label').replaceChildren(...Array.from({ length: n }, one)); laCss.textContent = `@media print{@page{size:${w}mm ${H}mm;margin:0}}`;
 }
-function openLabel(c) { const g = got1(c); if (!g) return; laC = c; $('#laLoc').value = g.e.loc || ''; $('#laN').value = 1; paintLabel(); document.head.append(laCss); document.body.classList.add('lbl'); $('#dLabel').showModal(); }
+function openLabel(c) { const g = got1(c); if (!g) return; laC = c; $('#laLoc').value = g.e.loc || (p => p.length === 1 ? shortOfLoc(p[0]) : '')(Object.values(loc.stockLocations).filter(p => p.c === c && p.st === 'ok')); $('#laN').value = 1; paintLabel(); document.head.append(laCss); document.body.classList.add('lbl'); $('#dLabel').showModal(); }
 $('#laSize').onchange = $('#laLoc').oninput = $('#laN').oninput = paintLabel;
 $('#dLabel').addEventListener('close', () => { document.body.classList.remove('lbl'); laCss.remove(); $('#label').replaceChildren(); });
-$('#laPrint').onclick = () => { const g = inventory().get(laC), l = $('#laLoc').value.trim(); if (g && l !== (g.e.loc || '')) { const e = entry(g); if (l) e.loc = l; else delete e.loc; saveStk(); repaintInv(); } window.print(); };
+$('#laPrint').onclick = () => { const g = inventory().get(laC), l = $('#laLoc').value.trim(); if (g && l !== (g.e.loc || '') && !Object.values(loc.stockLocations).some(p => p.c === laC && shortOfLoc(p) === l)) { const e = entry(g); if (l) e.loc = l; else delete e.loc; saveStk(); repaintInv(); } window.print(); };
 
 /* QR 스캔: 브라우저 내장 인식기 우선, 없으면(아이폰 등) jsQR을 그때만 내려받음 */
 const JSQR = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', JSQR_SRI = 'sha256-vEDIoVGWI2sjFNsIVvcsoLSZgM1UE7jIUqc0n1/uCFk='; let cam = null;
@@ -2015,6 +2132,7 @@ async function scanner() {
   const c = h('canvas'), x = c.getContext('2d', { willReadFrequently: true }); return async v => { const k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)); c.width = v.videoWidth * k; c.height = v.videoHeight * k; x.drawImage(v, 0, 0, c.width, c.height); const im = x.getImageData(0, 0, c.width, c.height), r = window.jsQR(im.data, im.width, im.height, { inversionAttempts: 'dontInvert' }); return r ? [r.data] : []; };
 }
 function found(t) { // 읽은 품목으로 두 화면을 검색해 두고 상세를 엶
+  const L = /^LOTLOC:([0-9A-Z]{8})(?:-(\d+\.\d+))?$/.exec(t.trim()); if (L) { const b = loc.locations[L[1]]; if (!b || (L[2] && !cellsOf(b).some(c => c.id === L[2]))) { $('#scMsg').textContent = '이 위치 라벨의 보관함이나 칸이 목록에 없어요.'; return false; } navigator.vibrate?.(60); $('#dScan').close(); openBox(L[1], L[2]); if (L[2]) openCell(L[1], L[2]); return true; }
   const c = /^LOTLOG:([0-9A-Z]{11})$/.exec(t.trim())?.[1], g = c && inventory().get(c); if (!g) { $('#scMsg').textContent = c ? '이 라벨의 품목이 목록에 없어요. 품명이나 옵션을 바꿨다면 라벨을 다시 뽑아 주세요.' : 'LotLog 라벨이 아니에요.'; return false; }
   navigator.vibrate?.(60); $('#dScan').close(); oTab = 'all'; cfg.scope = 'all'; saveCfg(); resetF(); $('#oq').value = $('#q').value = gName(g).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim(); if (!shownOrders().length) $('#oq').value = g.name; $('#q').dispatchEvent(new Event('input')); renderO(); openItem(c); return true;
 }
@@ -2032,17 +2150,17 @@ $('#dScan').addEventListener('close', camOff); document.addEventListener('visibi
 /* 오늘 챙길 것 */
 let toT; const todaySoon = () => { clearTimeout(toT); toT = setTimeout(paintToday, 250); };
 function paintToday() {
-  const B = $('#today'); B.hidden = !sess || !(orders.length || items.length); if (B.hidden) return; const G = [...grade(inventory()).values()].filter(inStock), n = k => G.filter(g => isKind(g, k)).length, go = k => () => openStock(k);
-  const L = [['재발주', n('low'), go('low')], ['미해결 이슈', items.filter(pending).length, () => { oTab = UNSOLVED; $('#oq').value = ''; setView('orders'); $('#oTabs').scrollLeft = 9999; if (!shownOrders().length) { oTab = 'all'; cfg.scope = 'free'; resetF(); setView('insp'); render(); } }], ['장기재고', n('old'), go('old')], ['과잉', n('over'), go('over')]].filter(x => x[1]);
+  const B = $('#today'); B.hidden = !sess || !(orders.length || items.length); if (B.hidden) return; const GM = spread(grade(inventory())), G = [...GM.values()].filter(inStock), n = k => G.filter(g => isKind(g, k)).length, go = k => () => openStock(k);
+  const L = [['재발주', n('low'), go('low')], ['미해결 이슈', items.filter(pending).length, () => { oTab = UNSOLVED; $('#oq').value = ''; setView('orders'); $('#oTabs').scrollLeft = 9999; if (!shownOrders().length) { oTab = 'all'; cfg.scope = 'free'; resetF(); setView('insp'); render(); } }], ['장기재고', n('old'), go('old')], ['과잉', n('over'), go('over')], ['위치 수량 불일치', [...GM.values()].filter(g => g.mis).length, () => goSub('no')]].filter(x => x[1]);
   B.firstElementChild.replaceChildren(...(L.length ? [h('b', {}, '오늘 챙길 것'), ...L.map(([t, c, f]) => h('button', { onclick: f }, `${t} ${fmt(c)}건`))] : ['모든 재고·이슈가 안정적이에요']));
 }
 
 /* 빠른 차감 */
 const SUBS = ['샘플·증정', '파손·폐기', '자체사용']; let suC = '', suW = '';
 function paintSub() { const g = inventory().get(suC), n = int($('#suQ').value) || 0; if (!g) return; $('#suNow').textContent = `현재고 ${fmt(g.now)} → ${fmt(g.now - n)}`; $('#suWhy').replaceChildren(...SUBS.map(t => { const b = h('button', { className: 'chip', onclick: () => { suW = t; paintSub(); } }, t); b.setAttribute('aria-pressed', suW === t); return b; })); $('#suGo').disabled = !n || !suW; $('#suGo').textContent = suW ? `${fmt(n)}개 차감` : '사유를 골라 주세요'; }
-function openSub(c) { const g = got1(c); if (!g) return; suC = c; suW = ''; $('#suName').textContent = gName(g); $('#suQ').value = 1; paintSub(); $('#dSub').showModal(); }
+function openSub(c) { const g = got1(c); if (!g) return; suC = c; suW = ''; locPick('#suLoc', c); $('#suName').textContent = gName(g); $('#suQ').value = 1; paintSub(); $('#dSub').showModal(); }
 $('#suQ').oninput = () => { $('#suQ').value = $('#suQ').value.replace(/\D/g, '').slice(0, 6); paintSub(); }; for (const [q, d] of [['#suM', -1], ['#suP', 1]]) $(q).onclick = () => { $('#suQ').value = Math.max(1, (int($('#suQ').value) || 0) + d); paintSub(); };
-$('#suGo').onclick = () => { flushLog(); const g = got1(suC), n = int($('#suQ').value) || 0; if (!g || !n || !suW) return; const id = addOp(g, 'adj', -n, `[${suW}]`); saveStk(); $('#dSub').close(); repaintInv(); toast(`${fmt(n)}개 차감됨`, () => undoOps([id])); };
+$('#suGo').onclick = () => { flushLog(); const g = got1(suC), n = int($('#suQ').value) || 0; if (!g || !n || !suW) return; locPref = $('#suLoc').value; const id = addOp(g, 'adj', -n, `[${suW}]`); locPref = ''; saveStk(); $('#dSub').close(); repaintInv(); toast(`${fmt(n)}개 차감됨`, () => undoOps([id])); };
 
 /* 매트릭스: 기본 품목명이 같고 옵션만 다른 품목끼리 묶음. 옵션 칸이 비어 있으면 이름 끝의 괄호·구분 기호·색상·크기에서 옵션을 짐작함 */
 const VAR = /^(.{2,}?)[\s_-]+((?:연|진|라이트|다크|파스텔)?\s?(?:화이트|블랙|핑크|민트|블루|레드|옐로우?|그린|퍼플|바이올렛|베이지|브라운|그레이|아이보리|골드|실버|로즈골드|오렌지|네이비|투명|크림|흰색|검정|빨강|파랑|노랑|초록|보라|분홍|하늘|금색|은색)색?|\d+(?:\.\d+)?(?:x\d+(?:\.\d+)?)*\s?(?:mm|cm|호)|[SML]|XL)$/i;
@@ -2088,6 +2206,181 @@ $('#paGo').onclick = () => {
   commit(i); render(); renderO();
   toast(made ? `잔여 ${fmt(rem)}개를 미송대기 주문으로 나눴어요` : `잔여 ${fmt(rem)}개를 미송 이슈로 남겼어요`, () => { const i = byId(paId), o = i && byOrder(i.orderId); if (made) { orders = orders.filter(o => o.id !== made); items = items.filter(i => i.orderId !== made); } if (i) { ISSUE.forEach(k => delete i[k]); Object.assign(i, was[0]); const x = o?.items.find(x => x.id === i.src); if (x && was[1]) x.totalOrdered = was[1].totalOrdered; if (o) { o.status = was[2]; if (was[3]) o.arrivedAt = was[3]; else delete o.arrivedAt; } } save(); saveO(); render(); renderO(); });
 };
+
+/* 보관 위치 화면 */
+let lBox = '', lCell = '', lSel = new Set(), uSel = new Set(), uSt = 'ok'; const SUBV = { all: '#svAll', box: '#svBox', no: '#svNo', log: '#svLog' }, sub = () => SUBV[cfg.stSub] ? cfg.stSub : 'all';
+const pic = (x, a = '') => h('span', { className: 'lpic' }, x ? thImg(x, a, { loading: 'lazy' }) : null), boxPic = b => b.photo ? { thumbPath: b.photo } : null, tot = L => L.reduce((a, p) => a + p.q, 0), qTx = p => `${fmt(p.q)}${p.unit || '개'}`;
+function paintSubs() { const s = sub(); for (const k in SUBV) $(SUBV[k]).hidden = k !== s; document.querySelectorAll('#stSub button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s)); if (s === 'all') paintStock(); else { ({ box: paintBoxes, no: paintNoLoc, log: paintMoves })[s](); fillThumbs(); } }
+const goSub = s => { cfg.stSub = s; if (onStock()) { saveCfg(); scrollTo(0, 0); paintSubs(); signThumbs().then(fillThumbs); } else setView('stock'); };
+$('#stSub').onclick = e => { if (e.target.dataset.v) { if (e.target.dataset.v === 'box') lBox = lCell = ''; goSub(e.target.dataset.v); } };
+function openBox(box, cell = '') { if (!loc.locations[box]) return toast('이 보관함은 지금 목록에 없어요'); document.querySelectorAll('dialog[open]').forEach(d => d.close()); lBox = box; lCell = cell; lSel.clear(); goSub('box'); $(`#bxMap .on`)?.scrollIntoView({ block: 'center', inline: 'center' }); }
+const locBtn = (p, qty = true) => h('button', { className: 'lch', title: pathOf(p.box, p.cell), onclick: e => { e.stopPropagation(); openBox(p.box, p.cell); } }, shortOfLoc(p) + (p.st === 'ok' ? '' : ` ${LST[p.st]}`), qty ? h('b', {}, ' ' + qTx(p)) : null);
+function locLine(g, full, H) { // 전체 재고 목록과 검색 결과의 위치 줄
+  if (!g.at.length && !g.mis) return null; return h('div', { className: 'lpl num' }, full && !H ? h('span', { className: 'sub' }, `전체 정상 재고 ${fmt(g.now)}개 ·`) : null, ...g.at.map(p => locBtn(p, !H)), !H && g.un.ok > 0 ? h('span', { className: 'sub' }, `미지정 ${fmt(g.un.ok)}개`) : null, !H && g.mis ? h('b', { style: 'color:var(--bad)' }, '위치별 합계가 재고와 달라요') : null);
+}
+const hay = g => nk([g.name, g.option, g.tag, g.e.loc, g.code, 'LOTLOG:' + g.code, ...g.ords.flatMap(([o]) => [o.supplier, o.orderNo, o.trackingNo]), ...g.insp.map(i => i.memo), ...g.at.flatMap(p => { const b = loc.locations[p.box]; return [b.place, b.zone, b.name, b.memo, LTYPE[b.type], cellNo(b, p.cell), locId(p.box, p.cell), p.memo, LST[p.st]]; })].filter(Boolean).join(' '));
+function misText(g) { const S1 = tot(g.at.filter(p => pool(p.st) === 'ok')), T = []; if (S1 > 0 && g.un.ok < 0) T.push(`위치별 합계 ${fmt(S1)}개가 현재고 ${fmt(g.now)}개보다 ${fmt(-g.un.ok)}개 많아요`); if (g.un.bad < 0) T.push(`불량으로 둔 수량이 검수 기록보다 ${fmt(-g.un.bad)}개 많아요`); if (g.un.raw < 0) T.push(g.un.ok > 0 || g.un.bad > 0 ? `미검수로 둔 ${fmt(-g.un.raw)}개의 검수가 끝났어요` : `미검수로 둔 수량이 ${fmt(-g.un.raw)}개 많아요`); return T.join(', ') + '.'; }
+function rawDone(g, st) { // 검수가 끝난 미검수 배정을 정상이나 불량으로. 그 상태의 미지정 수량 안에서만
+  let left = Math.min(-g.un.raw, canPut(g, st)); for (const p of g.at.filter(p => p.st === 'raw')) { const q = Math.min(left, p.q); if (q <= 0) break; const { pid, ...d } = p; locOp('st', q, pid, { ...d, st }); left -= q; } saveLoc(); repaintInv(); toast(`${LST[st]} 재고로 바꿨어요`);
+}
+function itemLocs(g) { // 품목 상세의 보관 위치
+  return [h('h3', {}, '보관 위치'), g.mis ? h('div', { className: 'note err', style: 'margin-bottom:6px' }, misText(g) + ' 실제 수량을 확인하고 아래에서 고쳐 주세요. ', g.un.raw < 0 && canPut(g, 'ok') ? h('button', { className: 'isb', onclick: () => rawDone(g, 'ok') }, '정상 재고로 바꾸기') : null, g.un.raw < 0 && canPut(g, 'bad') ? h('button', { className: 'isb', style: 'margin-left:4px', onclick: () => rawDone(g, 'bad') }, '불량으로 바꾸기') : null) : null,
+    ...g.at.map(p => h('div', { className: 'lrow num' }, h('div', {}, locBtn(p), h('div', { className: 'sub' }, [pathOf(p.box, p.cell), p.t && `${p.t}부터`, p.memo].filter(Boolean).join(' · '))), act('이동', () => openMove([p.pid])), act('수정', () => openPut({ pid: p.pid })))),
+    h('div', { className: 'lrow num' }, h('div', {}, h('b', {}, `${NOLOC} ${fmt(Math.max(0, g.un.ok))}개`), h('div', { className: 'sub' }, [g.un.raw > 0 && `미검수 ${fmt(g.un.raw)}개`, g.un.bad > 0 && `불량 ${fmt(g.un.bad)}개`].filter(Boolean).join(' · '))), Object.keys(LST).some(s => canPut(g, s)) ? act('위치 지정', () => openPut({ c: g.code })) : null)].filter(Boolean);
+}
+
+/* 보관함: 요약, 목록, 지도 */
+const occ = box => { const M = new Map(); for (const [pid, p] of Object.entries(loc.stockLocations)) if (p.box === box) (M.get(p.cell) || M.set(p.cell, []).get(p.cell)).push({ pid, ...p }); return M; };
+const boxes = () => Object.entries(loc.locations).sort(([, a], [, b]) => [a.place, a.zone, boxName(a)].join('\n').localeCompare([b.place, b.zone, boxName(b)].join('\n'), 'ko', { numeric: true }));
+function paintBoxes() {
+  if (lBox && !loc.locations[lBox]) lBox = ''; $('#bxHome').hidden = !!lBox; $('#bxOne').hidden = !lBox; const M = spread(); if (lBox) return paintMap(M);
+  const B = boxes(); let all = 0, used = 0, off = 0; const rows = B.map(([id, b]) => { const C = cellsOf(b), O = occ(id), u = C.filter(c => O.has(c.id)).length; all += C.length; used += u; off += C.filter(c => c.st === 'off').length; return { id, b, C, O, u }; }), G = [...M.values()], no = G.filter(g => g.un.ok > 0).length, mis = G.filter(g => g.mis).length;
+  $('#bxSum').replaceChildren(...[['보관함', B.length], ['전체 칸', all], ['사용 중', used], ['빈칸', all - used - off], ['사용 불가', off], [NOLOC, no, () => goSub('no')], ['수량 불일치', mis, () => goSub('no'), mis], ['칸 점유율', all ? Math.round(used / all * 100) + '%' : '-']].map(([t, n, f, bad]) => h(f ? 'button' : 'div', { className: 'bs' + (bad ? ' bad' : ''), ...(f ? { onclick: f } : {}) }, h('span', {}, t), h('b', { className: 'num' }, typeof n === 'number' ? fmt(n) : n))));
+  $('#bxNote').hidden = !all; $('#bxLab').hidden = !B.length; let last = null;
+  $('#bxList').replaceChildren(...(B.length ? rows.flatMap(({ id, b, C, O, u }) => { const w = [b.place, b.zone].filter(Boolean).join(' → ') || '장소 미지정', head = w === last ? [] : [h('h3', { className: 'bxh' }, w)]; last = w; const kinds = new Set([...O.values()].flat().map(p => p.c)).size; return [...head, h('button', { className: 'bxc', style: `--c:${b.color}`, onclick: () => openBox(id) }, pic(boxPic(b)), h('span', {}, h('b', {}, boxName(b)), h('small', { className: 'sub' }, LTYPE[b.type] + (C.length ? ` · ${b.rows}행 ${b.cols}열` : ''))), h('span', { className: 'num', style: 'text-align:right' }, C.length ? h('b', {}, `${u}/${C.length}칸`) : null, h('small', { className: 'sub' }, `${kinds}종`)))]; }) : [h('p', { className: 'sub', style: 'padding:24px 0;text-align:center' }, '아직 보관함이 없어요. 자주 쓰는 비즈 보관함부터 등록해 보세요.')]));
+}
+function paintMap(M) {
+  const b = loc.locations[lBox], C = cellsOf(b), O = occ(lBox), all = [...O.values()].flat(); for (const id of lSel) if (!all.some(p => p.pid === id)) lSel.delete(id);
+  $('#bxTitle').textContent = boxName(b); $('#bxPath').textContent = [b.place, b.zone, LTYPE[b.type], `식별값 ${lBox}`].filter(Boolean).join(' · '); $('#bxMemo').textContent = b.memo; $('#bxMemo').hidden = !b.memo; $('#bxPhoto').replaceChildren(...(b.photo ? [h('button', { className: 'lpic', ariaLabel: '보관함 사진 크게 보기', onclick: () => openShot(b.photo, boxName(b)) }, thImg(boxPic(b), ''))] : []));
+  $('#bxMap').hidden = !C.length; $('#bxLeg').hidden = !C.length; $('#bxMap').style.cssText = `--n:${b.cols};--c:${b.color}`;
+  $('#bxMap').replaceChildren(...C.map(c => { const L = (O.get(c.id) || []).sort((a, b) => b.q - a.q), g = L[0] && M.get(L[0].c), st = c.st === 'off' ? '사용 불가' : c.st === 'full' ? '가득 참' : L.length ? '사용 중' : '빈칸', n = new Set(L.map(p => p.c)).size, el = h('button', { className: `cel ${c.st || (L.length ? 'use' : 'emp')}${c.id === lCell ? ' on' : ''}`, style: `grid-area:${c.r}/${c.c}/span ${c.rs}/span ${c.cs}`, onclick: () => openCell(lBox, c.id) }, g?.pic ? thImg(g.pic, '') : null, h('span', { className: 'cn num' }, c.no), n > 1 ? h('span', { className: 'ck' }, `${n}종`) : null, h('span', { className: 'ct' }, L.length ? h('b', { className: 'num' }, fmt(tot(L))) : null, h('span', {}, L.length ? L[0].n : st), c.st === 'full' ? h('em', {}, '가득') : null)); el.ariaLabel = `${c.no}번 칸, ${st}${L.length ? `, ${L[0].n}${n > 1 ? ` 외 ${n - 1}종` : ''} ${fmt(tot(L))}개` : ''}`; return el; }));
+  const row = p => { const g = M.get(p.c), i = h('input', { type: 'checkbox', checked: lSel.has(p.pid), ariaLabel: `${p.n} 선택` }); i.onchange = () => { i.checked ? lSel.add(p.pid) : lSel.delete(p.pid); bar(); }; return h('div', { className: 'lrow sel num' }, i, pic(g?.pic), h('button', { className: 'gl', onclick: () => openItem(p.c) }, h('b', {}, p.n), h('div', { className: 'sub' }, [cellNo(b, p.cell) || '칸 미지정', p.st !== 'ok' && LST[p.st]].filter(Boolean).join(' · '))), h('b', {}, qTx(p))); };
+  all.sort((x, y) => (cellNo(b, x.cell) || '~').localeCompare(cellNo(b, y.cell) || '~', 'ko', { numeric: true })); const bar = () => { $('#bxBar').hidden = !lSel.size; $('#bxMv').textContent = `선택 ${lSel.size}개 이동·해제`; $('#bxAll').textContent = lSel.size === all.length ? '선택 해제' : '전체 선택'; };
+  $('#bxItems').replaceChildren(...(all.length ? all.map(row) : [h('p', { className: 'sub', style: 'padding:14px 0' }, '아직 넣어 둔 상품이 없어요. 칸을 누르거나 아래 버튼으로 넣어 주세요.')])); $('#bxAll').hidden = $('#bxMoveAll').hidden = !all.length; bar(); $('#bxAll').onclick = () => { if (lSel.size === all.length) lSel.clear(); else all.forEach(p => lSel.add(p.pid)); paintMap(spread()); fillThumbs(); }; $('#bxMoveAll').onclick = () => openMove(all.map(p => p.pid));
+}
+$('#bxBack').onclick = () => { lBox = lCell = ''; lSel.clear(); goSub('box'); }; $('#bxMv').onclick = () => openMove([...lSel]); $('#bxPut').onclick = () => openPut({ box: lBox }); $('#bxEdit').onclick = () => editBox(lBox); $('#bxNew').onclick = () => editBox('');
+$('#bxQr').onclick = () => openLocLabel([locId(lBox), ...cellsOf(loc.locations[lBox]).map(c => locId(lBox, c.id))], [locId(lBox)]); $('#bxLab').onclick = () => { const L = boxes().map(([id]) => locId(id)); openLocLabel(L, L); };
+
+/* 보관함 등록·수정 */
+let bxId = '', bxPhoto = '', bxBusy = false; const GRID = [['24구', 4, 6], ['28구', 4, 7], ['9구', 3, 3], ['칸 없음', 0, 0]], COLORS = ['#59646A', '#1C57C4', '#0A7347', '#BF261C', '#B7791F', '#7A3E9D', '#C2417C', '#1D2327'];
+const bxGrid = () => { let r = Math.min(20, int($('#bfR').value) || 0), c = Math.min(20, int($('#bfC').value) || 0); if (!r || !c) r = c = 0; return [r, c]; };
+function paintBf() { const [r, c] = bxGrid(); $('#bfN').textContent = r ? `전체 ${r * c}칸. 칸 병합과 번호는 저장한 뒤 칸을 눌러 바꿀 수 있어요.` : '칸을 나누지 않고 보관함 전체를 한 위치로 써요.'; document.querySelectorAll('#bfG button').forEach((b, n) => b.setAttribute('aria-pressed', GRID[n][1] === r && GRID[n][2] === c)); $('#bfPh').replaceChildren(bxPhoto ? pic({ thumbPath: bxPhoto }) : '', h('button', { className: 'btn', disabled: bxBusy, onclick: () => pickShot(false, async ([f]) => { const me = bxId; bxBusy = true; paintBf(); try { const p = await upShot(f); if ($('#dBox').open && bxId === me) bxPhoto = p; } catch (e) { toast(e.message); } bxBusy = false; paintBf(); }) }, bxBusy ? '올리는 중…' : bxPhoto ? '사진 바꾸기' : '사진 추가'), bxPhoto ? h('button', { className: 'btn', onclick: () => { bxPhoto = ''; paintBf(); } }, '사진 빼기') : ''); fillThumbs(); }
+function editBox(id) {
+  const b = loc.locations[id]; bxId = b ? id : ''; bxPhoto = b?.photo || ''; $('#hBox').textContent = b ? '보관함 수정' : '보관함 등록'; $('#bfT').replaceChildren(...Object.entries(LTYPE).map(([v, t]) => h('option', { value: v }, t))); $('#bfT').value = b?.type || 'bead'; for (const [q, k] of [['#bfName', 'name'], ['#bfPlace', 'place'], ['#bfZone', 'zone'], ['#bfMemo', 'memo']]) $(q).value = b?.[k] || ''; $('#bfCol').value = b?.color || COLORS[boxes().length % COLORS.length]; $('#bfR').value = b ? b.rows || '' : 4; $('#bfC').value = b ? b.cols || '' : 6;
+  for (const [q, k] of [['#plList', 'place'], ['#znList', 'zone']]) $(q).replaceChildren(...[...new Set(Object.values(loc.locations).map(x => x[k]).filter(Boolean))].map(v => h('option', { value: v }))); $('#bfId').textContent = b ? `고유 위치 식별값 ${id}` : '고유 위치 식별값은 저장하면 자동으로 정해져요.'; $('#bfDel').hidden = !b; $('#bfErr').hidden = true; paintBf(); $('#dBox').showModal();
+}
+$('#bfG').append(...GRID.map(([t, r, c]) => h('button', { className: 'chip', onclick: () => { $('#bfR').value = r || ''; $('#bfC').value = c || ''; paintBf(); } }, t))); for (const q of ['#bfR', '#bfC']) $(q).oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2); paintBf(); };
+$('#bfT').onchange = () => { if (!bxId) { const [r, c] = { bead: [4, 6], drawer: [5, 1], shelf: [4, 1], box: ['', ''], bag: ['', ''], custom: [3, 3] }[$('#bfT').value]; $('#bfR').value = r; $('#bfC').value = c; paintBf(); } };
+const bfErr = t => { $('#bfErr').textContent = t; $('#bfErr').hidden = !t; };
+$('#bfSave').onclick = () => {
+  const [rows, cols] = bxGrid(), v = q => $(q).value.trim(), old = loc.locations[bxId], b = { ...(old || {}), name: v('#bfName'), type: $('#bfT').value, place: v('#bfPlace'), zone: v('#bfZone'), color: $('#bfCol').value, rows, cols, memo: v('#bfMemo') }; if (bxPhoto) b.photo = bxPhoto; else delete b.photo;
+  if (bxBusy) return bfErr('사진을 올리는 중이에요. 잠시 뒤 저장해 주세요.'); if (bxId && !old) return bfErr('다른 기기에서 삭제된 보관함이에요.'); if (!boxName(b)) return bfErr('보관함 이름을 적어 주세요. 선반이나 장소만 쓸 때는 그 칸만 적어도 돼요.'); if (Object.entries(loc.locations).some(([id, x]) => id !== bxId && nk([x.place, x.zone, x.name].join('\n')) === nk([b.place, b.zone, b.name].join('\n')))) return bfErr('같은 장소에 같은 이름의 보관함이 이미 있어요.');
+  if (old) { const ok = new Set(cellsOf(b).map(c => c.id)), L = [...occ(bxId).keys()].filter(c => c && !ok.has(c)); if (L.length) return bfErr(`${L.map(c => cellNo(old, c)).join(', ')}에 상품이 남아 있어 칸을 줄일 수 없어요. 먼저 다른 위치로 옮기거나 위치 지정을 해제해 주세요.`); }
+  const id = bxId || newBox(); loc.locations[id] = b; saveLoc(); $('#dBox').close(); toast('보관함을 저장했어요'); openBox(id);
+};
+$('#bfDel').onclick = () => { const L = [...occ(bxId).values()].flat(); if (L.length) return bfErr(`상품 ${L.length}건이 남아 있어 삭제할 수 없어요. [보관함 전체 이동]으로 다른 위치에 옮기거나 위치 지정을 해제한 뒤 삭제해 주세요.`); if (!confirm(`'${boxName(loc.locations[bxId])}' 보관함을 삭제할까요? 인쇄해 둔 QR 라벨도 더는 열리지 않아요.`)) return; const id = bxId, was = loc.locations[id]; delete loc.locations[id]; saveLoc(); $('#dBox').close(); lBox = ''; goSub('box'); toast('보관함을 삭제했어요', () => { loc.locations[id] = was; saveLoc(); repaintInv(); }); };
+
+/* 칸 상세 */
+let ceB = '', ceC = '';
+function openCell(box, cell) { ceB = box; ceC = cell; lCell = cell; paintCell(); if (!$('#dCell').open) { $('#dCell details').open = false; $('#dCell').showModal(); } signThumbs().then(fillThumbs); }
+function paintCell() {
+  const b = loc.locations[ceB], c = b && cellsOf(b).find(c => c.id === ceC); if (!c) return $('#dCell').close(); const M = spread(), L = (occ(ceB).get(ceC) || []); $('#ceName').textContent = `${boxName(b)} ${cellNo(b, ceC)}`; $('#cePath').textContent = `${pathOf(ceB, ceC)} · 식별값 ${locId(ceB, ceC)}`;
+  $('#ceSt').replaceChildren(...[['', L.length ? '사용 중' : '빈칸'], ['full', '가득 참'], ['off', '사용 불가']].map(([v, t]) => { const x = h('button', { onclick: () => { if (v === 'off' && L.length) return toast('상품이 들어 있는 칸은 사용 불가로 바꿀 수 없어요'); setCell({ st: v }); } }, t); x.setAttribute('aria-pressed', c.st === v); return x; }));
+  $('#ceList').replaceChildren(...(L.length ? L.map(p => { const g = M.get(p.c); return h('div', { className: 'lrow img num' }, pic(g?.pic, p.n), h('div', {}, h('button', { className: 'gl', onclick: () => openItem(p.c) }, h('b', {}, p.n)), h('div', { className: 'sub' }, [LST[p.st], p.t && `${p.t}부터`, p.memo].filter(Boolean).join(' · '))), h('b', {}, qTx(p)), h('div', { className: 'itb', style: 'grid-column:2/-1' }, act('이동', () => openMove([p.pid])), act('수정', () => openPut({ pid: p.pid })))); }) : [h('p', { className: 'sub', style: 'padding:8px 0' }, c.st === 'off' ? '사용 불가로 표시한 칸이에요.' : '비어 있어요.')])); $('#cePut').hidden = c.st === 'off';
+  $('#ceNo').value = b.cells?.[ceC]?.no || ''; $('#ceNo').placeholder = c.no; $('#ceMemo').value = c.memo; $('#ceW').value = c.cs; $('#ceH').value = c.rs; $('#ceErr').hidden = true;
+}
+function setCell(v) { const b = loc.locations[ceB]; if (!b) return; b.cells ||= {}; b.cells[ceC] = { ...b.cells[ceC], ...v }; saveLoc(); repaintInv(); }
+$('#cePut').onclick = () => openPut({ box: ceB, cell: ceC }); $('#ceQr').onclick = () => openLocLabel([locId(ceB, ceC)], [locId(ceB, ceC)]); $('#ceMap').onclick = () => openBox(ceB, ceC);
+$('#ceSave').onclick = () => {
+  const b = loc.locations[ceB]; if (!b) return $('#dCell').close(); const [r, c] = ceC.split('.').map(Number), cs = Math.max(1, int($('#ceW').value) || 1), rs = Math.max(1, int($('#ceH').value) || 1), err = t => { $('#ceErr').textContent = t; $('#ceErr').hidden = false; }, no = $('#ceNo').value.trim(), C = cellsOf(b);
+  if (c + cs - 1 > b.cols || r + rs - 1 > b.rows) return err('보관함 크기를 넘어요.'); if (no && C.some(x => x.id !== ceC && x.no === no)) return err('같은 번호를 쓰는 칸이 있어요.'); const inn = x => x.id !== ceC && x.r < r + rs && x.r + x.rs > r && x.c < c + cs && x.c + x.cs > c, hit = C.filter(inn);
+  if (hit.some(x => x.r < r || x.c < c || x.r + x.rs > r + rs || x.c + x.cs > c + cs)) return err('이미 합친 다른 칸과 겹쳐요. 그 칸의 크기를 먼저 줄여 주세요.'); const O = occ(ceB), full = hit.filter(x => O.has(x.id)); if (full.length) return err(`${full.map(x => cellNo(b, x.id)).join(', ')}에 상품이 있어 합칠 수 없어요. 먼저 옮겨 주세요.`);
+  for (const x of hit) if (b.cells?.[x.id]) { delete b.cells[x.id].rs; delete b.cells[x.id].cs; } setCell({ no, memo: $('#ceMemo').value.trim(), cs, rs }); toast('칸을 저장했어요');
+};
+
+/* 위치 지정·수정 */
+let pu = {}; const boxOpts = (sel, none) => [h('option', { value: '' }, none), ...boxes().map(([id, b]) => h('option', { value: id, selected: id === sel }, [b.place, b.zone, b.name].filter(Boolean).join(' → ')))];
+function cellOpts(q, box, cell, same) { const b = loc.locations[box], O = b ? occ(box) : new Map(), C = b ? cellsOf(b) : []; $(q).replaceChildren(...(same ? [h('option', { value: '=' }, '같은 칸 번호로')] : []), h('option', { value: '' }, C.length ? '칸 지정 안 함' : '칸 없음'), ...C.map(c => h('option', { value: c.id, disabled: c.st === 'off' }, cellNo(b, c.id) + (c.st === 'off' ? ' (사용 불가)' : c.st === 'full' ? ' (가득 참)' : O.has(c.id) ? ` (${O.get(c.id).length}건)` : ' (빈칸)')))); $(q).value = cell || (same ? '=' : ''); $(q).disabled = !b || !C.length; }
+function openPut(o) {
+  flushLog(); const p = o.pid && loc.stockLocations[o.pid]; if (o.pid && !p) return toast('이 배정은 다른 기기에서 바뀌었어요'); if (!p && !Object.keys(loc.locations).length) { if (confirm('등록된 보관함이 없어요. 지금 보관함을 등록할까요?')) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); goSub('box'); editBox(''); } return; }
+  const M = spread(); pu = { pid: o.pid || '', c: p?.c || o.c || '', st: p?.st || o.st || 'ok', src: p?.src || o.src || '' }; if (!p && pu.c && !canPut(M.get(pu.c) || { un: {} }, pu.st)) pu.st = Object.keys(LST).find(s => canPut(M.get(pu.c) || { un: {} }, s)) || 'ok';
+  $('#hPut').textContent = p ? '배정 수정' : '위치 지정'; $('#puPick').hidden = !!pu.c; $('#puWhere').hidden = !!p; if (!pu.c) $('#puC').replaceChildren(h('option', { value: '' }, '상품 고르기'), ...[...M.values()].filter(g => Object.keys(LST).some(s => canPut(g, s))).sort((a, b) => gName(a).localeCompare(gName(b), 'ko')).map(g => h('option', { value: g.code }, `${gName(g)} · ${[['ok', '미지정'], ['raw', '미검수'], ['bad', '불량']].filter(([k]) => g.un[k] > 0).map(([k, t]) => `${t} ${fmt(g.un[k])}`).join(', ')}`)));
+  $('#puB').replaceChildren(...boxOpts(o.box, '보관함 고르기')); cellOpts('#puCell', o.box, o.cell); $('#puQ').value = p?.q || ''; $('#puU').value = p?.unit || '개'; $('#puT').value = p?.t || today(); $('#puMemo').value = p?.memo || ''; $('#puErr').hidden = true; paintPut(M, !p); if (!$('#dPut').open) $('#dPut').showModal();
+}
+const puMax = g => canPut(g, pu.st) + (pu.pid && pool(loc.stockLocations[pu.pid]?.st) === pool(pu.st) ? loc.stockLocations[pu.pid].q : 0);
+function paintPut(M = spread(), fill) {
+  const g = M.get(pu.c), p = loc.stockLocations[pu.pid]; $('#puName').textContent = g ? gName(g) : ''; $('#puAt').textContent = p ? pathOf(p.box, p.cell) : ''; $('#puSt').replaceChildren(...Object.entries(LST).map(([v, t]) => { const n = g ? canPut(g, v) : 0, b = h('button', { disabled: !g || (!n && v !== pu.st && !(p && pool(p.st) === pool(v))), onclick: () => { pu.st = v; paintPut(undefined, !p); } }, t); b.setAttribute('aria-pressed', pu.st === v); return b; }));
+  const mx = g ? puMax(g) : 0; $('#puMax').textContent = g ? `${LST[pu.st]} 수량 중 넣을 수 있는 최대 ${fmt(mx)}개` : ''; if (fill && g) $('#puQ').value = mx || '';
+  $('#puSrc').replaceChildren(h('option', { value: '' }, '입고 건 지정 안 함'), ...(g ? g.insp.map(i => h('option', { value: i.id }, i.orderId && byOrder(i.orderId) ? oName(byOrder(i.orderId)) + (byOrder(i.orderId).orderNo ? ` · ${byOrder(i.orderId).orderNo}` : '') : '직접 추가한 품목')) : [])); $('#puSrc').value = pu.src; if ($('#puSrc').value !== pu.src) { $('#puSrc').append(h('option', { value: pu.src }, '지워진 입고 건')); $('#puSrc').value = pu.src; }
+}
+$('#puC').onchange = e => { pu.c = e.target.value; pu.src = ''; paintPut(undefined, true); }; $('#puB').onchange = e => cellOpts('#puCell', e.target.value, ''); $('#puSrc').onchange = e => { pu.src = e.target.value; }; $('#puQ').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 7); };
+$('#puGo').onclick = () => {
+  flushLog(); const M = spread(), g = M.get(pu.c), q = int($('#puQ').value) || 0, old = pu.pid && loc.stockLocations[pu.pid], box = old ? old.box : $('#puB').value, cell = old ? old.cell : $('#puCell').value, err = t => { $('#puErr').textContent = t; $('#puErr').hidden = false; }, b = loc.locations[box]; if (pu.pid && !old) return err('이 배정은 다른 기기에서 바뀌었어요. 창을 닫고 다시 열어 주세요.');
+  if (!g) return err('상품을 골라 주세요.'); if (!b) return err('보관함을 골라 주세요.'); const c = cell && cellsOf(b).find(c => c.id === cell); if (!old && cell && (!c || c.st === 'off')) return err('사용할 수 없는 칸이에요.'); if (!q && !old) return err('수량을 적어 주세요.'); const mx = puMax(g), same = old && old.st === pu.st && old.src === pu.src; if (q > mx && !(same && q <= old.q)) return err(`넣을 수 있는 수량은 최대 ${fmt(mx)}개예요. 전체 재고보다 많이 넣을 수 없어요.`);
+  const meta = { unit: $('#puU').value.trim() || '개', t: $('#puT').value, memo: $('#puMemo').value.trim() }, d = { c: pu.c, n: gName(g), box, cell, st: pu.st, src: pu.src, ...meta }; let id = '';
+  if (!old) id = locOp('put', q, '', d, meta.memo) && pidOf(d); else if (same) { if (q > old.q) locOp('put', q - old.q, '', { ...d, ...old }, '수량 수정'); else if (q < old.q) locOp('clear', old.q - q, pu.pid, null, '수량 수정'); id = pu.pid; } else { const k = Math.min(q, old.q); if (old.q > k) locOp('clear', old.q - k, pu.pid, null, '수량 수정'); if (k) locOp('st', k, pu.pid, d); if (q > k) locOp('put', q - k, '', d, '수량 수정'); id = pidOf(d); }
+  if (loc.stockLocations[id]) Object.assign(loc.stockLocations[id], meta); saveLoc(); $('#dPut').close(); repaintInv(); toast(q ? '보관 위치를 저장했어요' : '위치 지정을 해제했어요');
+};
+
+/* 이동: 한 건이면 일부 수량도, 여러 건이면 전체 수량을 옮김. '위치 미지정'으로 옮기면 지정 해제 */
+let mvL = [], mvNew = false; // mvNew: 위치 미지정 상품을 한꺼번에 넣을 때 (품목코드 목록)
+function openMove(L, fresh) {
+  flushLog(); mvL = L; mvNew = !!fresh; const P = fresh ? [] : L.map(id => loc.stockLocations[id]).filter(Boolean), one = !fresh && P.length === 1; if (!fresh && !P.length) return toast('이 배정은 다른 기기에서 바뀌었어요'); if (fresh && !Object.keys(loc.locations).length) return openPut({ c: L[0] });
+  $('#hMove').textContent = fresh ? '한꺼번에 위치 지정' : '위치 이동'; const M = fresh ? spread() : null, names = fresh ? L.map(c => gName(M.get(c))) : P.map(p => p.n); $('#mvInfo').textContent = one ? `${P[0].n} · 지금 ${pathOf(P[0].box, P[0].cell)}` : `${names.slice(0, 4).join(', ')}${names.length > 4 ? ` 외 ${names.length - 4}개` : ''}`; $('#mvQL').hidden = !one; $('#mvAll').hidden = one; $('#mvQ').value = one ? P[0].q : ''; $('#mvMaxT').textContent = one ? `수량 (보관 중 ${qTx(P[0])})` : '';
+  $('#mvB').replaceChildren(...boxOpts('', fresh ? '보관함 고르기' : NOLOC + ' (지정 해제)')); $('#mvB').value = ''; cellOpts('#mvCell', '', ''); $('#mvMemo').value = ''; $('#mvErr').hidden = true; paintMv(); $('#dMove').showModal();
+}
+const paintMv = () => { $('#mvGo').textContent = mvNew ? '위치 지정' : $('#mvB').value ? '이동' : '위치 지정 해제'; }; $('#mvB').onchange = e => { cellOpts('#mvCell', e.target.value, '', !mvNew && mvL.length > 1); paintMv(); }; $('#mvQ').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 7); };
+$('#mvGo').onclick = () => {
+  flushLog(); const box = $('#mvB').value, cell = $('#mvCell').value, b = loc.locations[box], C = b ? cellsOf(b) : [], m = $('#mvMemo').value.trim(), err = t => { $('#mvErr').textContent = t; $('#mvErr').hidden = false; }, one = !mvNew && mvL.length === 1, done = []; if (mvNew && !b) return err('보관함을 골라 주세요.'); if (box && !b) return err('다른 기기에서 삭제된 보관함이에요.'); if (cell && cell !== '=' && C.find(c => c.id === cell)?.st !== '' && C.find(c => c.id === cell)?.st !== 'full') return err('사용할 수 없는 칸이에요.');
+  if (mvNew) { const M = spread(); for (const c of mvL) { const g = M.get(c), q = g ? canPut(g, uSt) : 0, d = g && { c, n: gName(g), box, cell, st: uSt, src: '' }; if (q && locOp('put', q, '', d, m)) done.push([pidOf(d), q, null]); } }
+  else for (const pid of mvL) {
+    const p = loc.stockLocations[pid]; if (!p) continue; const q = one ? int($('#mvQ').value) || 0 : p.q; if (one && !q) return err('수량을 적어 주세요.'); if (q > p.q) return err(`보관 중인 ${fmt(p.q)}개보다 많이 옮길 수 없어요.`); const was = { ...p };
+    if (!b) { if (locOp('clear', q, pid, null, m)) done.push(['', q, was]); continue; } let to = cell; if (cell === '=') { const x = C.find(c => c.id === p.cell); to = x && x.st !== 'off' ? x.id : ''; } if (box === p.box && to === p.cell) { if (one) return err('지금 있는 위치와 같아요.'); continue; } const d = { ...p, box, cell: to }; if (locOp('move', q, pid, d, m)) done.push([pidOf(d), q, was]);
+  }
+  if (!done.length) return err('옮길 것이 없어요.'); saveLoc(); lSel.clear(); uSel.clear(); $('#dMove').close(); repaintInv();
+  toast(mvNew ? `${done.length}개 상품의 위치를 정했어요` : b ? `${done.length}건을 ${boxName(b)}(으)로 옮겼어요` : `${done.length}건의 위치 지정을 해제했어요`, () => { let bad = 0; for (const [id, q, was] of done) { const x = loc.stockLocations[id], ok = !was || (loc.locations[was.box] && (!was.cell || cellsOf(loc.locations[was.box]).some(c => c.id === was.cell))); if (!ok || (id && (!x || x.q < q)) || (!id && canPut(spread().get(was.c) || { un: {} }, was.st) < q)) { bad++; continue; } locOp(was ? (id ? 'move' : 'put') : 'clear', q, id, was, '되돌림'); } saveLoc(); repaintInv(); if (bad) toast(`${bad}건은 그사이 바뀌어 되돌리지 못했어요`); });
+};
+
+/* 위치 미지정 */
+function paintNoLoc() {
+  const G = [...spread().values()], mis = G.filter(g => g.mis), q = nk($('#noQ').value).split(' ').filter(Boolean), L = G.filter(g => g.un[uSt] > 0 && q.every(w => hay(g).includes(w))).sort((a, b) => gName(a).localeCompare(gName(b), 'ko')); for (const c of uSel) if (!L.some(g => g.code === c)) uSel.delete(c);
+  $('#noMis').hidden = !mis.length; $('#noMis').replaceChildren(...(mis.length ? [h('b', {}, `수량 불일치 ${mis.length}건`), ...mis.map(g => h('div', { className: 'lrow num' }, h('div', {}, h('b', {}, gName(g)), h('div', { className: 'sub' }, misText(g))), act('확인', () => g.gone ? openMove(g.at.map(p => p.pid)) : openItem(g.code))))] : []));
+  $('#noSt').replaceChildren(...['ok', 'raw', 'bad'].map(k => { const n = G.filter(g => g.un[k] > 0).length, b = h('button', { className: 'chip', onclick: () => { uSt = k; uSel.clear(); paintNoLoc(); fillThumbs(); } }, `${LST[k]} ${n}`); b.setAttribute('aria-pressed', uSt === k); return b; })); const bar = () => { $('#noBar').hidden = !uSel.size; $('#noGo').textContent = `선택 ${uSel.size}개 한꺼번에 위치 지정`; };
+  $('#noList').replaceChildren(...(L.length ? L.map(g => { const i = h('input', { type: 'checkbox', checked: uSel.has(g.code), ariaLabel: `${gName(g)} 선택` }); i.onchange = () => { i.checked ? uSel.add(g.code) : uSel.delete(g.code); bar(); }; return h('div', { className: 'lrow sel num' }, i, pic(g.pic), h('button', { className: 'gl', onclick: () => openItem(g.code) }, h('b', {}, gName(g)), h('div', { className: 'sub' }, `미지정 ${fmt(g.un[uSt])}개` + (uSt === 'ok' ? ` / 현재고 ${fmt(g.now)}개` : '') + (g.at.length ? ` · ${g.at.length}곳에 나눠 보관 중` : ''))), act('위치 지정', () => openPut({ c: g.code, st: uSt }))); }) : [h('p', { className: 'sub', style: 'padding:24px 0;text-align:center' }, q.length ? '조건에 맞는 상품이 없어요.' : uSt === 'ok' ? '모든 재고에 보관 위치가 있어요.' : `위치를 정할 ${LST[uSt]} 수량이 없어요.`)])); bar();
+}
+$('#noQ').oninput = () => { paintNoLoc(); fillThumbs(); }; $('#noGo').onclick = () => openMove([...uSel], true);
+
+/* 이동 이력 */
+function paintMoves() { const q = nk($('#loQ').value).split(' ').filter(Boolean), L = Object.values(loc.locationMoves).filter(e => q.every(w => nk([e.n, e.a, e.b, e.m, e.w, LK[e.k]].join(' ')).includes(w))).sort((a, b) => b.t - a.t); $('#loList').replaceChildren(...(L.length ? L.map(e => { const d = new Date(e.t); return h('div', { className: 'hi num' }, h('span', { className: 'sub' }, `${d.getMonth() + 1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}`), h('div', {}, h('b', {}, LK[e.k]), ` ${e.w}`, h('div', {}, e.n), h('div', { className: 'sub' }, `${e.a} ⇒ ${e.b}`), e.m ? h('div', { className: 'sub' }, e.m) : null), h('b', {}, fmt(e.q) + '개')); }) : [h('p', { className: 'sub', style: 'padding:24px 0;text-align:center' }, q.length ? '조건에 맞는 이력이 없어요.' : '위치를 지정하거나 옮기면 여기에 남아요.')])); }
+$('#loQ').oninput = paintMoves;
+
+/* 직접 차감할 때 뺄 위치 고르기 */
+function locPick(q, c) { const L = Object.entries(loc.stockLocations).filter(([, p]) => p.c === c && pool(p.st) === 'ok'), s = $(q); s.closest('label').hidden = !L.length; s.replaceChildren(h('option', { value: '' }, '자동 (먼저 넣은 위치부터)'), ...L.map(([id, p]) => h('option', { value: id }, `${shortOfLoc(p)} · ${qTx(p)}${p.st === 'hold' ? ' (판매 보류)' : ''}`)), h('option', { value: 'none' }, '위치 미지정에서 빼기')); s.value = ''; }
+
+/* 위치 라벨: 화면·인쇄·PNG·PDF가 모두 같은 그림을 씀. 기본 8점/mm(203dpi)로 감열 프린터의 점과 1:1 */
+let llL = [], llOn = new Set(); const llSize = () => [Math.min(150, Math.max(15, dec($('#llW').value) || 50)), Math.min(200, Math.max(10, dec($('#llH').value) || 30))], locOf = id => { const [box, cell = ''] = id.split('-'); return { box, cell }; };
+function drawLoc(id, w, H, k = 8) {
+  const { box, cell } = locOf(id), b = loc.locations[box], W = Math.round(w * k), T = Math.round(H * k), c = h('canvas', { width: W, height: T }), x = c.getContext('2d'), pad = Math.round(1.5 * k), tall = H > w; x.fillStyle = '#fff'; x.fillRect(0, 0, W, T); x.fillStyle = '#000'; x.textBaseline = 'top';
+  const side = tall ? Math.min(W - 2 * pad, T * .55) : Math.min(T - 2 * pad, W * .46), mod = Math.max(1, Math.floor(side / 31)), qs = mod * 31, qx = tall ? (W - qs) / 2 | 0 : pad, qy = tall ? pad : (T - qs) / 2 | 0; for (const m of qrSvg('LOTLOC:' + id).matchAll(/M(\d+) (\d+)h1/g)) x.fillRect(qx + (+m[1] + 3) * mod, qy + (+m[2] + 3) * mod, mod, mod);
+  const tx = tall ? pad : qx + qs + Math.round(k), ty = tall ? qy + qs : pad, tw = W - tx - pad, th = T - ty - pad, F = getComputedStyle(document.body).fontFamily, no = cellNo(b, cell), up = [b.place, b.zone].filter(Boolean).join(' > ');
+  const wrap = (t, px, bold) => { x.font = `${bold ? 700 : 400} ${px}px ${F}`; const out = []; let l = ''; for (const ch of t) { if (l && x.measureText(l + ch).width > tw) { out.push(l); l = ch.trimStart(); } else l += ch; } if (l) out.push(l); return out; };
+  for (let s = 1; s > .25; s -= .06) { const P = [[up, 2.4, 0], [boxName(b), no ? 3.4 : 5, 1], [no, 6, 1], [id, 1.9, 0]].filter(p => p[0]).map(([t, mm, bd]) => { const px = Math.max(9, Math.round(mm * k * s)); return [wrap(t, px, bd), px, bd]; }), hh = P.reduce((a, [L, px]) => a + L.length * px * 1.2, 0); if (hh > th && s > .32) continue; let y = ty + Math.max(0, (th - hh) / 2); for (const [L, px, bd] of P) { x.font = `${bd ? 700 : 400} ${px}px ${F}`; for (const t of L) { x.fillText(t, tx, y); y += px * 1.2; } } break; } return c;
+}
+const llPick = () => llL.filter(id => llOn.has(id)), llCopies = () => Math.min(50, Math.max(1, int($('#llN').value) || 1));
+function paintLl() {
+  const [w, H] = llSize(), P = llPick(), n = llCopies(); $('#llChips').hidden = llL.length < 2; $('#llAllB').hidden = llL.length < 2; $('#llAllB').textContent = P.length === llL.length ? '모두 해제' : '모두 선택';
+  $('#llChips').replaceChildren(...llL.map(id => { const { box, cell } = locOf(id), b = loc.locations[box], x = h('button', { className: 'chip', onclick: () => { llOn.has(id) ? llOn.delete(id) : llOn.add(id); paintLl(); } }, cell ? cellNo(b, cell) : boxName(b)); x.setAttribute('aria-pressed', llOn.has(id)); return x; }));
+  $('#llPrev').replaceChildren(...(P.length ? [Object.assign(drawLoc(P[0], w, H, 16), { style: `width:${Math.min(w, 80)}mm;max-width:100%;height:auto` })] : [h('p', { className: 'sub' }, '라벨을 뽑을 위치를 골라 주세요.')])); $('#llInfo').textContent = P.length ? `${P.length}곳 × ${n}장 = ${P.length * n}장 · ${w} × ${H}mm` : ''; for (const q of ['#llPrint', '#llPdf', '#llPng']) $(q).disabled = !P.length; $('#llPng').hidden = P.length > 1;
+  laCss.textContent = `@media print{@page{size:${w}mm ${H}mm;margin:0}}`;
+}
+function openLocLabel(L, on) { llL = L.filter(id => loc.locations[locOf(id).box]); llOn = new Set(on); $('#llW').value = cfg.llW || 50; $('#llH').value = cfg.llH || 30; $('#llN').value = 1; paintLl(); document.head.append(laCss); document.body.classList.add('lbl'); $('#dLoc').showModal(); }
+$('#dLoc').addEventListener('close', () => { document.body.classList.remove('lbl'); laCss.remove(); $('#label').replaceChildren(); }); $('#llAllB').onclick = () => { if (llPick().length === llL.length) llOn.clear(); else llL.forEach(id => llOn.add(id)); paintLl(); };
+for (const q of ['#llW', '#llH', '#llN']) $(q).oninput = () => { $(q).value = $(q).value.replace(/[^\d.]/g, ''); const [w, H] = llSize(); cfg.llW = w; cfg.llH = H; saveCfg(); paintLl(); }; $('#llP').onclick = e => { const s = e.target.dataset.s; if (s) { [$('#llW').value, $('#llH').value] = s.split('x'); $('#llW').oninput(); } };
+const toBlob = (c, t, q) => new Promise(ok => c.toBlob(ok, t, q)), llName = (P, x) => `lotlog-위치라벨-${P.length === 1 ? P[0] : P.length + '곳'}.${x}`;
+$('#llPrint').onclick = async () => { const [w, H] = llSize(), n = llCopies(), I = []; for (const id of llPick()) { const src = drawLoc(id, w, H, 16).toDataURL(); for (let k = 0; k < n; k++) I.push(h('img', { src, alt: '', style: `width:${w}mm;height:${H}mm` })); } $('#label').replaceChildren(...I.map(i => h('div', { className: 'lone', style: `width:${w}mm;height:${H}mm;padding:0` }, i))); await Promise.all(I.map(i => i.decode().catch(() => {}))); window.print(); };
+const crc = b => { let c = -1; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; };
+$('#llPng').onclick = async () => { // 실제 크기(203dpi)를 파일에 적어 두어, 인쇄 프로그램이 mm 크기를 그대로 알게 함
+  const [w, H] = llSize(), P = llPick(), a = new Uint8Array(await (await toBlob(drawLoc(P[0], w, H), 'image/png')).arrayBuffer()), c = new Uint8Array(21), v = new DataView(c.buffer); v.setUint32(0, 9); c.set([112, 72, 89, 115], 4); v.setUint32(8, 8000); v.setUint32(12, 8000); c[16] = 1; v.setUint32(17, crc(c.subarray(4, 17))); if (await saveFile(new File([a.subarray(0, 33), c, a.subarray(33)], llName(P, 'png'), { type: 'image/png' }), true) !== 'cancel') toast('라벨 이미지를 저장했어요');
+};
+$('#llPdf').onclick = async () => {
+  const [w, H] = llSize(), P = llPick(), n = llCopies(), E = new TextEncoder(), pt = x => (x * 72 / 25.4).toFixed(3), parts = [], off = []; let at = 0; const add = x => { const b = typeof x === 'string' ? E.encode(x) : x; parts.push(b); at += b.length; }, obj = (k, f) => { off[k] = at; add(`${k} 0 obj\n`); f(); add('\nendobj\n'); }, pages = P.flatMap((_, k) => Array(n).fill(k)); add('%PDF-1.4\n');
+  const pg = k => 3 + P.length * 2 + k; obj(1, () => add('<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>')); obj(2, () => add(`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, k) => pg(k) + ' 0 R').join(' ')}]>>`));
+  for (let k = 0; k < P.length; k++) { const c = drawLoc(P[k], w, H, 16), j = new Uint8Array(await (await toBlob(c, 'image/jpeg', .95)).arrayBuffer()), s = `q ${pt(w)} 0 0 ${pt(H)} 0 0 cm /I Do Q`; obj(3 + k * 2, () => { add(`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`); add(j); add('\nendstream'); }); obj(4 + k * 2, () => add(`<</Length ${s.length}>>stream\n${s}\nendstream`)); }
+  pages.forEach((k, i) => obj(pg(i), () => add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pt(w)} ${pt(H)}]/Resources<</XObject<</I ${3 + k * 2} 0 R>>>>/Contents ${4 + k * 2} 0 R>>`))); const x = at, N = off.length; add(`xref\n0 ${N}\n0000000000 65535 f \n${off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  if (await saveFile(new File(parts, llName(P, 'pdf'), { type: 'application/pdf' }), true) !== 'cancel') toast('라벨 PDF를 저장했어요');
+};
+/* 백업 합치기: 이미 있는 보관함과 배정은 건너뛰고, 새 배정도 미지정 수량 안에서만 넣음 */
+function addLoc(P) { if (!P) return 0; if (!locUsed()) { loc = P; saveLoc(); return Object.keys(P.locations).length; } let n = 0; for (const [id, b] of Object.entries(P.locations)) if (!loc.locations[id]) { loc.locations[id] = b; n++; } const M = spread(); for (const [id, p] of Object.entries(P.stockLocations)) { const g = M.get(p.c); if (!g || loc.stockLocations[id] || !loc.locations[p.box]) continue; const q = Math.min(p.q, canPut(g, p.st)); if (q && locOp('put', q, '', p, '백업에서 가져옴')) { g.un[pool(p.st)] -= q; n++; } } if (n) saveLoc(); return n; }
 
 /* 세트(BOM) */
 let kiId = '', kiP = []; const kitId = n => hash(nk(n) + '\nkit'), partName = (c, M) => M.has(c) ? gName(M.get(c)) : stock.list[c] ? gName(stock.list[c]) : '(재고에 없는 품목)';
@@ -2198,7 +2491,7 @@ let sb = null, run = null, again = false, sT, lastSync = 0, thumbPause = 0, thum
 function readS() { const v = load(K_SYNC, {}); return { init: !!v.init, base: plain(v.base) ? v.base : {}, held: plain(v.held) ? v.held : {} }; }
 let S = readS();
 // 데이터 저장이 실패했는데 기준만 앞서가면 옛 내용이 '내 수정'으로 보이므로, 그때는 기준도 저장하지 않음
-function saveS() { if (![K_ITEMS, K_ORD, K_STK].some(k => putBad.has(k))) put(K_SYNC, S); }
+function saveS() { if (![K_ITEMS, K_ORD, K_STK, K_LOC].some(k => putBad.has(k))) put(K_SYNC, S); }
 function hold(ids) { ids.forEach(id => { S.held[id] = 1; }); saveS(); paintHeld(); }
 
 const isFree = i => !i.orderId || !byOrder(i.orderId);
@@ -2206,7 +2499,7 @@ const isFree = i => !i.orderId || !byOrder(i.orderId);
 /* 썸네일: 비공개 버킷에 올리고 경로만 남김 */
 const EXP = 3600;
 async function signThumbs() { // 5분 안에 만료될 것까지 미리 다시 발급
-  if (!sess || !sb) return; const soon = Date.now() + 3e5, need = [...new Set([...orders.flatMap(o => o.items), ...items].map(x => x.thumbPath).concat(items.flatMap(i => i.issuePhotos || []), Object.values(stock.log).map(e => e.p)).filter(p => p && !(signed.get(p)?.exp > soon)))];
+  if (!sess || !sb) return; const soon = Date.now() + 3e5, need = [...new Set([...orders.flatMap(o => o.items), ...items].map(x => x.thumbPath).concat(items.flatMap(i => i.issuePhotos || []), Object.values(stock.log).map(e => e.p), Object.values(loc.locations).map(b => b.photo)).filter(p => p && !(signed.get(p)?.exp > soon)))];
   for (const c of chunk(need, 100)) try {
     const { data } = await sb.storage.from(BKT).createSignedUrls(c, EXP); // createSignedUrl의 여러 장 버전
     (data || []).forEach(d => { if (d.signedUrl && !d.error) signed.set(d.path, { url: d.signedUrl, exp: Date.now() + EXP * 1000 - 3e4 }); });
@@ -2238,16 +2531,17 @@ async function upThumbs() { // 올린 장수를 돌려줌. 5장씩 올리고 그
 }
 
 /* 이 기기 내용 ↔ 서버 행 */
-const STK = 'stock', allIds = () => [...rowIds(), ...(stockUsed() ? [STK] : [])];
+const STK = 'stock', LOC = 'loc', allIds = () => [...rowIds(), ...(stockUsed() ? [STK] : []), ...(locUsed() ? [LOC] : [])];
+const SOLO = [[STK, { used: () => stockUsed(), merge: (b, l, r) => mergeStock(b, l, r), norm: d => normStock(d), set: v => { stock = v; } }], [LOC, { used: () => locUsed(), merge: (b, l, r) => mergeLoc(b, l, r), norm: d => normLoc(d), set: v => { loc = v; } }]];
 const rowIds = () => [...orders.map(o => o.id), ...items.filter(isFree).map(i => 'item:' + i.id)];
 const wireX = x => x.thumbUrl && !thumbBad ? { ...x, thumbUrl: '' } : x;
 function wireOf(id) {
-  if (id === STK) return normStock(stock);
+  if (id === STK) return normStock(stock); if (id === LOC) return normLoc(loc);
   const o = byOrder(id); if (o) { const w = normO(o); w.items = w.items.map(wireX); w.inspection = linked(id).map(i => wireX(norm(i))); w.round = cfg.rounds[id] || ''; return w; }
   const i = id.startsWith('item:') && byId(id.slice(5)); return i && isFree(i) ? { kind: 'item', ...wireX(norm(i)), orderId: '', src: '' } : null;
 }
 function canon(id, d) { // 서버에서 온 값은 그대로 믿지 않고 형식을 맞춤
-  if (id === STK) return plain(d) && d.kind === 'stock' ? normStock(d) : null; if (!plain(d)) d = {}; const list = v => (Array.isArray(v) ? v : []).filter(plain);
+  if (id === STK) return plain(d) && d.kind === 'stock' ? normStock(d) : null; if (id === LOC) return plain(d) && d.kind === 'loc' ? normLoc(d) : null; if (!plain(d)) d = {}; const list = v => (Array.isArray(v) ? v : []).filter(plain);
   if (id.startsWith('item:')) return { kind: 'item', ...norm({ ...d, id: id.slice(5), orderId: '', src: '' }) };
   const w = normO({ ...d, id, items: list(d.items) }); w.inspection = list(d.inspection).map(i => norm({ ...i, orderId: id })); w.round = str(d.round); return w;
 }
@@ -2333,7 +2627,7 @@ async function syncOnce(manual) {
   const ins = [], upd = [], del = []; let changed = false, retry = false;
   const local = new Set(rowIds()); for (const id of Object.keys(S.held)) if (!local.has(id)) delete S.held[id];
   for (const id of new Set([...Object.keys(S.base), ...remote.keys(), ...local])) {
-    if (id === STK) continue; const B = S.base[id], has = local.has(id), R = got.get(id), L = has ? wireOf(id) : null;
+    if (id === STK || id === LOC) continue; const B = S.base[id], has = local.has(id), R = got.get(id), L = has ? wireOf(id) : null;
     if (R) {
       const take = w => { writeRow(id, w); S.base[id] = R; changed = true; };
       if (!has) take(R.d);
@@ -2346,16 +2640,16 @@ async function syncOnce(manual) {
     } else if (B) { delete S.base[id]; if (has && eq(L, B.d)) { dropRowLocal(id); changed = true; } else if (has) ins.push([id, L]); }
     else if (!S.held[id]) ins.push([id, L]);
   }
-  { // 재고 행: 지우는 일이 없고, 옛 버전 앱이 지우거나 망가뜨려도 이 기기 내용으로 되살림
-    const B = S.base[STK], R = got.get(STK), L = wireOf(STK);
-    if (R?.d) { const m = mergeStock(B?.d || normStock(), L, R.d); if (!eq(m, L)) { stock = m; changed = true; } S.base[STK] = { v: R.v, d: R.d }; if (!eq(m, R.d)) upd.push([STK, normStock(m), R.v]); }
-    else if (R) { if (stockUsed()) upd.push([STK, L, R.v]); }
-    else if (remote.has(STK)) { if (!B) retry = true; else if (!eq(L, B.d)) upd.push([STK, L, B.v]); }
-    else { delete S.base[STK]; if (stockUsed()) ins.push([STK, L]); }
+  for (const [id, X] of SOLO) { // 재고 행과 보관 위치 행: 지우는 일이 없고, 옛 버전 앱이 지우거나 망가뜨려도 이 기기 내용으로 되살림
+    const B = S.base[id], R = got.get(id), L = wireOf(id);
+    if (R?.d) { const m = X.merge(B?.d || X.norm(), L, R.d); if (!eq(m, L)) { X.set(m); changed = true; } S.base[id] = { v: R.v, d: R.d }; if (!eq(m, R.d)) upd.push([id, X.norm(m), R.v]); }
+    else if (R) { if (X.used()) upd.push([id, L, R.v]); }
+    else if (remote.has(id)) { if (!B) retry = true; else if (!eq(L, B.d)) upd.push([id, L, B.v]); }
+    else { delete S.base[id]; if (X.used()) ins.push([id, L]); }
   }
   if (absorbHeld(id => remote.has(id) && S.base[id])) changed = retry = true;
   if (changed) {
-    applying = true; save(); saveO(); saveStk(); saveCfg(); seen = snap();
+    applying = true; save(); saveO(); saveStk(); saveLoc(); saveCfg(); seen = snap();
     applying = false; if (!$('#toast button').hidden) $('#toast').hidden = true; softRender(); // 옛 상태로 되돌리는 실행취소가 남의 변경을 지우지 않게 닫음
   }
   saveS();
@@ -2449,7 +2743,7 @@ $('#bOut').onclick = async () => {
   $('#dSet').close(); await Promise.race([(async () => { await run; await sync(); })().catch(() => {}), new Promise(f => setTimeout(f, 8000))]);
   leaving = true; flushLog(); const keep = new Set(allIds().filter(id => S.held[id] || !S.base[id] || !eq(wireOf(id), S.base[id].d))); // 서버에 없는 내용만 이 기기에 남김
   try { await sb.auth.signOut({ scope: 'local' }); } catch {}
-  applying = true; rowIds().forEach(id => { if (!keep.has(id)) dropRowLocal(id); }); if (!keep.has(STK)) { stock = normStock(); saveStk(); } sess = null;
+  applying = true; rowIds().forEach(id => { if (!keep.has(id)) dropRowLocal(id); }); if (!keep.has(STK)) { stock = normStock(); saveStk(); } if (!keep.has(LOC)) { loc = normLoc(); saveLoc(); } sess = null;
   for (const k of Object.keys(cfg.rounds)) if (!keep.has(k) && k !== 'all' && k !== 'free') delete cfg.rounds[k];
   S.base = Object.fromEntries(Object.entries(S.base).filter(([id]) => keep.has(id))); cfg.scope = 'all'; save(); saveO(); saveCfg(); saveS();
   note(keep.size ? `로그아웃했어요. 서버에 올리지 않은 ${keep.size}건은 이 기기에 남겨 뒀고, 다시 로그인하면 보여요.` : '로그아웃했어요.'); location.reload();
