@@ -321,7 +321,7 @@ body:not(.locked)>#login{display:none}
 .stp{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin-top:12px}.led{background:var(--sunk);border-radius:9px;padding:9px 11px;font-size:14px;margin-bottom:8px}.led b{white-space:nowrap}
 .vt.sm{font-size:13px}.vt.sm td,.vt.sm th{padding-left:3px;padding-right:3px}.vt .best{font-weight:800;color:var(--ok)}details.cmp{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}details.cmp summary{font-weight:700;font-size:14px;cursor:pointer;min-height:32px}
 .split{font-size:12px;font-weight:700;background:#E0EAFC;color:var(--over);border-radius:5px;padding:2px 6px;margin-left:6px;white-space:nowrap}
-@media(min-width:1280px){.tabs.ofil{flex:0 1 auto}}@media(max-width:719px){#stTags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px -12px 6px;padding:0 12px}}
+@media(min-width:1280px){.tabs.ofil{flex:0 1 auto}}@media(max-width:719px){#stTags{margin:2px 0 6px}}
 /* 재고·통계 탭 */
 @media(max-width:719px){.sr1.hd+.sr1{border-top:0}.stt .search{flex:1 1 84px}}@media(max-width:380px){.sbar{padding:8px}.sbar .btn{padding:0 9px;font-size:14px}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px}.panel>.sr1:first-child,.panel>.mx:first-child{border-top:0}.panel h2{font-size:16px;font-weight:700;margin:10px 0 6px}#stList.gal{padding-top:14px}
@@ -337,13 +337,19 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 @media print{body.lbl>#print{display:none!important}body.lbl>#label.lsheet{display:block!important}body.lbl .lone{break-after:page;page-break-after:always;break-inside:avoid}body.lbl .lone:last-child{break-after:auto;page-break-after:auto}html:has(body.lbl){overflow:visible!important}}
 /* 판매자 상품코드 */
 .scd{display:inline-block!important;font-size:12px;color:var(--sub);background:#E8ECEC;border-radius:5px;padding:0 6px;line-height:19px;overflow-wrap:anywhere}.pv .w.sc .th{grid-row:1/4}.pv .w .sci{grid-column:2/-1;min-height:36px;font-size:14px}@media(min-width:720px){.pv .w.sc .th{grid-row:1/3;align-self:start;margin-top:20px}}
-@media(max-width:719px){.stt:has(>#stQ) .search{flex:1 1 calc(100% - 52px)}.stt:has(>#stQ) .scan{order:1}.stt:has(>#stQ) .tabs{order:2;flex:1 1 100%}}
+.stt:has(>#stQ){flex-wrap:nowrap}.stt:has(>#stQ) .search{flex:1 1 0}.stt:has(>#stQ) .btn{flex:none}.stt #stMore{width:44px;padding:0}#stFilB[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#stFil{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}#stFil .chips{margin-bottom:10px}#stFil .tabs{max-width:420px}#stFil>:last-child{margin-bottom:0}#stOn{margin-bottom:8px}#stOn .chip{background:var(--ink);border-color:var(--ink);color:#fff}
+#dMore .db{display:grid;gap:8px}#dMore .mi{justify-content:flex-start;min-height:50px;padding:7px 14px;white-space:normal;text-align:left}#dMore small{display:block;font-weight:400;font-size:13px;color:var(--sub)}#dMore .kpi{display:inline-block;padding:1px 7px;margin-left:4px}#dMore .kpi[hidden]{display:none}#stBufL{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}#stBufL .mi{flex:1}@media(min-width:720px){#dMore{width:400px}}
+.sr1 .rb{display:none}.sr1 .glw .lpic{display:none}
+@media(max-width:719px){.stl:not(.cnting) .sr1:not(.hd){grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0}.stl:not(.cnting) .glw{grid-column:1;grid-row:1/3}.stl:not(.cnting) .glw .lpic{display:block;width:52px;height:52px}.stl:not(.cnting) .gl{display:block}.stl:not(.cnting) .gn b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.35}.stl:not(.cnting) .gn small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stl:not(.cnting) .gn .mini.gA,.stl:not(.cnting) .gn .mini.gB,.stl:not(.cnting) .gn .mini.gC,.stl:not(.cnting) .gn .mini.gX,.stl:not(.cnting) .gn .mini.gY,.stl:not(.cnting) .gn .mini.gZ{display:none}
+  .stl:not(.cnting) .sr1:not(.hd)>.cx,.stl:not(.cnting) .sr1:not(.hd) .lab,.stl:not(.cnting) .sa>:not(.sub1){display:none}.stl:not(.cnting) .cn1{grid-column:2;grid-row:1;text-align:right;align-self:end}.stl:not(.cnting) .cn1>b{font-size:19px;line-height:1.2}.stl:not(.cnting) .cn1>.mini{display:none}.stl:not(.cnting) .sa{grid-column:2;grid-row:2;align-self:start;justify-content:flex-end}.stl:not(.cnting) .sub1{min-height:36px}
+  .stl:not(.cnting) .rb:not(:empty){display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rb .mini{margin:0}.stl:not(.cnting) .lpl{gap:2px 10px;font-size:12px;padding-left:62px}.stl:not(.cnting) .lpl .lch{border:0;background:none;padding:0;font-size:12px;min-height:32px}}
 /* 검수 카드: 차이 배지는 단독으로, 위치 지정은 사유·메모 줄의 오른쪽 끝 */
 .whyrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.whyrow .lcb{margin:0 0 0 auto;padding:0 10px;max-width:65%}
 @media(max-width:1279px){.row .c-diff{padding-left:4px}.c-diff .isb{margin-top:8px}.c-why.open .lcb:not([hidden]){margin-top:8px}}
 @media(min-width:1280px){.whyw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}.whyw .whybody,.c-why:not(.open) .whybody{display:contents}.whyw .chips{grid-column:1/-1}.whyrow .lcb{max-width:150px}}
 /* 보관 위치 */
-#stSub{margin-bottom:10px}#stSub button{padding:0 6px}@media(min-width:720px){#stSub{max-width:520px}#noT{max-width:360px}}#noT{margin-bottom:10px}
+#stSub{margin-bottom:10px;background:none;border-radius:0;padding:0;border-bottom:1px solid #CBD3D3}#stSub button{padding:0 6px;min-height:42px;border-radius:0;margin-bottom:-1px;border-bottom:3px solid transparent}#stSub button[aria-pressed=true]{background:none;box-shadow:none;border-bottom-color:var(--ink);font-weight:700}@media(min-width:720px){#stSub{max-width:none}#stSub button{flex:none;padding:0 18px}#noT{max-width:360px}}#noT{margin-bottom:10px}
 #stHid{font-size:13px;margin:0 0 8px}.lk{border:0;background:none;padding:0 4px;min-height:36px;font-weight:700;color:var(--over);text-decoration:underline;text-underline-offset:3px}
 #tgAuto{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}#tgBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}@media(min-width:720px){#tgBox{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tgk{display:flex;align-items:center;gap:9px;min-height:46px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 11px;cursor:pointer;min-width:0}.tgk input{width:21px;height:21px;flex:none;accent-color:var(--ink)}.tgk b{font-size:15px;min-width:0;overflow-wrap:anywhere}.tgk span{margin-left:auto;font-size:13px;color:var(--sub)}.tgk:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.tgk:has(:focus-visible){outline:3px solid var(--over);outline-offset:1px}
@@ -501,17 +507,16 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 <div id="vStock" hidden><main class="wrap" aria-label="재고">
   <div class="tabs" id="stSub" role="group" aria-label="재고 메뉴"><button data-v="all">전체 재고</button><button data-v="tag">태그별</button><button data-v="box">보관함</button><button data-v="no">위치 관리</button></div>
   <div id="svAll">
-  <div class="stt" id="stTools"><button class="btn" id="stOut">출고 CSV 차감</button><button class="btn" id="stCount">실사 체크</button><button class="btn" id="stKit">세트 관리</button><button class="btn" id="stExp">CSV 내보내기</button><button class="btn" id="stHist">이력</button><span class="kpi num" id="stKpi" hidden></span></div>
   <div class="stt" id="stCt" hidden><div class="tabs num" id="stRecT" role="group" aria-label="실사 대상" style="flex:1 1 200px"><button data-v="0">전체</button><button data-v="1"></button></div><label class="chk"><input type="checkbox" id="stBlind">현재고 숨기기(블라인드)</label></div>
-  <p class="sum1 num" id="stSum"></p>
-  <div class="stt"><input class="search" id="stQ" type="search" placeholder="상품·위치·주문번호 검색" aria-label="재고 검색" autocomplete="off" enterkeyhint="search"><div class="tabs" id="stView" role="group" aria-label="보기 방식"><button data-v="list">리스트</button><button data-v="gal">갤러리</button><button data-v="mx">매트릭스</button></div><button class="btn scan" data-scan aria-label="QR 스캔" title="QR 스캔"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></button></div>
-  <div class="chips" id="stTags" role="group" aria-label="태그 필터"></div>
+  <div class="stt"><input class="search" id="stQ" type="search" placeholder="상품·위치 검색" aria-label="재고 검색" autocomplete="off" enterkeyhint="search"><button class="btn scan" data-scan aria-label="QR 스캔" title="QR 스캔"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></button><button class="btn num" id="stFilB" aria-expanded="false" aria-controls="stFil">필터</button><button class="btn icon" id="stMore" aria-label="재고 메뉴 더보기" title="더보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+  <div id="stFil" hidden><div class="chips" id="stTags" role="group" aria-label="태그 필터"></div><div class="chips" id="stKinds" role="group" aria-label="상태 필터"></div><div class="tabs" id="stView" role="group" aria-label="보기 방식"><button data-v="list">리스트</button><button data-v="gal">갤러리</button><button data-v="mx">매트릭스</button></div></div>
+  <div class="chips" id="stOn" role="group" aria-label="켜 둔 필터" hidden></div>
   <p class="sub num" id="stHid" role="status" hidden></p>
-  <div class="stt" id="stBufL" style="align-items:center"><button class="btn" id="stRec" style="flex:none">추천 안전재고 일괄 적용</button><label class="chk" style="font-size:13px"><input type="checkbox" id="stBuf">여유 1.2배</label></div>
+  <p class="sum1 num" id="stSum"></p>
   <p id="stMsg" role="status" style="color:var(--ok)"></p>
   <div class="panel"><div id="stList"></div></div>
   <div class="sbar" id="stFoot" hidden><button class="btn" id="stStop">그만하기</button><span class="grow"></span><button class="btn dark" id="stShow">차이 확인</button><button class="btn primary" id="stApply" disabled>실사 차이 반영</button></div>
-  <div class="sbar" id="stPick" hidden><button class="btn" id="stUnpick">해제</button><button class="btn" id="stTagB" aria-label="태그 바꾸기">태그</button><button class="btn" id="stSame">합치기</button><span class="grow"></span><button class="btn primary num" id="stRe"></button></div>
+  <div class="sbar" id="stPick" hidden><button class="btn" id="stUnpick">취소</button><button class="btn" id="stTagB" aria-label="태그 바꾸기">태그</button><button class="btn" id="stSame">합치기</button><span class="grow"></span><button class="btn primary num" id="stRe"></button></div>
   </div>
   <div id="svBox" hidden>
     <div id="bxHome"><div class="bss" id="bxSum"></div><p class="sub" id="bxNote" style="font-size:12px;margin-bottom:8px">칸 점유율은 상품이 든 칸 수의 비율이에요. 칸이 얼마나 찼는지는 뜻하지 않아요.</p><div class="stt"><button class="btn primary" id="bxNew">+ 보관함 등록</button><button class="btn" id="bxLab">보관함 라벨 모아 뽑기</button><button class="btn scan" data-scan aria-label="QR 스캔" title="QR 스캔"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></button></div><div id="bxList"></div></div>
@@ -526,7 +531,7 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
     <div class="stt"><input class="search" id="tgQ" type="search" placeholder="상품명·옵션 검색" aria-label="태그별 검색" autocomplete="off" enterkeyhint="search"></div>
     <div class="bhd"><div style="min-width:0"><h2 id="tgTitle" style="font-size:16px"></h2><p class="sub num" id="tgInfo" style="font-size:13px"></p></div><span class="grow"></span><button class="isb" id="tgAll" style="margin:0;flex:none" hidden>전체 선택</button><button class="isb" id="tgEd" style="margin:0;flex:none">상품 선택</button></div>
     <p class="sub num" id="tgHid" role="status" style="font-size:13px" hidden></p>
-    <div class="panel"><div id="tgList"></div></div><div class="sbar" id="tgBar" hidden><button class="btn" id="tgUn">취소</button><button class="btn" id="tgSame">합치기</button><span class="grow"></span><button class="btn primary num" id="tgGo"></button></div>
+    <div class="panel"><div id="tgList"></div></div><p class="sub num mt-2" id="tgYet" style="font-size:13px" hidden></p><div class="sbar" id="tgBar" hidden><button class="btn" id="tgUn">취소</button><button class="btn" id="tgSame">합치기</button><span class="grow"></span><button class="btn primary num" id="tgGo"></button></div>
   </div>
   <div class="tabs num" id="noT" role="group" aria-label="위치 관리 메뉴" hidden><button data-v="no"></button><button data-v="log">이동 이력</button></div>
   <div id="svNo" hidden><div class="note err mb-2" id="noMis" hidden></div><div class="stt"><input class="search" id="noQ" type="search" placeholder="상품명·매입처·주문번호 검색" aria-label="위치 미지정 검색" autocomplete="off" enterkeyhint="search"></div><div class="chips" id="noSt" role="group" aria-label="재고 상태" style="margin-bottom:8px"></div><div class="panel"><div id="noList"></div></div><div class="sbar" id="noBar" hidden><span class="grow"></span><button class="btn primary num" id="noGo"></button></div></div>
@@ -692,6 +697,11 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
   <div class="db" id="shBox"></div><div class="df"><button class="btn dark" id="shSave">사진 저장</button></div>
 </dialog>
 <input type="file" id="evF" accept="image/*" multiple aria-label="증빙 사진" hidden>
+<dialog id="dMore" aria-labelledby="hMore">
+  <div class="dh"><h2 id="hMore">재고 메뉴</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><button class="btn mi" id="stSel"><span>상품 선택<small>태그 바꾸기, 같은 상품 합치기, 재발주</small></span></button><button class="btn mi" id="stOut"><span>출고 CSV 차감<small>판매 채널 주문 파일로 재고 빼기</small></span></button><button class="btn mi" id="stCount"><span>실사 체크 <span class="kpi num" id="stKpi" hidden></span><small>실제 수량을 세어 맞추기</small></span></button><button class="btn mi" id="stKit"><span>세트 관리<small>여러 상품을 묶어 파는 세트</small></span></button><button class="btn mi" id="stExp"><span>CSV 내보내기</span></button><button class="btn mi" id="stHist"><span>재고 변경 이력</span></button>
+    <div id="stBufL"><button class="btn mi" id="stRec"><span>추천 안전재고 일괄 적용<small>최근 출고량과 배송일로 계산</small></span></button><label class="chk" style="font-size:14px"><input type="checkbox" id="stBuf">여유 1.2배</label></div></div>
+</dialog>
 <dialog id="dTag" aria-labelledby="hTag">
   <div class="dh"><h2 id="hTag">태그 바꾸기</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db"><p class="sub num" id="tcN" style="font-size:14px"></p><div class="chips" id="tcL" role="group" aria-label="태그 고르기"></div><label><span class="lab" style="margin-top:12px">새 태그</span><input class="in" id="tcNew" maxlength="12" placeholder="직접 입력" autocomplete="off"></label></div>
@@ -2034,14 +2044,14 @@ const tagSort = L => [...new Set(L)].sort((a, b) => (TAG0.indexOf(a) + 1 || 99) 
 let tagOff = false; const onTags = L => tagOff || !Array.isArray(cfg.stTags) ? [] : cfg.stTags.filter(t => L.includes(t)), setTags = L => { tagOff = false; cfg.stTags = L; saveCfg(); paintStock(); fillThumbs(); };
 
 /* 재고 현황 */
-let sKind = '', counting = null, cWhy = new Map(), cPic = new Map(), cRec = false, cShown = false, picked = new Set();
+let sKind = '', sFil = false, sSel = false, counting = null, cWhy = new Map(), cPic = new Map(), cRec = false, cShown = false, picked = new Set();
 const CAUSE = ['분실', '파손', '샘플·증정', '입고오차', '출고누락', '기타'], hiding = () => !!counting && !!cfg.blind && !cShown; // 블라인드: [차이 확인]을 누르기 전에는 현재고를 알 수 있는 숫자를 모두 가림
 function recWhy(M) { const R = new Map(), add = (c, t) => { if (M.has(c)) (R.get(c) || R.set(c, []).get(c)).push(t); }, from = Date.now() - 7 * DAY, L = Object.values(stock.log).filter(e => e.t >= from); for (const g of M.values()) { if ((g.now >= 1 && g.now <= 10) || g.low) add(g.code, '소량'); if (g.abc === 'A') add(g.code, 'A등급'); } for (const [k, t] of [['in', '최근입고'], ['csv', '최근출고']]) new Set(L.filter(e => e.k === k).map(e => root(e.c))).forEach(c => add(c, t)); return R; }
 const comingEl = g => [g.on && h('span', { className: 'mini' }, `발주 +${fmt(g.on)}`), g.tr && h('span', { className: 'mini tr' }, `배송 +${fmt(g.tr)}`), g.draft && h('span', { className: 'mini draft' }, `초안 +${fmt(g.draft)}`)].filter(Boolean);
 const lowEl = g => !g.low ? [] : g.soon ? [h('span', { className: 'mini soft' }, '재발주'), h('small', { className: 'sub' }, '입고예정 포함 시 충족')] : [h('span', { className: 'mini low' }, '재발주')];
 const needEl = g => g.low && g.need ? h('small', { className: 'sub', title: g.why }, `추천 ${fmt(g.need)}개`) : null;
 const act = (t, f) => h('button', { className: 'isb', onclick: f }, t);
-const actions = g => [act('− 차감', () => openSub(g.code)), act('조정', () => openAdj(g.code)), act('위치', () => canPut(spread().get(g.code), 'ok') ? openPut({ c: g.code }) : openItem(g.code)), act('라벨', () => openLabel(g.code)), act('원가/마진', () => openCost(g.code)), act('이력', () => openHist(g.code))];
+const actions = g => [Object.assign(act('− 차감', () => openSub(g.code)), { className: 'isb sub1' }), act('조정', () => openAdj(g.code)), act('위치', () => canPut(spread().get(g.code), 'ok') ? openPut({ c: g.code }) : openItem(g.code)), act('라벨', () => openLabel(g.code)), act('원가/마진', () => openCost(g.code)), act('이력', () => openHist(g.code))];
 function countCell(g) {
   const d = h('b', { className: 'num' }), W = h('div', { className: 'why6' });
   const why = n => { // 차이가 있는 품목에만 원인 칩. 파손이면 사진 1장
@@ -2065,35 +2075,40 @@ async function aiCount(c, f) {
   finally { clearTimeout(t); URL.revokeObjectURL(url); redraw(); }
 }
 function paintCount(M) { if (!counting) return; if (M) cntM = M; if (!cntM) return; const n = [...counting].filter(([c, v]) => cntM.has(c) && v !== cntM.get(c).now).length, b = $('#stApply'); b.hidden = hiding(); $('#stShow').hidden = !hiding(); $('#stShow').disabled = b.disabled = !counting.size; b.textContent = n || !counting.size ? `실사 차이 반영${n ? ` (${n})` : ''}` : `모두 일치 · 실사 완료 (${counting.size})`; }
-const paintPick = () => { $('#stPick').hidden = !!counting || !picked.size; $('#stRe').textContent = `재발주 ${picked.size}건`; $('#stSame').disabled = picked.size < 2; };
+const paintPick = () => { $('#stPick').hidden = !!counting || !sSel; $('#stRe').textContent = picked.size ? `재발주 ${picked.size}건` : '재발주'; $('#stRe').disabled = $('#stTagB').disabled = !picked.size; $('#stSame').disabled = picked.size < 2; };
 const pickBox = g => { const b = h('input', { type: 'checkbox', checked: picked.has(g.code), ariaLabel: `${gName(g)} 선택` }); b.onchange = () => { if (b.checked) picked.add(g.code); else picked.delete(g.code); paintPick(); }; return b; };
 function paintStock() {
   const M = spread(grade(inventory())), all = [...M.values()].filter(inStock).sort((a, b) => (b.low && !b.soon) - (a.low && !a.soon) || a.name.localeCompare(b.name, 'ko') || a.option.localeCompare(b.option, 'ko')), cnt = {};
   for (const g of all) cnt[g.tag || NOTAG] = (cnt[g.tag || NOTAG] || 0) + 1; const tags = tagSort(Object.keys(cnt).filter(t => t !== NOTAG)), TL = [...tags, ...(cnt[NOTAG] ? [NOTAG] : [])], on = onTags(TL), mat = tags.filter(t => !NOTMAT.includes(t)), isMat = on.length === mat.length && mat.every(t => on.includes(t));
   const chip = (t, p, f) => { const b = h('button', { className: 'chip', onclick: f }, t); b.setAttribute('aria-pressed', p); return b; };
   $('#stTags').replaceChildren(chip('전체', !on.length && !sKind, () => { sKind = ''; setTags([]); }), ...(mat.length && mat.length < TL.length ? [chip('재료만', isMat, () => setTags(isMat ? [] : mat))] : []),
-    ...(tags.length ? TL : []).map(t => chip(`${t} ${cnt[t]}`, on.includes(t), () => setTags(on.includes(t) ? on.filter(x => x !== t) : [...on, t]))),
-    ...[['low', '재발주'], ['A', 'A등급'], ['old', '장기재고'], ['over', '과잉']].map(([k, t]) => { const b = h('button', { className: 'chip', onclick: () => { sKind = sKind === k ? '' : k; paintStock(); } }, t); b.setAttribute('aria-pressed', sKind === k); return b; }));
+    ...(tags.length ? TL : []).map(t => chip(`${t} ${cnt[t]}`, on.includes(t), () => setTags(on.includes(t) ? on.filter(x => x !== t) : [...on, t])))); const KN = [['low', '재발주'], ['A', 'A등급'], ['old', '장기재고'], ['over', '과잉']], setKind = k => { sKind = k; paintStock(); }, off = (t, f) => h('button', { className: 'chip', ariaLabel: `${t} 필터 끄기`, onclick: f }, `${t} ×`);
+  $('#stKinds').replaceChildren(...KN.map(([k, t]) => chip(t, sKind === k, () => setKind(sKind === k ? '' : k))));
+  const nf = on.length + !!sKind, ons = [...(isMat && mat.length > 1 ? [off('재료만', () => setTags([]))] : on.map(t => off(t, () => setTags(on.filter(x => x !== t))))), ...(sKind ? [off(KN.find(x => x[0] === sKind)[1], () => setKind(''))] : [])];
+  $('#stFil').hidden = !sFil; $('#stFilB').setAttribute('aria-expanded', sFil); $('#stFilB').textContent = nf ? `필터 ${nf}` : '필터'; $('#stOn').hidden = sFil || !ons.length; $('#stOn').replaceChildren(...ons);
   const q = nk($('#stQ').value).split(' ').filter(Boolean); let list = all.filter(g => (!sKind || isKind(g, sKind)) && (!q.length || (t => q.every(w => t.includes(w)))(hay(g)))), hid = 0; const byTag = g => !on.length || on.includes(g.tag || NOTAG); const gal = cfg.stGal === true && !counting, mx = cfg.stGal === 'mx' && !counting;
-  document.querySelectorAll('#stView button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === (gal ? 'gal' : mx ? 'mx' : 'list'))); $('#stView').hidden = !!counting; $('#stBuf').checked = !!cfg.buf; $('#stTools').hidden = $('#stBufL').hidden = $('#stSum').hidden = !!counting; $('#stCt').hidden = !counting; $('#stBlind').checked = !!cfg.blind;
+  document.querySelectorAll('#stView button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === (gal ? 'gal' : mx ? 'mx' : 'list'))); $('#stView').hidden = !!counting; $('#stBuf').checked = !!cfg.buf; $('#stMore').hidden = $('#stSum').hidden = !!counting; if (counting) sSel = false; $('#stCt').hidden = !counting; $('#stBlind').checked = !!cfg.blind;
   const RW = counting ? recWhy(M) : new Map(), H = hiding(), K = stock.kpi; $('#stKpi').hidden = !K; if (K) { $('#stKpi').textContent = `실사 정확도 ${Math.round(K.ok / K.n * 100)}%`; $('#stKpi').title = `${today(new Date(K.t))} 실사: ${K.n}개 중 ${K.ok}개 일치`; }
   document.querySelectorAll('#stRecT button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === '1') === cRec)); $('#stRecT').lastElementChild.textContent = `실사 추천 ${all.filter(g => RW.has(g.code)).length}`; if (counting && cRec) list = list.filter(g => RW.has(g.code));
-  hid = list.length; list = list.filter(byTag); hid -= list.length; const sug = !tags.length && !counting ? all.filter(guessTag).length : 0; $('#stHid').hidden = !hid && !sug;
-  $('#stHid').replaceChildren(...(hid ? [q.length ? `숨긴 태그에 검색 결과가 ${fmt(hid)}개 더 있어요` : `다른 태그 ${fmt(hid)}개는 숨겼어요`, h('button', { className: 'lk', onclick: () => setTags([]) }, '모두 보기')] : sug ? ['태그를 붙이면 비즈만 골라 볼 수 있어요', h('button', { className: 'lk', onclick: openAuto }, '자동으로 붙이기')] : []));
+  hid = list.length; list = list.filter(byTag); hid -= list.length; const sug = !tags.length && !counting ? all.filter(guessTag).length : 0; if (!q.length) hid = 0; $('#stHid').hidden = !hid && !sug;
+  $('#stHid').replaceChildren(...(hid ? [`숨긴 태그에 검색 결과가 ${fmt(hid)}개 더 있어요`, h('button', { className: 'lk', onclick: () => setTags([]) }, '모두 보기')] : sug ? ['태그를 붙이면 비즈만 골라 볼 수 있어요', h('button', { className: 'lk', onclick: openAuto }, '자동으로 붙이기')] : []));
   if (counting) for (const c of [...counting.keys()]) if (root(c) !== c) counting.delete(c); for (const c of picked) if (!M.has(c) || root(c) !== c) picked.delete(c); paintPick();
-  if (!counting) { const T = assets(all), O = assets(all.filter(g => g.old)), some = sKind || on.length || q.length ? assets(list) : null; $('#stSum').replaceChildren('총 재고 자산 ', h('b', {}, T.text), ' · 장기재고 묶인 금액 ', h('b', {}, `약 ${fmt(Math.round(O.sum))}원`), ...(some ? [h('br'), `지금 보이는 ${list.length}개 품목 `, h('b', {}, some.text)] : [])); } $('#stFoot').hidden = !counting;
+  if (!counting) { const T = assets(all), O = assets(all.filter(g => g.old)), some = sKind || on.length || q.length; $('#stSum').hidden = !all.length; $('#stSum').replaceChildren(h('b', {}, `${fmt(list.length)}개 품목`), ` · ${(some ? assets(list) : T).text}`, some ? ` / 전체 ${fmt(all.length)}개 ${T.text.split(' (')[0]}` : '', O.sum ? ` · 장기재고 약 ${fmt(Math.round(O.sum))}원` : ''); } $('#stFoot').hidden = !counting;
   const L = $('#stList'); L.className = gal ? 'gal' : mx ? 'mxl num' : 'stl num' + (counting ? ' cnting' : '');
   if (!list.length) return L.replaceChildren(h('p', { className: 'sub', style: 'padding:24px 0;text-align:center;grid-column:1/-1' }, all.length ? (sKind === 'A' && !all.some(g => g.abc) ? '아직 출고 기록이 없어요. 출고가 쌓이면 등급이 매겨져요.' : sKind === 'old' && !all.some(g => g.old) ? `${OLD}일 넘게 출고되지 않은 품목이 없어요.` : '조건에 맞는 품목이 없어요.') : '검수에서 정상 수량을 입력하면 여기에 재고가 쌓여요.'));
   if (mx) return L.replaceChildren(...matrix(list));
   if (gal) L.replaceChildren(...list.map(g => h('button', { className: 'gc', onclick: () => openItem(g.code) }, h('span', { className: 'gp' }, g.pic ? thImg(g.pic, '', { loading: 'lazy' }) : h('span', { className: 'sub' }, '사진 없음'), g.low ? h('span', { className: 'mini ' + (g.soon ? 'soft' : 'low') }, '재발주') : null), h('span', { className: 'gt' }, ...markEl(g), gName(g)), h('span', { className: 'gb num' }, h('b', { style: g.now < 0 ? 'color:var(--bad)' : '' }, fmt(g.now)), ...comingEl(g)))));
   else {
-    const cell = (l, ...k) => h('div', {}, h('span', { className: 'lab' }, l), ...k);
-    L.replaceChildren(h('div', { className: 'sr1 hd', ariaHidden: 'true' }, ...['품목명', '정상입고', '출고·조정', '현재고', '안전재고', counting ? '실제 수량' : ''].map(t => h('span', {}, t))), ...list.map(g => h('div', { className: 'sr1' }, h('div', { className: 'glw' }, counting ? null : pickBox(g), h('button', { className: 'gl', onclick: () => { if (!hiding()) openItem(g.code); } }, hiding() ? h('div', { className: 'gn' }, h('b', {}, g.name), g.option ? h('small', { className: 'sub' }, g.option) : null) : nm(g), ...(cRec && RW.get(g.code) || []).map(t => h('span', { className: 'mini', style: 'margin:3px 4px 0 0' }, t)))), cell('정상입고', H ? '***' : fmt(g.ok)), cell('출고·조정', H ? '***' : g.adj ? sgn(g.adj) : '0'),
-      cell('현재고', h('b', { style: g.now < 0 && !H ? 'color:var(--bad)' : '' }, H ? '***' : fmt(g.now)), ...comingEl(g)), cell('안전재고', g.min === null ? '–' : fmt(g.min), g.rec && g.rec !== g.min ? h('small', { className: 'sub rc', title: g.why }, `추천 ${fmt(g.rec)}`) : null),
+    const cell = (l, ...k) => h('div', { className: l.split(' ')[1] }, h('span', { className: 'lab' }, l.split(' ')[0]), ...k);
+    L.replaceChildren(h('div', { className: 'sr1 hd', ariaHidden: 'true' }, ...['품목명', '정상입고', '출고·조정', '현재고', '안전재고', counting ? '실제 수량' : ''].map(t => h('span', {}, t))), ...list.map(g => h('div', { className: 'sr1' }, h('div', { className: 'glw' }, sSel && !counting ? pickBox(g) : null, counting ? null : pic(g.pic), h('button', { className: 'gl', onclick: e => { if (sSel && !counting) e.currentTarget.parentNode.firstChild.click(); else if (!hiding()) openItem(g.code); } }, hiding() ? h('div', { className: 'gn' }, h('b', {}, g.name), g.option ? h('small', { className: 'sub' }, g.option) : null) : nm(g), ...(cRec && RW.get(g.code) || []).map(t => h('span', { className: 'mini', style: 'margin:3px 4px 0 0' }, t)), counting ? null : h('span', { className: 'rb' }, ...lowEl(g).slice(0, 1), ...comingEl(g)))), cell('정상입고 cx', H ? '***' : fmt(g.ok)), cell('출고·조정 cx', H ? '***' : g.adj ? sgn(g.adj) : '0'),
+      cell('현재고 cn1', h('b', { style: g.now < 0 && !H ? 'color:var(--bad)' : '' }, H ? '***' : fmt(g.now)), ...comingEl(g)), cell('안전재고 cx', g.min === null ? '–' : fmt(g.min), g.rec && g.rec !== g.min ? h('small', { className: 'sub rc', title: g.why }, `추천 ${fmt(g.rec)}`) : null),
       counting ? countCell(g) : h('div', { className: 'sa' }, ...lowEl(g), needEl(g), ...actions(g)), locLine(g, q.length > 0, H))));
   }
-  paintCount(M);
+  fillThumbs(); paintCount(M);
 }
+$('#stFilB').onclick = () => { sFil = !sFil; paintStock(); }; $('#stMore').onclick = () => $('#dMore').showModal(); $('#dMore').addEventListener('click', e => { if (e.target.closest('.mi')) $('#dMore').close(); }, true); // 메뉴를 먼저 닫고 고른 기능을 엶
+$('#stSel').onclick = () => { sSel = true; if (cfg.stGal) { cfg.stGal = false; saveCfg(); } paintStock(); };
+const pickEnd = () => { picked.clear(); sSel = false; };
 const onStock = () => cfg.view === 'stock', onStats = () => cfg.view === 'stats';
 function enterStock() { flushLog(); paintSubs(); signThumbs().then(fillThumbs); } // 탭을 옮겨 다녀도 검색·필터·실사 입력은 그대로 둠
 const openStock = k => { if (!counting?.size) counting = null; $('#stQ').value = ''; tagOff = true; sKind = k; cfg.stSub = 'all'; setView('stock'); }; // '오늘 챙길 것'에서 필터를 켠 채로 열기
@@ -2235,7 +2250,7 @@ let toT; const todaySoon = () => { clearTimeout(toT); toT = setTimeout(paintToda
 function paintToday() {
   const B = $('#today'); B.hidden = !sess || !(orders.length || items.length); if (B.hidden) return; const GM = spread(grade(inventory())), G = [...GM.values()].filter(inStock), n = k => G.filter(g => isKind(g, k)).length, go = k => () => openStock(k);
   const L = [['재발주', n('low'), go('low')], ['미해결 이슈', items.filter(pending).length, () => { oTab = UNSOLVED; $('#oq').value = ''; setView('orders'); $('#oTabs').scrollLeft = 9999; if (!shownOrders().length) { oTab = 'all'; cfg.scope = 'free'; resetF(); setView('insp'); render(); } }], ['장기재고', n('old'), go('old')], ['과잉', n('over'), go('over')], ['위치 수량 불일치', [...GM.values()].filter(g => g.mis).length, () => goSub('no')]].filter(x => x[1]);
-  B.firstElementChild.replaceChildren(...(L.length ? [h('b', {}, '오늘 챙길 것'), ...L.map(([t, c, f]) => h('button', { onclick: f }, `${t} ${fmt(c)}건`))] : ['모든 재고·이슈가 안정적이에요']));
+  B.firstElementChild.replaceChildren(...(L.length ? [h('b', {}, '오늘 챙길 것'), ...L.map(([t, c, f]) => h('button', { onclick: f }, `${t} ${fmt(c)}건`))] : [])); B.hidden = !L.length;
 }
 
 /* 빠른 차감 */
@@ -2418,19 +2433,21 @@ $('#mvGo').onclick = () => {
 
 /* 태그별 보기: 체크한 태그의 품목만 태그 순서대로 모아 보임. 하나도 체크하지 않으면 전부. 체크는 이 기기에 기억 */
 let tEd = false, tSel = new Set(), tcL = [], tcV = null, tcAfter = null, auV = new Map(); const setTg = L => { cfg.tgOn = L; saveCfg(); paintTags(); fillThumbs(); };
+/* 도착한 상품: 도착·검수중이나 검수완료 주문이 있거나, 직접 추가했거나, 이미 재고가 잡힌 품목 */
+const arrived = g => g.cnt > 0 || g.adj !== 0 || g.insp.some(isFree) || g.ords.some(([o]) => o.status === ST[3] || o.status === ST[4]);
 function paintTags() {
-  const all = [...grade(spread()).values()].filter(inStock).sort((a, b) => gName(a).localeCompare(gName(b), 'ko')), T = new Map(), q = nk($('#tgQ').value).split(' ').filter(Boolean); for (const g of all) { const t = g.tag || NOTAG; (T.get(t) || T.set(t, []).get(t)).push(g); }
+  const every = [...grade(spread()).values()].filter(inStock), yet = every.filter(g => !arrived(g) && g.on + g.tr > 0).length, all = every.filter(arrived).sort((a, b) => gName(a).localeCompare(gName(b), 'ko')), T = new Map(), q = nk($('#tgQ').value).split(' ').filter(Boolean); for (const g of all) { const t = g.tag || NOTAG; (T.get(t) || T.set(t, []).get(t)).push(g); }
   const TL = [...tagSort([...T.keys()].filter(t => t !== NOTAG)), ...(T.has(NOTAG) ? [NOTAG] : [])], on = (Array.isArray(cfg.tgOn) ? cfg.tgOn : []).filter(t => T.has(t)), show = TL.filter(t => !on.length || on.includes(t)), hit = g => q.every(w => hay(g).includes(w)), G = show.map(t => [t, T.get(t).filter(hit)]).filter(([, L]) => L.length), L = G.flatMap(([, L]) => L), hid = q.length ? all.filter(hit).length - L.length : 0;
-  const sug = all.filter(g => !g.tag && guessTag(g)).length; $('#tgAuto').hidden = !sug; $('#tgAuto').replaceChildren(h('span', {}, `태그가 없는 품목 ${fmt(sug)}개를 이름으로 나눌 수 있어요`), h('button', { className: 'btn primary', onclick: openAuto }, '자동으로 붙이기'));
+  const sug = every.filter(g => !g.tag && guessTag(g)).length; $('#tgAuto').hidden = !sug; $('#tgAuto').replaceChildren(h('span', {}, `태그가 없는 품목 ${fmt(sug)}개를 이름으로 나눌 수 있어요`), h('button', { className: 'btn primary', onclick: openAuto }, '자동으로 붙이기'));
   const foc = document.activeElement?.closest?.('#tgBox') && document.activeElement.value; $('#tgBox').hidden = TL.length < 2;
   $('#tgBox').replaceChildren(...TL.map(t => h('label', { className: 'tgk' }, h('input', { type: 'checkbox', value: t, checked: on.includes(t), onchange: e => setTg(e.target.checked ? [...on, t] : on.filter(x => x !== t)) }), h('b', {}, t), h('span', {}, fmt(T.get(t).length))))); if (foc) [...$('#tgBox').querySelectorAll('input')].find(i => i.value === foc)?.focus({ preventScroll: true });
   for (const c of tSel) if (!L.some(g => g.code === c)) tSel.delete(c);
-  $('#tgTitle').replaceChildren(on.length ? show.join(' + ') : '전체', on.length ? h('button', { className: 'lk', style: 'font-size:13px', onclick: () => setTg([]) }, '체크 모두 해제') : ''); $('#tgInfo').textContent = `${fmt(L.length)}개 품목 · 재고 ${fmt(L.reduce((a, g) => a + Math.max(0, g.now), 0))}개 · ${assets(L).text}`;
+  $('#tgTitle').replaceChildren(on.length ? show.join(' + ') : '전체', on.length ? h('button', { className: 'lk', style: 'font-size:13px', onclick: () => setTg([]) }, '체크 모두 해제') : ''); $('#tgInfo').textContent = `${fmt(L.length)}개 품목 · 재고 ${fmt(L.reduce((a, g) => a + Math.max(0, g.now), 0))}개 · ${assets(L).text}`; $('#tgYet').hidden = !yet; $('#tgYet').textContent = `아직 도착하지 않은 상품 ${fmt(yet)}개는 도착하면 여기에 나와요.`;
   $('#tgHid').hidden = !hid; $('#tgHid').replaceChildren(`체크하지 않은 태그에 검색 결과가 ${fmt(hid)}개 더 있어요`, h('button', { className: 'lk', onclick: () => setTg([]) }, '모두 보기'));
   const bar = () => { $('#tgBar').hidden = !tEd; $('#tgGo').disabled = !tSel.size; $('#tgGo').textContent = tSel.size ? `${fmt(tSel.size)}개 태그 바꾸기` : '상품을 골라 주세요'; $('#tgSame').disabled = tSel.size < 2; $('#tgAll').textContent = L.length && tSel.size === L.length ? '선택 해제' : '전체 선택'; }; $('#tgAll').hidden = !tEd || !L.length; $('#tgEd').hidden = tEd || !all.length;
   $('#tgAll').onclick = () => { if (tSel.size === L.length) tSel.clear(); else L.forEach(g => tSel.add(g.code)); paintTags(); fillThumbs(); };
-  const row = g => { const i = tEd ? h('input', { type: 'checkbox', checked: tSel.has(g.code), ariaLabel: `${gName(g)} 선택`, onchange: e => { e.target.checked ? tSel.add(g.code) : tSel.delete(g.code); bar(); } }) : null; return h('div', { className: 'lrow num ' + (tEd ? 'sel' : 'img') }, i, pic(g.pic), h('button', { className: 'gl', onclick: () => tEd ? i.click() : openItem(g.code) }, nm(g), g.at.length ? h('div', { className: 'sub' }, g.at.map(p => shortOfLoc(p)).join(', ')) : null), h('div', { style: 'text-align:right' }, h('b', { style: g.now < 0 ? 'color:var(--bad)' : '' }, fmt(g.now)), h('div', {}, ...comingEl(g)), ...lowEl(g).slice(0, 1))); };
-  $('#tgList').replaceChildren(...(L.length ? G.flatMap(([t, L]) => [h('h3', { className: 'tgh num' }, t, h('span', {}, `${fmt(L.length)}개`)), ...L.map(row)]) : [h('p', { className: 'sub', style: 'padding:24px 0;text-align:center' }, all.length ? '조건에 맞는 품목이 없어요.' : '검수에서 정상 수량을 입력하면 여기에 재고가 쌓여요.')])); bar();
+  const row = g => { const i = tEd ? h('input', { type: 'checkbox', checked: tSel.has(g.code), ariaLabel: `${gName(g)} 선택`, onchange: e => { e.target.checked ? tSel.add(g.code) : tSel.delete(g.code); bar(); } }) : null; return h('div', { className: 'lrow num ' + (tEd ? 'sel' : 'img') }, i, pic(g.pic), h('button', { className: 'gl', onclick: () => tEd ? i.click() : openItem(g.code) }, nm(g), g.at.length ? h('div', { className: 'sub' }, g.at.map(p => shortOfLoc(p)).join(', ')) : null), h('div', { style: 'text-align:right' }, h('b', { style: g.now < 0 ? 'color:var(--bad)' : '' }, fmt(g.now)), g.rawT > 0 ? h('div', {}, h('span', { className: 'mini' }, `검수 전 ${fmt(g.rawT)}`)) : null, ...lowEl(g).slice(0, 1))); };
+  $('#tgList').replaceChildren(...(L.length ? G.flatMap(([t, L]) => [h('h3', { className: 'tgh num' }, t, h('span', {}, `${fmt(L.length)}개`)), ...L.map(row)]) : [h('p', { className: 'sub', style: 'padding:24px 0;text-align:center' }, all.length ? '조건에 맞는 품목이 없어요.' : '도착한 상품이 생기면 여기에 나와요.')])); bar();
 }
 const tgEdit = v => { tEd = v; tSel.clear(); paintTags(); fillThumbs(); };
 $('#tgQ').oninput = () => { paintTags(); fillThumbs(); }; $('#tgEd').onclick = () => tgEdit(true); $('#tgUn').onclick = () => tgEdit(false); $('#tgGo').onclick = () => openTag([...tSel], () => { tEd = false; tSel.clear(); });
@@ -2456,7 +2473,7 @@ const sameDone = () => { stock = normStock(stock); seen = seen && snap(); saveSt
 function kinList(g) { // 품목 상세의 '합친 상품'
   const R = kinRows(g); if (R.length < 2) return []; return [h('h3', {}, `합친 상품 ${R.length}개`), ...R.map(k => h('div', { className: 'lrow num' }, h('div', { style: 'min-width:0' }, h('b', {}, k.name), h('div', { className: 'sub' }, [k.option, k.ords.length && supOf(k.ords)].filter(Boolean).join(' · '))), h('span', {}, '입고 ', h('b', {}, fmt(k.ok))), k.top ? h('span', { className: 'mini' }, '대표') : act('떼어내기', () => { if (!confirm(`'${gName(k)}'을 다시 따로 볼까요?\n\n합친 뒤에 차감하거나 조정한 수량은 대표 상품에 남아요.`)) return; flushLog(); if (root(k.c) === g.code) delete stock.same[k.c]; sameDone(); toast('따로 보이도록 떼어냈어요'); })))];
 }
-$('#stSame').onclick = () => openSame([...picked], () => picked.clear()); $('#tgSame').onclick = () => openSame([...tSel], () => { tEd = false; tSel.clear(); });
+$('#stSame').onclick = () => openSame([...picked], pickEnd); $('#tgSame').onclick = () => openSame([...tSel], () => { tEd = false; tSel.clear(); });
 
 /* 태그 저장은 여기 한 곳. V: 품목코드 → 태그('' = 미분류) */
 function putTags(V, msg) {
@@ -2467,7 +2484,7 @@ function openTag(L, after) { if (!L.length) return; tcL = L; tcV = null; tcAfter
 function paintTc() { $('#tcL').replaceChildren(...[...allTags(), NOTAG].map(t => { const b = h('button', { className: 'chip', onclick: () => { tcV = t; $('#tcNew').value = ''; paintTc(); } }, t); b.setAttribute('aria-pressed', tcV === t); return b; })); $('#tcGo').disabled = !tcV; }
 $('#tcNew').oninput = e => { tcV = e.target.value.trim() || null; paintTc(); };
 $('#tcGo').onclick = () => { const t = tcV === NOTAG ? '' : tcV; $('#dTag').close(); tcAfter?.(); putTags(new Map(tcL.map(c => [c, t])), n => t ? `${fmt(n)}개 품목을 '${t}' 태그로 바꿨어요` : `${fmt(n)}개 품목의 태그를 뺐어요`); };
-$('#stTagB').onclick = () => openTag([...picked], () => picked.clear());
+$('#stTagB').onclick = () => openTag([...picked], pickEnd);
 function openAuto() {
   const L = [...inventory().values()].filter(g => inStock(g) && !g.tag).sort((a, b) => gName(a).localeCompare(gName(b), 'ko')), G = new Map(), opt = [...allTags(), NOTAG]; auV = new Map(); for (const g of L) { const t = guessTag(g); auV.set(g.code, t); (G.get(t || NOTAG) || G.set(t || NOTAG, []).get(t || NOTAG)).push(g); }
   const sum = () => { const n = [...auV.values()].filter(Boolean).length; $('#auGo').textContent = `${fmt(n)}개 품목에 태그 붙이기`; $('#auGo').disabled = !n; };
@@ -2544,7 +2561,7 @@ $('#kiDel').onclick = () => { if (!confirm(`'${stock.kits[kiId]?.name}' 세트�
 
 /* 재발주 초안: 고른 품목을 최근 공급처별로 묶어 '발주대기' 주문으로 만듦 */
 let reG = [];
-$('#stUnpick').onclick = () => { picked.clear(); paintStock(); };
+$('#stUnpick').onclick = () => { pickEnd(); paintStock(); };
 $('#stRe').onclick = () => {
   flushLog(); const M = inventory(), G = new Map(); for (const c of picked) { const g = M.get(c); if (!g) continue; const [o, x] = g.ords.find(([o]) => o.status !== WAIT && !o.splitOf) || g.ords[0] || [], u = x?.unitPerBundle || 1, want = Math.max(0, (g.need || (g.min === null ? 0 : g.min - g.exp)) - g.draft), cur = o?.currency || 'CNY', k = nk(o?.supplier) + '\n' + cur; if (!G.has(k)) G.set(k, { supplier: o?.supplier || '', cur, L: [] }); G.get(k).L.push({ g, u, want, n: Math.max(1, Math.ceil(want / u)), price: x?.price || 0 }); }
   reG = [...G.values()]; if (!reG.length) return; const sum = () => { const on = reG.map(v => v.L.filter(x => x.n)).filter(L => L.length).length; $('#reSum').replaceChildren(`공급처 ${on}곳 · `, h('b', {}, ['CNY', 'KRW'].filter(c => reG.some(v => v.cur === c)).map(c => money(cents(reG.filter(v => v.cur === c).reduce((a, v) => a + v.L.reduce((a, x) => a + x.n * x.price, 0), 0)), c)).join(' · '))); $('#reGo').disabled = !on; $('#reGo').textContent = `초안 주문 등록${on ? ` (${on}건)` : ''}`; };
@@ -2555,7 +2572,7 @@ $('#stRe').onclick = () => {
 };
 $('#reGo').onclick = () => {
   const list = reG.map(v => normO({ date: today(), supplier: v.supplier, currency: v.cur, status: WAIT, items: v.L.filter(x => x.n).map(({ g, u, n, price }) => ({ name: g.name, option: g.option, bundleCount: n, unitPerBundle: u, totalOrdered: n * u, price, thumbUrl: g.pic?.thumbUrl, thumbPath: g.pic?.thumbPath })) })).filter(o => o.items.length); if (!list.length) return; const ids = new Set(list.map(o => o.id));
-  orders.push(...list); saveO(); picked.clear(); $('#dRe').close(); if (cfg.view !== 'orders') setView('orders'); oTab = WAIT; $('#oq').value = ''; renderO(); toTop(); toast(`발주대기 주문 ${list.length}건을 만들었어요`, () => { orders = orders.filter(o => !ids.has(o.id)); items = items.filter(i => !ids.has(i.orderId)); if (oTab === WAIT) oTab = 'all'; save(); saveO(); render(); renderO(); });
+  orders.push(...list); saveO(); pickEnd(); $('#dRe').close(); if (cfg.view !== 'orders') setView('orders'); oTab = WAIT; $('#oq').value = ''; renderO(); toTop(); toast(`발주대기 주문 ${list.length}건을 만들었어요`, () => { orders = orders.filter(o => !ids.has(o.id)); items = items.filter(i => !ids.has(i.orderId)); if (oTab === WAIT) oTab = 'all'; save(); saveO(); render(); renderO(); });
 };
 
 /* 출고 CSV 차감 */
