@@ -354,6 +354,7 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 #tgAuto{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}#tgBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}@media(min-width:720px){#tgBox{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tgk{display:flex;align-items:center;gap:9px;min-height:46px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 11px;cursor:pointer;min-width:0}.tgk input{width:21px;height:21px;flex:none;accent-color:var(--ink)}.tgk b{font-size:15px;min-width:0;overflow-wrap:anywhere}.tgk span{margin-left:auto;font-size:13px;color:var(--sub)}.tgk:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.tgk:has(:focus-visible){outline:3px solid var(--over);outline-offset:1px}
 .tgh{font-size:14px;font-weight:700;padding:14px 0 6px}.tgh span{font-weight:400;color:var(--sub);margin-left:6px}
+.dup{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.dpp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dpp>div{min-width:0;font-size:14px;line-height:1.35}.dpp .gp{width:100%;max-width:150px;aspect-ratio:4/3;border-radius:9px;margin-bottom:6px}.dpp b,.dpp small{display:block;overflow-wrap:anywhere}.dpp small{font-size:13px;color:var(--sub)}.dup .act{display:flex;gap:8px;margin-top:10px}.dup .act .btn{flex:1}
 #dSame .lrow{cursor:pointer}#dSame input[type=radio]{width:22px;height:22px;accent-color:var(--ink)}#auL details{border-top:1px solid var(--line)}#auL summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}#auL summary::before{content:'›';transition:transform .15s}#auL details[open] summary::before{transform:rotate(90deg)}#auL summary .sub{font-weight:400}.lrow.au{grid-template-columns:44px minmax(0,1fr) 118px}.lrow.au .in{padding:0 6px}
 .lpic{display:block;width:44px;height:44px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--sunk);overflow:hidden;padding:0}.lpic img{display:block;width:100%;height:100%;object-fit:cover}
 .lpl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px}.lch{border:1px solid #B9CBEF;background:var(--over-bg);color:var(--over);border-radius:7px;min-height:30px;padding:0 8px;font-size:13px;text-align:left}@media(pointer:coarse){.lch{min-height:38px}}
@@ -699,13 +700,17 @@ body:has(#vStock:not([hidden]) .sbar:not([hidden])) #toast{bottom:calc(88px + en
 <input type="file" id="evF" accept="image/*" multiple aria-label="증빙 사진" hidden>
 <dialog id="dMore" aria-labelledby="hMore">
   <div class="dh"><h2 id="hMore">재고 메뉴</h2><button class="del" data-close aria-label="닫기">×</button></div>
-  <div class="db"><button class="btn mi" id="stSel"><span>상품 선택<small>태그 바꾸기, 같은 상품 합치기, 재발주</small></span></button><button class="btn mi" id="stOut"><span>출고 CSV 차감<small>판매 채널 주문 파일로 재고 빼기</small></span></button><button class="btn mi" id="stCount"><span>실사 체크 <span class="kpi num" id="stKpi" hidden></span><small>실제 수량을 세어 맞추기</small></span></button><button class="btn mi" id="stKit"><span>세트 관리<small>여러 상품을 묶어 파는 세트</small></span></button><button class="btn mi" id="stExp"><span>CSV 내보내기</span></button><button class="btn mi" id="stHist"><span>재고 변경 이력</span></button>
+  <div class="db"><button class="btn mi" id="stSel"><span>상품 선택<small>태그 바꾸기, 같은 상품 합치기, 재발주</small></span></button><button class="btn mi" id="stDup"><span>같은 상품 찾기<small>이름이 비슷한 상품을 보고 합치기</small></span></button><button class="btn mi" id="stOut"><span>출고 CSV 차감<small>판매 채널 주문 파일로 재고 빼기</small></span></button><button class="btn mi" id="stCount"><span>실사 체크 <span class="kpi num" id="stKpi" hidden></span><small>실제 수량을 세어 맞추기</small></span></button><button class="btn mi" id="stKit"><span>세트 관리<small>여러 상품을 묶어 파는 세트</small></span></button><button class="btn mi" id="stExp"><span>CSV 내보내기</span></button><button class="btn mi" id="stHist"><span>재고 변경 이력</span></button>
     <div id="stBufL"><button class="btn mi" id="stRec"><span>추천 안전재고 일괄 적용<small>최근 출고량과 배송일로 계산</small></span></button><label class="chk" style="font-size:14px"><input type="checkbox" id="stBuf">여유 1.2배</label></div></div>
 </dialog>
 <dialog id="dTag" aria-labelledby="hTag">
   <div class="dh"><h2 id="hTag">태그 바꾸기</h2><button class="del" data-close aria-label="닫기">×</button></div>
   <div class="db"><p class="sub num" id="tcN" style="font-size:14px"></p><div class="chips" id="tcL" role="group" aria-label="태그 고르기"></div><label><span class="lab" style="margin-top:12px">새 태그</span><input class="in" id="tcNew" maxlength="12" placeholder="직접 입력" autocomplete="off"></label></div>
   <div class="df"><button class="btn primary" id="tcGo">적용</button></div>
+</dialog>
+<dialog id="dDup" aria-labelledby="hDup">
+  <div class="dh"><h2 id="hDup">같은 상품 찾기</h2><button class="del" data-close aria-label="닫기">×</button></div>
+  <div class="db"><p class="sub num" id="duInfo" style="font-size:14px" role="status"></p><div id="duL" class="num"></div></div>
 </dialog>
 <dialog id="dSame" aria-labelledby="hSame">
   <div class="dh"><h2 id="hSame">같은 상품으로 합치기</h2><button class="del" data-close aria-label="닫기">×</button></div>
@@ -1880,10 +1885,11 @@ function normStock(d) {
   const K = Object.entries(plain(d.kits) ? d.kits : {}).filter(([k, v]) => okCode(k) && plain(v) && str(v.name)).map(([k, v]) => [k, { name: str(v.name).slice(0, 100), parts: Object.fromEntries(Object.entries(plain(v.parts) ? v.parts : {}).filter(([c, n]) => okCode(c) && int(n)).map(([c, n]) => [c, int(n)])) }]).filter(([, v]) => Object.keys(v.parts).length); if (K.length) out.kits = Object.fromEntries(K); // 세트: { 이름, 구성품 { 품목코드: 필요 수량 } }
   const S0 = Object.fromEntries(Object.entries(plain(d.same) ? d.same : {}).filter(([k, v]) => okCode(k) && okCode(v) && k !== v)), same = {}; // 같은 상품 합치기 { 품목코드: 대표 품목코드 }. 여러 단계는 한 단계로 펴고, 두 기기가 서로 반대로 합쳤으면 코드가 앞선 쪽을 대표로
   for (const k in S0) { const P = [k]; let c = k; while (S0[c] && !P.includes(S0[c])) P.push(c = S0[c]); if (S0[c]) c = P.slice(P.indexOf(S0[c])).sort()[0]; if (c !== k) same[k] = c; } if (Object.keys(same).length) out.same = same;
+  const df = Object.keys(plain(d.diff) ? d.diff : {}).filter(k => /^[0-9A-Z]{11}_[0-9A-Z]{11}$/.test(k)).slice(-1000); if (df.length) out.diff = Object.fromEntries(df.map(k => [k, 1])); // '다른 상품'이라고 답한 짝
   if (plain(d.kpi) && int(d.kpi.n)) out.kpi = { t: sint(d.kpi.t), ok: int(d.kpi.ok) ?? 0, n: int(d.kpi.n) }; return out;
 }
 let stock = normStock(load(K_STK, {})), seen = null, logT;
-const stockUsed = (s = stock) => !!(s.fx || s.kits || s.kpi || s.same || [s.list, s.log, s.csv, s.map].some(o => Object.keys(o).length)), saveStk = () => put(K_STK, stock);
+const stockUsed = (s = stock) => !!(s.fx || s.kits || s.kpi || s.same || s.diff || [s.list, s.log, s.csv, s.map].some(o => Object.keys(o).length)), saveStk = () => put(K_STK, stock);
 const entry = x => { const c = okCode(x.code) ? x.code : codeOf(x); return stock.list[c] ||= { name: str(x.name), option: str(x.option), adj: 0 }; };
 /* 판매자 상품코드: 품명·옵션이 같은 품목은 코드도 하나. 주문 화면과 재고 화면이 여기 한 곳을 함께 읽고 씀 */
 const sellerOf = x => stock.list[codeOf(x)]?.sellerCode || '';
@@ -2140,7 +2146,7 @@ $('#adSave').onclick = () => {
   flushLog(); const g = got1(adC); if (!g) return $('#dAdj').close(); const n = int($('#adQ').value) || 0, e = entry(g), put1 = (k, v) => { if (v === '' || v == null) delete e[k]; else e[k] = v; };
   const lo = int($('#adMin').value), hi = int($('#adMax').value); if (hi && lo !== null && hi < lo) return toast('최대 재고는 안전재고 기준보다 커야 해요'); put1('min', lo); put1('max', hi || null); put1('loc', $('#adLoc').value.trim()); setSeller(g, $('#adCode').value); const t = $('#adTag').value.trim(); put1('tag', t === NOTAG ? '' : t); locPref = $('#adFrom').value; addOp(g, 'adj', n * adS, $('#adMemo').value.trim()); locPref = ''; saveStk(); $('#dAdj').close(); repaintInv(); renderO(); toast(sameSeller(g.code, e.sellerCode) ? '저장했어요. 같은 상품코드를 쓰는 다른 품목이 있어요' : '저장했어요');
 };
-function repaintInv() { if (onStock() && !(sub() === 'all' && counting && $('#stList').contains(document.activeElement))) paintSubs(); if ($('#dCell').open) paintCell(); if ($('#dItem').open) paintItem(); if (onStats()) { paintVend(); paintTop(); } }
+function repaintInv() { if (onStock() && !(sub() === 'all' && counting && $('#stList').contains(document.activeElement))) paintSubs(); if ($('#dCell').open) paintCell(); if ($('#dItem').open) paintItem(); if ($('#dDup').open) paintDup(); if (onStats()) { paintVend(); paintTop(); } }
 
 /* 이력 */
 let hiC = '', hiM = 0;
@@ -2474,6 +2480,30 @@ function kinList(g) { // 품목 상세의 '합친 상품'
   const R = kinRows(g); if (R.length < 2) return []; return [h('h3', {}, `합친 상품 ${R.length}개`), ...R.map(k => h('div', { className: 'lrow num' }, h('div', { style: 'min-width:0' }, h('b', {}, k.name), h('div', { className: 'sub' }, [k.option, k.ords.length && supOf(k.ords)].filter(Boolean).join(' · '))), h('span', {}, '입고 ', h('b', {}, fmt(k.ok))), k.top ? h('span', { className: 'mini' }, '대표') : act('떼어내기', () => { if (!confirm(`'${gName(k)}'을 다시 따로 볼까요?\n\n합친 뒤에 차감하거나 조정한 수량은 대표 상품에 남아요.`)) return; flushLog(); if (root(k.c) === g.code) delete stock.same[k.c]; sameDone(); toast('따로 보이도록 떼어냈어요'); })))];
 }
 $('#stSame').onclick = () => openSame([...picked], pickEnd); $('#tgSame').onclick = () => openSame([...tSel], () => { tEd = false; tSel.clear(); });
+
+/* 같은 상품 찾기: 이름이 비슷한 품목을 후보로만 보여 줌. 크기·색·종류가 서로 다르거나, 이름은 같고 옵션만 다르면 뺌 */
+const DSYN = [[/구슬|비드/g, '비즈'], [/펜던트|매력/g, '참'], [/하얀색?|흰색?|백색|white/g, '화이트'], [/검은색?|검정색?|black/g, '블랙'], [/은빛|은색|은의|silver/g, '실버'], [/금색|금빛|gold/g, '골드'], [/분홍색?|pink/g, '핑크'], [/보라색?/g, '퍼플'], [/빨간색?|빨강/g, '레드'], [/파란색?|파랑/g, '블루'], [/노란색?|노랑|옐로우?/g, '옐로'], [/초록색?|녹색/g, '그린'], [/주황색?/g, '오렌지'], [/회색/g, '그레이'], [/크리스탈/g, '크리스털'], [/시드|씨앗/g, '씨드'], [/캣츠아이?/g, '캣츠아이'], [/레터|글자/g, '알파벳'], [/라운드|둥근|원형/g, '원형'], [/o ?링|오 ?링|점프 ?링/g, '오링'], [/네잎|4잎/g, '네잎'], [/오각 ?별/g, '오각별'], [/멀티 ?컬러|혼합|랜덤|믹스|다양한|무작위|임의/g, '혼합']];
+const DCOL = ['화이트', '블랙', '실버', '골드', '핑크', '퍼플', '레드', '블루', '옐로', '그린', '오렌지', '그레이', '아이보리', '베이지', '투명', '혼합'], DSTOP = /^(개|세트|색상|컬러|모델|주얼리|제작|재료|수제|diy|부자재|장식|모양|스타일|귀여운|고품질|도매|느슨한|배치|포함|for|etc|벌크|pcs)$/;
+function dupKey(g) {
+  let s = nk(g.name + ' ' + g.option).replace(/[一-鿿]+/g, ' '); for (const [a, b] of DSYN) s = s.replace(a, b); const size = new Set([...s.matchAll(/(\d+(?:\.\d+)?)(?= ?mm|\*\d+ ?mm|x\d+ ?mm)/g)].map(m => +m[1])), col = new Set(DCOL.filter(c => s.includes(c)));
+  let n = nk(g.name).replace(/[一-鿿]+/g, ' '); for (const [a, b] of DSYN) n = n.replace(a, ` ${b} `); const tok = new Set(n.replace(/\d+(\.\d+)?( ?(mm|cm|개입?|pcs|롤|m|g|칸|구))?/g, ' ').split(/[^a-z가-힣]+/).map(t => t.replace(/(이|가|의|한|된)$/, m => t.length > 3 ? '' : m)).filter(t => t.length > 1 && !DSTOP.test(t) && !DCOL.includes(t)));
+  return { g, size, col, tok, tag: g.tag || guessTag(g), name: nk(g.name).replace(/\(.*?\)/g, '').trim(), opt: nk(g.option).replace(/\d+ ?(개입|개|pcs)/g, '').trim() };
+}
+const dupId = (a, b) => [a.code, b.code].sort().join('_');
+function dupPairs(L) {
+  const K = L.map(dupKey), df = {}, out = [], hit = (a, b) => [...a].some(x => b.has(x)); for (const k of K) for (const t of k.tok) df[t] = (df[t] || 0) + 1; const w = t => Math.log(1 + K.length / df[t]), sum = T => [...T].reduce((a, t) => a + w(t), 0);
+  for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) {
+    const a = K[i], b = K[j]; if (a.tag !== b.tag || ((a.name.startsWith(b.name) || b.name.startsWith(a.name)) && a.opt !== b.opt) || stock.diff?.[dupId(a.g, b.g)]) continue; if (a.size.size && b.size.size && !hit(a.size, b.size)) continue; if (a.col.size && b.col.size && !hit(a.col, b.col)) continue;
+    const C = [...a.tok].filter(t => b.tok.has(t)); if (!C.length) continue; const c = sum(C), u = sum(a.tok) + sum(b.tok) - c; const s = c / u * c / (c + 2.5) + (a.size.size && b.size.size ? .12 : a.size.size || b.size.size ? -.06 : 0) + (a.col.size && b.col.size ? .05 : a.col.size || b.col.size ? -.06 : 0); if (s >= .34) out.push({ a: a.g, b: b.g, s });
+  }
+  const N = new Map(), ok = g => (N.get(g) || 0) < 2, add = g => N.set(g, (N.get(g) || 0) + 1); return out.sort((x, y) => y.s - x.s).filter(p => ok(p.a) && ok(p.b) && (add(p.a), add(p.b), true)).slice(0, 40); // 한 상품이 여러 번 나오지 않게 가장 비슷한 것부터 두 번까지만
+}
+function paintDup() {
+  const P = dupPairs([...inventory().values()].filter(inStock)), side = g => h('div', {}, h('span', { className: 'gp' }, g.pic ? thImg(g.pic, '', { loading: 'lazy' }) : h('span', { className: 'sub' }, '사진 없음')), h('b', {}, g.name), g.option ? h('small', {}, g.option) : null, h('small', {}, [g.ords.length && supOf(g.ords), `현재고 ${fmt(g.now)}`].filter(Boolean).join(' · ')));
+  $('#duInfo').textContent = P.length ? `이름이 비슷한 ${P.length}쌍이에요. 사진과 크기, 색을 보고 골라 주세요. 저절로 합쳐지지는 않아요.` : '이름이 비슷한 상품을 더 찾지 못했어요. 이름이 많이 다르면 [상품 선택]에서 직접 골라 합쳐 주세요.';
+  $('#duL').replaceChildren(...P.map(({ a, b }) => h('div', { className: 'dup' }, h('div', { className: 'dpp' }, side(a), side(b)), h('div', { className: 'act' }, h('button', { className: 'btn', onclick: () => { const k = dupId(a, b); (stock.diff ||= {})[k] = 1; saveStk(); paintDup(); toast('다른 상품으로 표시했어요', () => { if (stock.diff) delete stock.diff[k]; saveStk(); if ($('#dDup').open) paintDup(); }); } }, '다른 상품'), h('button', { className: 'btn primary', onclick: () => openSame([a.code, b.code]) }, '같은 상품'))))); fillThumbs();
+}
+$('#stDup').onclick = () => { flushLog(); paintDup(); $('#dDup').showModal(); signThumbs().then(fillThumbs); };
 
 /* 태그 저장은 여기 한 곳. V: 품목코드 → 태그('' = 미분류) */
 function putTags(V, msg) {
